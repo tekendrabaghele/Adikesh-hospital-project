@@ -1,0 +1,84 @@
+---
+Document: DATABASE.md
+Version: 1.1.0
+Status: Draft
+Owner: Tekendra Baghele
+Maintainer: Tekendra Baghele
+Created Date: 2026-07-07
+Last Updated: Today
+Review Status: Pending
+Next Review Date: To be defined
+---
+
+# Database Documentation
+
+## Overview
+
+The database design ensures scalability by implementing a multi-tenant architecture from day one. Every major table includes a `hospital_id` foreign key to allow data partitioning when multiple hospitals are onboarded.
+
+## Entity Planning
+
+### Core Entities
+
+1. **Hospitals**
+   - `id`, `name`, `location`, `contact_details`, `created_at`
+   - Defines the tenant.
+
+2. **Users**
+   - `id`, `hospital_id`, `name`, `mobile_number`, `email`, `role`, `status`
+   - Unified table for Patients, Doctors, Admin, Receptionists, and Lab Techs. `role` defines permissions. `mobile_number` is unique per tenant for WhatsApp OTP.
+
+3. **Departments**
+   - `id`, `hospital_id`, `name`, `description`
+   - e.g., Cardiology, Neurology.
+
+4. **Services**
+   - `id`, `hospital_id`, `name`, `description`, `price`
+   - Available treatments or tests.
+
+5. **Appointments**
+   - `id`, `hospital_id`, `patient_id` (User), `doctor_id` (User), `appointment_date`, `status` (Requested, Confirmed, Completed, Cancelled)
+   - Tracks scheduling.
+
+6. **Reports**
+   - `id`, `hospital_id`, `patient_id` (User), `uploaded_by` (User - Lab Tech), `file_url`, `report_type`, `created_at`
+   - Stores references to securely uploaded medical reports.
+
+7. **Announcements**
+   - `id`, `hospital_id`, `title`, `content`, `published_date`
+   - Public notices displayed on the website.
+
+## Schema Design Strategy
+
+- **Foreign Keys**: Enforced on `hospital_id` across all transactional tables.
+- **Indexes**: Composite indexes on `(hospital_id, id)` and `(hospital_id, mobile_number)` to optimize tenant-specific queries.
+- **Soft Deletes**: Use `deleted_at` timestamps instead of hard deletions for auditing purposes.
+
+## Migrations
+
+To be defined (Tooling pending, e.g., Prisma or Drizzle ORM).
+
+## Backup Strategy
+
+To be defined
+
+## Related Documents
+
+- [README.md](./README.md)
+- [PROJECT_OVERVIEW.md](./PROJECT_OVERVIEW.md)
+- [REQUIREMENTS.md](./REQUIREMENTS.md)
+- [ARCHITECTURE.md](./ARCHITECTURE.md)
+- [DATABASE.md](./DATABASE.md)
+- [API.md](./API.md)
+- [UI_UX.md](./UI_UX.md)
+- [TESTING.md](./TESTING.md)
+- [DEPLOYMENT.md](./DEPLOYMENT.md)
+- [DECISIONS.md](./DECISIONS.md)
+- [CHANGELOG.md](./CHANGELOG.md)
+
+## Change Log
+
+| Version | Date | Author | Changes |
+|---------|------|--------|---------|
+| 1.0.0 | 2026-07-07 | Tekendra Baghele | Initial Draft |
+| 1.1.0 | Today | Tekendra Baghele | Added entity planning for Adikesh Multispeciality Hospital |

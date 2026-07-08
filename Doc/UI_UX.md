@@ -1,0 +1,126 @@
+---
+Document: UI_UX.md
+Version: 1.1.0
+Status: Draft
+Owner: Tekendra Baghele
+Maintainer: Tekendra Baghele
+Created Date: 2026-07-07
+Last Updated: Today
+Review Status: Pending
+Next Review Date: To be defined
+---
+
+# UI/UX Guidelines & Blueprint
+
+## Overview
+
+Complete UI/UX blueprint and navigation architecture for the Adikesh Multispeciality Hospital Management Platform. The design supports multiple themes (Light/Dark) and multiple languages (English, Hindi, Marathi).
+
+## Screen Inventory
+
+### Public Website
+- **Home**: Landing page with hospital highlights, quick links, and emergency numbers.
+- **About**: Hospital history, vision, mission, and leadership.
+- **Doctors**: Directory of doctors with search and filter capabilities.
+- **Departments**: List of medical departments and specialties.
+- **Services**: Medical and non-medical services offered.
+- **Diagnostics**: Laboratory and imaging services information.
+- **Gallery**: Photos and videos of hospital infrastructure.
+- **Careers**: Job openings and application forms.
+- **Contact**: Address, map, and contact form.
+- **Emergency**: 24/7 emergency contact details and immediate actions.
+- **Book Appointment**: Public-facing appointment scheduling interface.
+
+### Authenticated Portals
+
+#### Patient
+- **Login**: WhatsApp OTP entry screen.
+- **Dashboard**: Overview of upcoming appointments and recent reports.
+- **Profile**: Personal details and medical history.
+- **My Appointments**: Past and upcoming appointments with rescheduling options.
+- **My Reports**: Access to view and download lab/medical reports.
+- **Notifications**: Alerts for appointment confirmations, report readiness, etc.
+- **Settings**: Language preferences (English, Hindi, Marathi), theme preferences.
+
+#### Reception
+- **Dashboard**: Daily summary of appointments and hospital occupancy.
+- **Patient Registration**: Form to register new patients.
+- **Appointment Management**: Global view to book, reschedule, or cancel appointments.
+- **Walk-in Patients**: Queue management for unscheduled visits.
+
+#### Doctor
+- **Dashboard**: Today's schedule and critical alerts.
+- **Today's Patients**: List of patients for the current day.
+- **Patient Details**: In-depth view of medical history and past visits.
+- **Reports**: View patient diagnostic reports.
+- **Notes**: Interface to add consultation notes and prescriptions.
+
+#### Lab Technician
+- **Dashboard**: Summary of pending and completed tests.
+- **Upload Reports**: Interface to upload PDF reports securely.
+- **Report History**: Archive of all processed and uploaded reports.
+
+#### Admin
+- **Dashboard**: High-level hospital statistics and system health.
+- **Doctors**: Manage doctor profiles and schedules.
+- **Staff**: Manage roles and permissions for Receptionists, Lab Techs, etc.
+- **Departments**: Add/Edit/Remove departments.
+- **Services**: Manage hospital services.
+- **Reports**: Global view of diagnostics operations.
+- **Appointments**: Global audit of scheduling.
+- **Patients**: Full patient database access.
+- **Notifications**: Send system-wide or targeted alerts.
+- **Website Content**: CMS for the public website.
+- **Settings**: Global hospital configurations.
+
+## Navigation Architecture
+
+- **Header**: Contains Logo, Global Search, Language Toggle (EN/HI/MR), Theme Toggle (Light/Dark), and Profile/Login Dropdown.
+- **Footer**: Important links, contact details, social media, emergency numbers, and legal policies.
+- **Sidebar Navigation**: Role-specific collapsible menu for authenticated dashboards (Patient, Reception, Doctor, Lab Tech, Admin).
+- **Mobile Navigation**: Hamburger menu for public site; Bottom tab bar or off-canvas menu for dashboards.
+- **Breadcrumbs**: Hierarchical trail provided on all nested pages to improve navigation.
+
+## Global Components
+
+- **Cards**: Used for doctor profiles, dashboard stats, and service highlights.
+- **Tables**: Used for lists of appointments, patients, and reports with pagination, sorting, and filtering.
+- **Forms**: Standardized inputs, dropdowns, and date pickers for registration, booking, and settings.
+- **Modals**: Used for quick actions (e.g., booking confirmation, uploading reports, quick view).
+- **Alerts**: In-page contextual messages for important information.
+- **Toasts**: Non-blocking notifications for success/error feedback (e.g., "Report Uploaded").
+- **Search**: Global search in header and context-specific search within tables.
+
+## System States
+
+- **Empty States**: Friendly graphics and actionable text when a table or list has no data (e.g., "No appointments today").
+- **Loading States**: Skeleton screens and spinners during data fetching.
+- **Error Pages**: Custom 404 (Not Found), 403 (Forbidden), and 500 (Server Error) pages matching the hospital branding.
+- **Success Screens**: Full-page or modal confirmations after critical actions like booking an appointment or registering a patient.
+
+## Accessibility & Support
+
+- **Responsive Design**: Mobile-first approach, fully responsive across smartphones, tablets, and desktops.
+- **Themes**: Full support for Dark Mode and Light Mode.
+- **Languages (i18n)**: English (Default), Hindi, Marathi.
+
+## Related Documents
+
+- [README.md](./README.md)
+- [PROJECT_OVERVIEW.md](./PROJECT_OVERVIEW.md)
+- [REQUIREMENTS.md](./REQUIREMENTS.md)
+- [ARCHITECTURE.md](./ARCHITECTURE.md)
+- [DATABASE.md](./DATABASE.md)
+- [API.md](./API.md)
+- [UI_UX.md](./UI_UX.md)
+- [TESTING.md](./TESTING.md)
+- [DEPLOYMENT.md](./DEPLOYMENT.md)
+- [DECISIONS.md](./DECISIONS.md)
+- [CHANGELOG.md](./CHANGELOG.md)
+
+## Change Log
+
+| Version | Date | Author | Changes |
+|---------|------|--------|---------|
+| 1.0.0 | 2026-07-07 | Tekendra Baghele | Initial Draft |
+| 1.1.0 | Today | Tekendra Baghele | Added UI/UX blueprint and screen inventory |
