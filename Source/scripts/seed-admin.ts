@@ -22,10 +22,10 @@ if (!getApps().length) {
 const authAdmin = getAuth();
 
 async function seedAdmin() {
-  const email = "admin@adikesh.com"; // <-- CHANGE THIS
+  const email = "superadmin@adikesh.com"; // <-- CHANGE THIS
   const password = "AdminPassword123!"; // <-- CHANGE THIS
   const name = "System Administrator";
-  const mobile_number = "0000000000";
+  const mobile_number = "0000000001";
 
   console.log(`Creating Admin Account for ${email}...`);
 

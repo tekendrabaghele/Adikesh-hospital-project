@@ -65,7 +65,7 @@ export default async function PatientDashboardPage() {
                     ))}
                   </ul>
                 )}
-                <Link href="/patient/book" className="block w-full">
+                <Link href="/book" className="block w-full">
                   <Button variant="outline" className="w-full">
                     Book Appointment
                   </Button>
