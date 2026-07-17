@@ -18,8 +18,8 @@
 | `/` — Landing page | ✅ Full UI built |
 | `/about` | ✅ Built |
 | `/doctors` | ✅ Built |
-| `/departments` (+ `/departments/cardiology` etc.) | ✅ Built |
-| `/services` | ✅ Built |
+| `/departments` (+ `/departments/cardiology` etc.) | ✅ Built (Dynamic) |
+| `/services` | ✅ Built (Dynamic) |
 | `/contact` | ✅ Built |
 | `/login` | ✅ Firebase auth working |
 | `/register` | ✅ Firebase + Prisma row created |
@@ -35,7 +35,7 @@
 ### Role Dashboards
 | Dashboard | Built Features | Gaps |
 |---|---|---|
-| **Admin** `/admin/dashboard` | Patient count, doctor count, staff list, CreateStaffForm | No department/service management, revenue is hardcoded ₹0 |
+| **Admin** `/admin/dashboard` | Patient count, doctor count, staff list, CreateStaffForm, Clinical Data Management | Revenue is hardcoded ₹0 |
 | **Patient** `/patient/dashboard` | Upcoming appointments (live DB), recent reports (live DB), Book button, View History | None |
 | **Patient** `/patient/reports` | View all lab reports, download/view file links | None |
 | **Patient** `/patient/book` | Doctor select (live DB), date/time picker, `bookAppointment` Server Action | No slot availability check — any date/time works |
@@ -52,7 +52,7 @@
 | Admin "Today's Revenue" | Hardcoded ₹0 — no billing module |
 | Doctor dashboard | No search for patients |
 | Appointment booking | No slot conflict/availability check |
-| Admin | Cannot manage departments, services, or announcements |
+| Admin | Cannot manage announcements |
 
 ---
 
@@ -62,7 +62,6 @@
 | Feature | Why Important |
 |---|---|
 | **Appointment slot availability** | Double-booking is possible right now |
-| **Admin: manage departments/services** | Departments page on public site is static data |
 
 ### Medium Priority (UX Polish)
 | Feature | Why Important |
@@ -89,5 +88,5 @@
 [x] 4. Doctor: view patient reports ← doctors need to see lab results
 [x] 5. Sidebar nav for dashboards   ← UX is unusable without navigation
 [x] 6. Toast feedback on all forms  ← users don't know if actions succeeded
-[ ] 7. Admin: departments/services  ← public site pages are fully static
+[x] 7. Admin: departments/services  ← public site pages are fully static
 ```

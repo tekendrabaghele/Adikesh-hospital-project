@@ -118,6 +118,13 @@ export default async function AdminDashboardPage() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Clinical Data Link */}
+      <div className="max-w-4xl mx-auto mt-8 text-center">
+        <a href="/admin/data" className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-10 px-8 w-full sm:w-auto">
+          Manage Clinical Data (Departments & Services)
+        </a>
+      </div>
     </div>
   );
 }
