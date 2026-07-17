@@ -49,7 +49,7 @@ export default function HomePage() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/login">
+            <Link href="/book">
               <Button
                 type="button"
                 size="lg"
