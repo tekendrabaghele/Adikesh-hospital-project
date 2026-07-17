@@ -43,10 +43,15 @@ export function CreateStaffForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 max-w-sm">
-      <Input name="name" placeholder="Full Name" required />
+      <Input name="name" placeholder="Full Name" required minLength={2} maxLength={100} />
       <Input name="email" type="email" placeholder="Email Address" required />
-      <Input name="mobile_number" placeholder="Mobile Number" required />
-      <Input name="password" type="password" placeholder="Temporary Password" required />
+      <div className="space-y-1">
+        <Input name="mobile_number" placeholder="Mobile Number (10 digits)" required pattern="\d{10}" title="Exactly 10 digits" />
+      </div>
+      <div className="space-y-1">
+        <Input name="password" type="password" placeholder="Temporary Password" required minLength={12} />
+        <p className="text-[10px] text-muted-foreground leading-tight">Must be ≥ 12 chars, include uppercase, lowercase, number, and special character.</p>
+      </div>
       
       <select name="role" required className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
         <option value="">Select Role</option>

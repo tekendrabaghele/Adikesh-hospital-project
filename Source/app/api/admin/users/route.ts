@@ -32,20 +32,20 @@ export async function POST(req: Request) {
     const normalizedName = normalizeName(name);
     const mobileNumber = normalizeMobileNumber(mobile_number);
 
-    if (
-      !normalizedEmail ||
-      !normalizedName ||
-      !mobileNumber ||
-      !isStrongPassword(password) ||
-      !isStaffRole(role)
-    ) {
-      return NextResponse.json(
-        {
-          error:
-            'Please provide valid staff details and a strong temporary password.',
-        },
-        { status: 400 }
-      );
+    if (!normalizedEmail) {
+      return NextResponse.json({ error: 'Invalid email address.' }, { status: 400 });
+    }
+    if (!normalizedName) {
+      return NextResponse.json({ error: 'Invalid name (2-100 characters, no special chars).' }, { status: 400 });
+    }
+    if (!mobileNumber) {
+      return NextResponse.json({ error: 'Mobile number must be exactly 10 digits.' }, { status: 400 });
+    }
+    if (!isStrongPassword(password)) {
+      return NextResponse.json({ error: 'Password must be at least 12 chars and include uppercase, lowercase, number, and special character.' }, { status: 400 });
+    }
+    if (!isStaffRole(role)) {
+      return NextResponse.json({ error: 'Invalid role selected.' }, { status: 400 });
     }
 
     const firebaseUser = await authAdmin.createUser({
