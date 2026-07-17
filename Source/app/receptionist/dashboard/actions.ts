@@ -80,3 +80,24 @@ export async function cancelAppointment(formData: FormData) {
 
   revalidatePath('/receptionist/dashboard');
 }
+
+export async function confirmAppointment(formData: FormData) {
+  const user = await getServerUser();
+  if (!user || user.role !== 'RECEPTIONIST') redirect('/login');
+
+  const appointmentId = formData.get('appointment_id');
+  if (typeof appointmentId !== 'string') throw new Error('Invalid appointment.');
+
+  const appt = await prisma.appointment.findFirst({
+    where: { id: appointmentId, hospital_id: user.hospital_id, status: 'REQUESTED' },
+    select: { id: true },
+  });
+  if (!appt) throw new Error('Appointment not found or already confirmed.');
+
+  await prisma.appointment.update({
+    where: { id: appointmentId },
+    data: { status: 'CONFIRMED' },
+  });
+
+  revalidatePath('/receptionist/dashboard');
+}

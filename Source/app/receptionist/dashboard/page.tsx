@@ -3,7 +3,7 @@ import { getServerUser } from '@/lib/auth/server-user';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import prisma from '@/utils/db';
-import { createWalkIn, cancelAppointment } from './actions';
+import { createWalkIn, cancelAppointment, confirmAppointment } from './actions';
 
 export default async function ReceptionistDashboardPage() {
   const user = await getServerUser();
@@ -109,6 +109,12 @@ export default async function ReceptionistDashboardPage() {
                         <span className={`text-xs border px-2 py-0.5 rounded-full ${statusColor[appt.status] ?? ''}`}>
                           {appt.status}
                         </span>
+                        {appt.status === 'REQUESTED' && (
+                          <form action={confirmAppointment}>
+                            <input type="hidden" name="appointment_id" value={appt.id} />
+                            <button className="text-xs text-green-600 hover:underline font-medium">Confirm</button>
+                          </form>
+                        )}
                         {appt.status !== 'CANCELLED' && appt.status !== 'COMPLETED' && (
                           <form action={cancelAppointment}>
                             <input type="hidden" name="appointment_id" value={appt.id} />
