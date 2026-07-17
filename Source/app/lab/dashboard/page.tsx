@@ -3,7 +3,7 @@ import { getServerUser } from '@/lib/auth/server-user';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import prisma from '@/utils/db';
-import { uploadReport } from './actions';
+import { UploadReportForm } from './UploadReportForm';
 
 export default async function LabDashboardPage() {
   const user = await getServerUser();
@@ -36,58 +36,7 @@ export default async function LabDashboardPage() {
           <Card className="bg-primary/5 border-primary/20">
             <CardContent className="p-6 space-y-4">
               <h3 className="font-semibold text-lg">Upload Patient Report</h3>
-              <form action={uploadReport} className="space-y-4">
-                <div className="space-y-2">
-                  <label htmlFor="patient_mobile" className="text-sm font-medium">
-                    Patient Mobile Number
-                  </label>
-                  <input
-                    id="patient_mobile"
-                    name="patient_mobile"
-                    type="tel"
-                    required
-                    placeholder="e.g. 9876543210"
-                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label htmlFor="report_type" className="text-sm font-medium">
-                    Report Type
-                  </label>
-                  <select
-                    id="report_type"
-                    name="report_type"
-                    required
-                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-                  >
-                    <option value="">-- Select Type --</option>
-                    <option value="BLOOD_TEST">Blood Test</option>
-                    <option value="URINE_TEST">Urine Test</option>
-                    <option value="X_RAY">X-Ray</option>
-                    <option value="MRI">MRI</option>
-                    <option value="CT_SCAN">CT Scan</option>
-                    <option value="ECG">ECG</option>
-                    <option value="OTHER">Other</option>
-                  </select>
-                </div>
-                <div className="space-y-2">
-                  {/* ponytail: file_url is a paste-in URL for now; S3 signed upload is IR-2 */}
-                  <label htmlFor="file_url" className="text-sm font-medium">
-                    Report File URL
-                  </label>
-                  <input
-                    id="file_url"
-                    name="file_url"
-                    type="url"
-                    required
-                    placeholder="https://storage.example.com/report.pdf"
-                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-                  />
-                </div>
-                <Button type="submit" className="w-full">
-                  Upload Report
-                </Button>
-              </form>
+              <UploadReportForm />
             </CardContent>
           </Card>
 

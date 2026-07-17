@@ -23,7 +23,15 @@ export default async function DoctorDashboardPage() {
       doctor_id: user.id,
       appointment_date: { gte: startOfDay, lte: endOfDay },
     },
-    include: { patient: true },
+    include: {
+      patient: {
+        include: {
+          patient_reports: {
+            orderBy: { created_at: 'desc' },
+          },
+        },
+      },
+    },
     orderBy: { appointment_date: 'asc' },
   });
 
@@ -121,6 +129,39 @@ export default async function DoctorDashboardPage() {
                             Save Note
                           </button>
                         </form>
+                      </details>
+
+                      {/* Step 4: View Reports */}
+                      <details className="text-sm">
+                        <summary className="cursor-pointer text-muted-foreground hover:text-foreground transition-colors">
+                          View Reports ({app.patient.patient_reports?.length || 0})
+                        </summary>
+                        {app.patient.patient_reports?.length === 0 ? (
+                          <p className="mt-2 text-xs text-muted-foreground">No reports available.</p>
+                        ) : (
+                          <ul className="mt-2 space-y-2 pl-2 border-l border-border">
+                            {app.patient.patient_reports.map((rep: any) => (
+                              <li key={rep.id} className="text-xs">
+                                <span className="font-medium">{rep.report_type}</span> —{' '}
+                                {new Date(rep.created_at).toLocaleDateString()}
+                                {rep.report_type === 'NOTE' ? (
+                                  <div className="mt-1 p-2 bg-secondary/50 rounded-md whitespace-pre-wrap">
+                                    {rep.file_url}
+                                  </div>
+                                ) : (
+                                  <a
+                                    href={rep.file_url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="ml-2 text-primary hover:underline"
+                                  >
+                                    View File ↗
+                                  </a>
+                                )}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </details>
                     </li>
                   ))}
