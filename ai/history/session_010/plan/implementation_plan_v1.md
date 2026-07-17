@@ -1,54 +1,62 @@
-# Patient Passwordless OTP Authentication
+# Public Appointment Booking & Registration Sync
 
-The goal is to completely remove the password requirement for Patients. Instead, they will access their reports using a simple Email OTP (One-Time Password) flow. Staff members (Doctors, Receptionists, Admins) will continue to use the secure password-based login.
+The goal is to allow anyone to book an appointment publicly without logging in. Users will only need to log in when they want to securely view and download their lab reports. We will link their public bookings to their account when they eventually register by matching their mobile number.
 
 ## User Review Required
 
 > [!IMPORTANT]
-> **Email Delivery**: We currently do not have a third-party email service (like SendGrid or AWS SES) configured in the project to actually send real emails. 
-> For now, the system will generate the OTP and print it to the server console so we can test the flow. Does that sound good, or do you have SMTP credentials ready that you want me to integrate immediately?
+> Since anyone can book an appointment publicly using just a name and a mobile number, we need to ensure that someone else cannot maliciously register an account using someone else's mobile number to steal their lab reports. 
+> 
+> **Current mitigation:** The registration process requires the user to verify their email address. However, it does not currently send an SMS OTP to verify the mobile number (due to SMS gateway costs/setup). 
+> 
+> Is it acceptable for now to simply trust the mobile number provided during email registration, or do you have a different verification method in mind for the future?
 
 ## Proposed Changes
 
 ---
 
-### 1. Database Schema
+### Public Booking Interface
 
-#### [MODIFY] `prisma/schema.prisma`
-- Update the existing `OtpCode` model to replace the `mobile` field with an `identifier` field so it can securely store Email addresses.
+Move the booking page from the protected patient dashboard area to a public route, and add fields for the user to identify themselves.
 
-### 2. Authentication Logic
+#### [NEW] `app/book/page.tsx`
+- Remove the `getServerUser()` authentication check.
+- Add "Full Name" and "Mobile Number" input fields to the booking form.
+- Fetch the list of available doctors directly from the database for the dropdown.
 
-#### [MODIFY] `lib/auth/server-user.ts`
-- Update the `getServerUser()` function to support dual authentication methods:
-  - Check for a Firebase `session` cookie (for Staff).
-  - Check for a new `patient_session` JWT cookie (for Patients). 
-- Use the `jose` library (which is already installed) to sign and verify the custom JWTs for patients.
+#### [NEW] `app/book/actions.ts`
+- Create a public `bookAppointment` Server Action.
+- Take the provided Name and Mobile Number and `upsert` (update or insert) a `PATIENT` record in the database.
+- If the patient already exists (from a previous walk-in or booking), we reuse their ID.
+- Create the `REQUESTED` appointment linked to that patient.
 
-### 3. Patient OTP Portal
+#### [DELETE] `app/patient/book/page.tsx` & `app/patient/book/actions.ts`
+- Remove the old authenticated-only booking flow.
 
-#### [NEW] `app/patient-portal/page.tsx`
-- Create the public interface where patients enter their Email Address to request an OTP, and then enter the 6-digit code to verify.
+---
 
-#### [NEW] `app/patient-portal/actions.ts`
-- Create `sendOtpAction`: Generates a random 6-digit OTP, saves it to the `OtpCode` table with a 10-minute expiration, and simulates sending an email.
-- Create `verifyOtpAction`: Validates the entered OTP against the database. If correct, it generates a secure JWT, sets it as an HTTP-only cookie, and redirects the patient to `/patient/reports`.
+### Registration Linking Logic
 
-### 4. Navigation & Cleanup
+When a patient decides they want to view their reports, they will register for an account using Firebase (Email/Password). We need to link their new login to their past public bookings.
+
+#### [MODIFY] `app/api/auth/register/route.ts`
+- Update the registration logic to query the database for an existing patient using the provided `mobile_number`.
+- If a patient record is found that does **not** have a `firebase_uid` (meaning it was created via public booking or by a receptionist), we will **UPDATE** that record with the new Firebase UID and Email address.
+- If no record is found, we will create a brand new one as usual.
+
+---
+
+### Navigation Updates
 
 #### [MODIFY] `components/layout/Header.tsx`
-- Change the existing "Portal Login" button to say "Staff Login" (pointing to `/login`).
-- Add a new "View My Reports" button for public users (pointing to the new `/patient-portal`).
-
-#### [MODIFY] `app/login/page.tsx`
-- Remove the "Patient" option from the Staff login screen to prevent confusion, directing them to the new portal if they accidentally land there.
+- Add a prominent "Book Appointment" button to the public navigation bar for non-logged-in users.
+- Update the Patient Dashboard sidebar link to point to the new `/book` route instead of `/patient/book`.
 
 ## Verification Plan
 
 ### Manual Verification
-1. Open the homepage in an Incognito window.
-2. Click "View My Reports".
-3. Enter an existing patient's email address and click "Send OTP".
-4. Check the server console for the generated 6-digit code.
-5. Enter the code in the UI.
-6. Verify that the system instantly authenticates you and displays the Patient Reports dashboard without ever asking for a password.
+1. Open the app in an Incognito window (not logged in).
+2. Click "Book Appointment" in the header and submit the form with a specific Mobile Number.
+3. Verify in the Receptionist dashboard that the appointment appears in the queue.
+4. Register a new account using that exact same Mobile Number.
+5. Log in to the new Patient Dashboard and verify that the publicly booked appointment appears under "Upcoming Appointments".
