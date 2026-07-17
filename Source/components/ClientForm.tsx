@@ -1,0 +1,38 @@
+'use client';
+
+import { toast } from 'sonner';
+import { useRef, useTransition } from 'react';
+
+interface ClientFormProps extends React.FormHTMLAttributes<HTMLFormElement> {
+  action: (formData: FormData) => Promise<void>;
+  successMessage?: string;
+  resetOnSuccess?: boolean;
+}
+
+export function ClientForm({ action, children, successMessage, resetOnSuccess = true, ...props }: ClientFormProps) {
+  const ref = useRef<HTMLFormElement>(null);
+  const [isPending, startTransition] = useTransition();
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    
+    startTransition(async () => {
+      try {
+        await action(formData);
+        if (successMessage) toast.success(successMessage);
+        if (resetOnSuccess) ref.current?.reset();
+      } catch (err: any) {
+        toast.error(err.message || 'An error occurred. Please try again.');
+      }
+    });
+  };
+
+  return (
+    <form ref={ref} onSubmit={handleSubmit} {...props}>
+      <fieldset disabled={isPending} className="contents group">
+        {children}
+      </fieldset>
+    </form>
+  );
+}

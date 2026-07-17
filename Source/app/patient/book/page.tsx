@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import prisma from "@/utils/db";
 import { bookAppointment } from "./actions";
+import { ClientForm } from "@/components/ClientForm";
 
 export default async function BookAppointmentPage() {
   const user = await getServerUser();
@@ -29,7 +30,7 @@ export default async function BookAppointmentPage() {
           <CardTitle className="text-2xl text-primary">Book Appointment</CardTitle>
         </CardHeader>
         <CardContent>
-          <form action={bookAppointment} className="space-y-4">
+          <ClientForm action={bookAppointment} successMessage="Appointment booked successfully!" className="space-y-4">
             
             <div className="space-y-2">
               <label htmlFor="doctor_id" className="text-sm font-medium">Select Doctor</label>
@@ -68,11 +69,11 @@ export default async function BookAppointmentPage() {
               />
             </div>
 
-            <Button type="submit" className="w-full mt-4">Confirm Booking</Button>
+            <Button type="submit" className="w-full mt-4 group-disabled:opacity-50">Confirm Booking</Button>
             <a href="/patient/dashboard" className="block text-center text-sm text-muted-foreground mt-2 hover:underline">
               Cancel
             </a>
-          </form>
+          </ClientForm>
         </CardContent>
       </Card>
     </div>

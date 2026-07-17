@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import prisma from '@/utils/db';
 import { createWalkIn, cancelAppointment, confirmAppointment } from './actions';
+import { ClientForm } from '@/components/ClientForm';
 
 export default async function ReceptionistDashboardPage() {
   const user = await getServerUser();
@@ -47,7 +48,7 @@ export default async function ReceptionistDashboardPage() {
           <Card className="bg-primary/5 border-primary/20">
             <CardContent className="p-6">
               <h3 className="font-semibold text-lg mb-4">Register Walk-In</h3>
-              <form action={createWalkIn} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <ClientForm action={createWalkIn} successMessage="Walk-in registered successfully!" className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label htmlFor="name" className="text-sm font-medium">Patient Name</label>
                   <input id="name" name="name" required placeholder="Full name"
@@ -78,10 +79,10 @@ export default async function ReceptionistDashboardPage() {
                   <input id="time" name="time" type="time" required
                     className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring" />
                 </div>
-                <div className="flex items-end">
+                <div className="flex items-end group-disabled:opacity-50">
                   <Button type="submit" className="w-full">Book Walk-In</Button>
                 </div>
-              </form>
+              </ClientForm>
             </CardContent>
           </Card>
 
@@ -110,16 +111,16 @@ export default async function ReceptionistDashboardPage() {
                           {appt.status}
                         </span>
                         {appt.status === 'REQUESTED' && (
-                          <form action={confirmAppointment}>
+                          <ClientForm action={confirmAppointment} successMessage="Appointment confirmed" resetOnSuccess={false}>
                             <input type="hidden" name="appointment_id" value={appt.id} />
-                            <button className="text-xs text-green-600 hover:underline font-medium">Confirm</button>
-                          </form>
+                            <button className="text-xs text-green-600 hover:underline font-medium group-disabled:opacity-50">Confirm</button>
+                          </ClientForm>
                         )}
                         {appt.status !== 'CANCELLED' && appt.status !== 'COMPLETED' && (
-                          <form action={cancelAppointment}>
+                          <ClientForm action={cancelAppointment} successMessage="Appointment cancelled" resetOnSuccess={false}>
                             <input type="hidden" name="appointment_id" value={appt.id} />
-                            <button className="text-xs text-destructive hover:underline">Cancel</button>
-                          </form>
+                            <button className="text-xs text-destructive hover:underline group-disabled:opacity-50">Cancel</button>
+                          </ClientForm>
                         )}
                       </div>
                     </li>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { toast } from "sonner";
 
 export function CreateStaffForm() {
   const router = useRouter();
@@ -32,8 +33,9 @@ export function CreateStaffForm() {
 
       router.refresh();
       (e.target as HTMLFormElement).reset();
+      toast.success("Staff member created successfully!");
     } catch (err: any) {
-      setError(err.message);
+      toast.error(err.message || "An error occurred");
     } finally {
       setLoading(false);
     }
@@ -41,7 +43,6 @@ export function CreateStaffForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 max-w-sm">
-      {error && <p className="text-red-500 text-sm">{error}</p>}
       <Input name="name" placeholder="Full Name" required />
       <Input name="email" type="email" placeholder="Email Address" required />
       <Input name="mobile_number" placeholder="Mobile Number" required />

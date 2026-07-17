@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import prisma from '@/utils/db';
 import { updateAppointmentStatus, addPatientNote } from './actions';
+import { ClientForm } from '@/components/ClientForm';
 
 export default async function DoctorDashboardPage() {
   const user = await getServerUser();
@@ -80,13 +81,13 @@ export default async function DoctorDashboardPage() {
 
                       {/* Step 2: Status update */}
                       {app.status !== 'COMPLETED' && app.status !== 'CANCELLED' && (
-                        <form action={updateAppointmentStatus} className="flex gap-2 flex-wrap">
+                        <ClientForm action={updateAppointmentStatus} successMessage="Status updated" resetOnSuccess={false} className="flex gap-2 flex-wrap">
                           <input type="hidden" name="appointment_id" value={app.id} />
                           {app.status === 'REQUESTED' && (
                             <button
                               name="status"
                               value="CONFIRMED"
-                              className="text-xs bg-primary/10 text-primary border border-primary/30 px-3 py-1 rounded hover:bg-primary/20 transition-colors"
+                              className="text-xs bg-primary/10 text-primary border border-primary/30 px-3 py-1 rounded hover:bg-primary/20 transition-colors group-disabled:opacity-50"
                             >
                               Confirm
                             </button>
@@ -94,18 +95,18 @@ export default async function DoctorDashboardPage() {
                           <button
                             name="status"
                             value="COMPLETED"
-                            className="text-xs bg-green-500/10 text-green-600 border border-green-500/30 px-3 py-1 rounded hover:bg-green-500/20 transition-colors"
+                            className="text-xs bg-green-500/10 text-green-600 border border-green-500/30 px-3 py-1 rounded hover:bg-green-500/20 transition-colors group-disabled:opacity-50"
                           >
                             Mark Complete
                           </button>
                           <button
                             name="status"
                             value="CANCELLED"
-                            className="text-xs bg-destructive/10 text-destructive border border-destructive/30 px-3 py-1 rounded hover:bg-destructive/20 transition-colors"
+                            className="text-xs bg-destructive/10 text-destructive border border-destructive/30 px-3 py-1 rounded hover:bg-destructive/20 transition-colors group-disabled:opacity-50"
                           >
                             Cancel
                           </button>
-                        </form>
+                        </ClientForm>
                       )}
 
                       {/* Step 3: Add patient note */}
@@ -113,7 +114,7 @@ export default async function DoctorDashboardPage() {
                         <summary className="cursor-pointer text-muted-foreground hover:text-foreground transition-colors">
                           Add Note for {app.patient.name}
                         </summary>
-                        <form action={addPatientNote} className="mt-2 space-y-2">
+                        <ClientForm action={addPatientNote} successMessage="Note saved successfully" className="mt-2 space-y-2">
                           <input type="hidden" name="patient_id" value={app.patient.id} />
                           <textarea
                             name="note"
@@ -124,11 +125,11 @@ export default async function DoctorDashboardPage() {
                           />
                           <button
                             type="submit"
-                            className="text-xs bg-primary text-primary-foreground px-3 py-1 rounded hover:opacity-90 transition-opacity"
+                            className="text-xs bg-primary text-primary-foreground px-3 py-1 rounded hover:opacity-90 transition-opacity group-disabled:opacity-50"
                           >
                             Save Note
                           </button>
-                        </form>
+                        </ClientForm>
                       </details>
 
                       {/* Step 4: View Reports */}
