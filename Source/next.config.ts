@@ -43,6 +43,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
+  serverExternalPackages: ['firebase-admin'],
 };
 
 export default nextConfig;
