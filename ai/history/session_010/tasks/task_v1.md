@@ -1,0 +1,5 @@
+- `[ ]` Move `app/patient/book` to `app/book` (public route)
+- `[ ]` Update public booking form to include Email field and remove auth checks
+- `[ ]` Update public booking action to upsert patient by email
+- `[ ]` Update `Header.tsx` to add "Book Appointment" button for public users, and change patient dashboard booking link
+- `[ ]` Update `/api/auth/register/route.ts` to link existing patients (no firebase_uid) by email instead of rejecting them
