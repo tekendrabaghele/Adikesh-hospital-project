@@ -4,6 +4,7 @@ import type { NextRequest } from 'next/server';
 const publicRoutes = new Set([
   '/',
   '/about',
+  '/book',
   '/contact',
   '/departments',
   '/doctors',
