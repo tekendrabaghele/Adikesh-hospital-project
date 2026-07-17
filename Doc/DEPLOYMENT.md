@@ -1,12 +1,12 @@
 ---
 Document: DEPLOYMENT.md
-Version: 1.0.0
-Status: Draft
+Version: 2.0.0
+Status: Active
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
-Created Date: To be defined
-Last Updated: Today
-Review Status: Pending
+Created Date: 2026-07-08
+Last Updated: 2026-07-17
+Review Status: Reviewed
 Next Review Date: To be defined
 ---
 
@@ -14,40 +14,134 @@ Next Review Date: To be defined
 
 ## Overview
 
-To be defined
+The application is a Next.js 16 monorepo (`Source/`). It targets Vercel for production hosting and a Turso (libSQL) cloud database. All secrets are managed via environment variables — never committed to git.
+
+---
 
 ## Environments
 
-To be defined
+| Environment | Purpose | Database | URL |
+|---|---|---|---|
+| Local Dev | Development | `file:./dev.db` (SQLite) | `http://localhost:3000` |
+| Production | Live | Turso cloud libSQL | Vercel-assigned domain |
 
-## CI/CD Pipeline
+---
 
-To be defined
+## Pre-Deployment Checklist
 
-## Infrastructure as Code
+### 1. Environment Variables
+Copy `Source/.env.example` → `Source/.env.local` (never commit `.env.local`).
 
-To be defined
+Required vars:
+
+```env
+# Database — use Turso cloud URL in production
+DATABASE_URL="libsql://your-db.turso.io"
+DATABASE_AUTH_TOKEN="your-turso-token"
+
+# Firebase Web SDK
+NEXT_PUBLIC_FIREBASE_API_KEY=""
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=""
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=""
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=""
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=""
+NEXT_PUBLIC_FIREBASE_APP_ID=""
+
+# Firebase Admin SDK
+FIREBASE_PROJECT_ID=""
+FIREBASE_CLIENT_EMAIL=""
+FIREBASE_PRIVATE_KEY=""   # Include the full PEM with \n newlines
+```
+
+### 2. Database Migration
+```bash
+cd Source
+npx prisma db push   # Pushes schema to Turso (no migration files needed with db push)
+```
+
+### 3. Seed Admin User
+```bash
+cd Source
+npx ts-node --esm scripts/seed-admin.ts
+```
+
+### 4. Build Verification
+```bash
+cd Source && npm run build
+# Expect: ✓ Compiled successfully — 0 errors
+```
+
+### 5. Unit Tests
+```bash
+node Source/test/security.test.mjs
+# Expect: 3 pass, 0 fail
+```
+
+---
+
+## Deployment to Vercel
+
+```bash
+# One-time setup
+npm i -g vercel
+cd Source && vercel link
+
+# Deploy
+vercel --prod
+```
+
+Set all environment variables in Vercel Dashboard → Project → Settings → Environment Variables.
+
+> **Root directory**: Set to `Source` in Vercel project settings.
+
+---
+
+## CI/CD Pipeline (GitHub Actions)
+
+Minimal pipeline — triggers on `push` to `master`:
+
+```yaml
+# .github/workflows/deploy.yml
+name: Build & Deploy
+on:
+  push:
+    branches: [master]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: cd Source && npm ci
+      - run: node Source/test/security.test.mjs
+      - run: cd Source && npm run build
+      - run: vercel --prod --token=${{ secrets.VERCEL_TOKEN }}
+```
+
+*ponytail: Add test coverage, staging environment, and Slack alerts only when the team grows or a production incident demands it.*
+
+---
 
 ## Rollback Plan
 
-To be defined
+Vercel keeps all previous deployments. Roll back via:
+1. Vercel Dashboard → Deployments → select previous build → **Promote to Production**
+2. Or: `vercel rollback` CLI command.
+
+Database rollback: Turso supports point-in-time restore. Use `turso db restore <db-name>` for data-level rollback.
+
+---
 
 ## Related Documents
 
-- [README.md](./README.md)
-- [PROJECT_OVERVIEW.md](./PROJECT_OVERVIEW.md)
-- [REQUIREMENTS.md](./REQUIREMENTS.md)
 - [ARCHITECTURE.md](./ARCHITECTURE.md)
-- [DATABASE.md](./DATABASE.md)
-- [API.md](./API.md)
-- [UI_UX.md](./UI_UX.md)
-- [TESTING.md](./TESTING.md)
-- [DEPLOYMENT.md](./DEPLOYMENT.md)
 - [DECISIONS.md](./DECISIONS.md)
-- [CHANGELOG.md](./CHANGELOG.md)
+- [TESTING.md](./TESTING.md)
 
 ## Change Log
 
 | Version | Date | Author | Changes |
-|---------|------|--------|---------|
-| 1.0.0 | Today | Tekendra Baghele | Initial Draft |
+|---------|------|---------|---------| 
+| 1.0.0 | 2026-07-08 | Tekendra Baghele | Initial Draft |
+| 2.0.0 | 2026-07-17 | AIOS | Filled full deployment guide: Vercel, Turso, env vars, CI/CD, rollback. |

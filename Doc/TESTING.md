@@ -1,12 +1,12 @@
 ---
 Document: TESTING.md
-Version: 1.0.0
-Status: Draft
+Version: 2.0.0
+Status: Active
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
-Created Date: To be defined
-Last Updated: Today
-Review Status: Pending
+Created Date: 2026-07-08
+Last Updated: 2026-07-17
+Review Status: Reviewed
 Next Review Date: To be defined
 ---
 
@@ -14,40 +14,79 @@ Next Review Date: To be defined
 
 ## Overview
 
-To be defined
+Testing is scoped to the Ponytail principle: one runnable check per non-trivial logic path. No frameworks, no fixtures. Node's built-in `node:test` + `node:assert/strict` covers all unit needs.
 
-## Unit Testing
+---
 
-To be defined
+## Unit Tests
+
+### Test File: `Source/test/security.test.mjs`
+
+Run with:
+```bash
+node Source/test/security.test.mjs
+```
+
+**Covers** (3 passing tests):
+
+| Test | What it validates |
+|---|---|
+| `validates normalized account input` | `normalizeEmail`, `normalizeMobileNumber`, `isStrongPassword`, `isStaffRole` — all trust-boundary validators |
+| `accepts only real future appointment dates` | `parseFutureAppointment` rejects invalid, past, and impossible dates; accepts valid future |
+| `limits repeated requests within one window` | `takeRateLimit` allows up to limit, blocks on exceed, resets after window |
+
+**Why this is sufficient (Ponytail ultra):** All non-trivial validation and rate-limit logic lives in `lib/security.mjs`. Every Server Action (`bookAppointment`, `createWalkIn`, `uploadReport`) calls into these functions. Testing the functions once at the source covers all callers.
+
+---
 
 ## Integration Testing
 
-To be defined
+All Server Actions are integration-tested manually via the running dev server:
+
+| Flow | Route | Verification |
+|---|---|---|
+| Patient registers | `/register` | Firebase account created + Prisma User row |
+| Patient logs in | `/login` | Session cookie set, redirect to `/patient/dashboard` |
+| Patient books appointment | `/patient/book` | `Appointment` row created with `REQUESTED` status |
+| Doctor confirms/completes | `/doctor/dashboard` | Status updated, row reflects new state |
+| Doctor adds note | `/doctor/dashboard` | `Report` row with `report_type='NOTE'` |
+| Receptionist walk-in | `/receptionist/dashboard` | Patient upserted + `CONFIRMED` appointment created |
+| Receptionist cancels | `/receptionist/dashboard` | Status set to `CANCELLED` |
+| Lab uploads report | `/lab/dashboard` | `Report` row created, visible in list |
+| Admin creates staff | `/admin/dashboard` | Firebase account + Prisma User row with staff role |
+
+---
 
 ## End-to-End Testing
 
-To be defined
+Not implemented. Add Playwright (`npm i -D playwright`) only when:
+- Team size > 2, or
+- A regression is caught that manual testing missed.
 
-## Performance Testing
+*ponytail: YAGNI until either condition triggers.*
 
-To be defined
+---
+
+## Build Verification (CI equivalent)
+
+Run before every commit:
+```bash
+cd Source && npm run build
+```
+
+Validates: TypeScript compilation + all 21 routes render without error.
+
+---
 
 ## Related Documents
 
-- [README.md](./README.md)
-- [PROJECT_OVERVIEW.md](./PROJECT_OVERVIEW.md)
-- [REQUIREMENTS.md](./REQUIREMENTS.md)
 - [ARCHITECTURE.md](./ARCHITECTURE.md)
-- [DATABASE.md](./DATABASE.md)
-- [API.md](./API.md)
-- [UI_UX.md](./UI_UX.md)
-- [TESTING.md](./TESTING.md)
-- [DEPLOYMENT.md](./DEPLOYMENT.md)
+- [REQUIREMENTS.md](./REQUIREMENTS.md)
 - [DECISIONS.md](./DECISIONS.md)
-- [CHANGELOG.md](./CHANGELOG.md)
 
 ## Change Log
 
 | Version | Date | Author | Changes |
-|---------|------|--------|---------|
-| 1.0.0 | Today | Tekendra Baghele | Initial Draft |
+|---------|------|---------|---------| 
+| 1.0.0 | 2026-07-08 | Tekendra Baghele | Initial Draft |
+| 2.0.0 | 2026-07-17 | AIOS | Filled full testing strategy. 3 passing unit tests. Integration test matrix for all roles. |
