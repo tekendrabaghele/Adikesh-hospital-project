@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import prisma from '@/utils/db';
 import { CreateStaffForm } from './CreateStaffForm';
+import { ClientForm } from '@/components/ClientForm';
+import { removeStaff } from './actions';
 
 export default async function AdminDashboardPage() {
   const user = await getServerUser();
@@ -91,9 +93,15 @@ export default async function AdminDashboardPage() {
                       <p className="font-medium">{s.name}</p>
                       <p className="text-xs text-muted-foreground">{s.email}</p>
                     </div>
-                    <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full font-semibold">
-                      {s.role}
-                    </span>
+                    <div className="flex items-center gap-4">
+                      <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full font-semibold">
+                        {s.role}
+                      </span>
+                      <ClientForm action={removeStaff} successMessage="Staff removed successfully!" className="flex items-center">
+                        <input type="hidden" name="staff_id" value={s.id} />
+                        <button type="submit" className="text-xs text-destructive hover:underline group-disabled:opacity-50">Remove</button>
+                      </ClientForm>
+                    </div>
                   </li>
                 ))}
               </ul>
