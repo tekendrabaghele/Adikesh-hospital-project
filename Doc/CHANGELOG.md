@@ -1,6 +1,43 @@
 ---
 Document: CHANGELOG.md
-Version: 2.2.0
+Version: 2.4.0
+Status: Active
+Owner: Tekendra Baghele
+Maintainer: Tekendra Baghele
+Created Date: 2026-07-08
+Last Updated: 2026-07-17
+Review Status: Reviewed
+Next Review Date: To be defined
+---
+
+# Changelog
+
+## Overview
+
+All notable changes to this project are documented in this file following [Keep a Changelog](https://keepachangelog.com) format.
+
+---
+
+## [0.8.0] — 2026-07-17
+
+### Added
+- **Appointment Slot Conflict Checking**: Upgraded the public booking form from a free-form `<input type="time">` to a dynamic, interactive Client Component (`BookForm.tsx`) that fetches available 30-minute slots (09:00–17:00) from the live database. Prevents all double-bookings.
+- **Backend Slot Enforcement**: Added server-side validation in `bookAppointment()` action to ensure times are strictly on 30-minute boundaries. Prisma's `@@unique([doctor_id, appointment_date])` handles any race conditions.
+- **Past Slot Filtering**: Automatically hides slots that are in the past when booking for today's date.
+
+---
+
+## [0.7.0] — 2026-07-17
+
+### Added
+- **Admin: Clinical Data Management**: New protected `/admin/data` route enabling Admins to Create and Delete Departments and Services (with pricing) from a clean UI.
+- **Dynamic Public Departments Page**: `/departments` page now fetches live data from the Turso database instead of static hardcoded arrays.
+- **Dynamic Public Services Page**: Created `/services` page fetching all hospital services and pricing dynamically from the database.
+- **Admin Dashboard Link**: Added a prominent "Manage Clinical Data" button on the Admin Dashboard linking to `/admin/data`.
+
+---
+
+## [0.6.0] — 2026-07-17
 Status: Active
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
