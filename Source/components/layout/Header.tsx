@@ -13,7 +13,7 @@ export async function Header() {
       case 'PATIENT':
         return [
           { href: '/patient/dashboard', label: 'Dashboard' },
-          { href: '/patient/book', label: 'Book Appointment' },
+          { href: '/book', label: 'Book Appointment' },
           { href: '/patient/reports', label: 'My Reports' },
         ];
       case 'DOCTOR':
@@ -68,12 +68,20 @@ export async function Header() {
               </Button>
             </form>
           ) : (
-            <Link
-              href="/login"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2"
-            >
-              Portal Login
-            </Link>
+            <>
+              <Link
+                href="/book"
+                className="hidden md:inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2"
+              >
+                Book Appointment
+              </Link>
+              <Link
+                href="/login"
+                className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-background hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2"
+              >
+                Portal Login
+              </Link>
+            </>
           )}
         </div>
       </div>

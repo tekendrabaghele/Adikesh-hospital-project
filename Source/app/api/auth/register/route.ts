@@ -65,6 +65,22 @@ export async function POST(req: Request) {
     }
 
     if (existingUser) {
+      if (!existingUser.firebase_uid) {
+        // Link public booked patient to this new auth account
+        const updatedUser = await prisma.user.update({
+          where: { id: existingUser.id },
+          data: {
+            firebase_uid: firebaseUid,
+            name: normalizedName,
+            mobile_number: mobileNumber,
+          },
+        });
+        return NextResponse.json({
+          success: true,
+          user: { id: updatedUser.id, name: updatedUser.name, role: updatedUser.role },
+        });
+      }
+
       await authAdmin.deleteUser(firebaseUid);
       return NextResponse.json(
         { error: 'An account with this email already exists.' },

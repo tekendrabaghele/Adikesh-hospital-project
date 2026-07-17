@@ -1,28 +1,34 @@
 'use server';
 
 import { redirect } from 'next/navigation';
-import { revalidatePath } from 'next/cache';
 import { Prisma } from '@prisma/client';
-import { getServerUser } from '@/lib/auth/server-user';
-import { parseFutureAppointment } from '@/lib/security.mjs';
+import { parseFutureAppointment, normalizeEmail, normalizeName, normalizeMobileNumber } from '@/lib/security.mjs';
 import prisma from '@/utils/db';
 
 export async function bookAppointment(formData: FormData) {
-  const user = await getServerUser();
-  if (!user || user.role !== 'PATIENT') {
-    redirect('/login');
+  const hospital = await prisma.hospital.findFirst();
+  if (!hospital) {
+    throw new Error("System is not configured");
   }
 
+  const nameRaw = formData.get('name');
+  const emailRaw = formData.get('email');
+  const mobileRaw = formData.get('mobile');
   const doctorId = formData.get('doctor_id');
   const dateValue = formData.get('date');
   const timeValue = formData.get('time');
 
+  const name = normalizeName(nameRaw);
+  const email = normalizeEmail(emailRaw);
+  const mobile = normalizeMobileNumber(mobileRaw);
+
   if (
     typeof doctorId !== 'string' ||
     typeof dateValue !== 'string' ||
-    typeof timeValue !== 'string'
+    typeof timeValue !== 'string' ||
+    !name || !email || !mobile
   ) {
-    throw new Error('Please complete all appointment fields.');
+    throw new Error('Please complete all valid appointment fields.');
   }
 
   const appointmentDate = parseFutureAppointment(dateValue, timeValue);
@@ -33,7 +39,7 @@ export async function bookAppointment(formData: FormData) {
   const doctor = await prisma.user.findFirst({
     where: {
       id: doctorId,
-      hospital_id: user.hospital_id,
+      hospital_id: hospital.id,
       role: 'DOCTOR',
       status: 'ACTIVE',
     },
@@ -45,10 +51,27 @@ export async function bookAppointment(formData: FormData) {
   }
 
   try {
+    // Upsert patient based on email
+    const patient = await prisma.user.upsert({
+      where: { email },
+      update: {
+        name,
+        mobile_number: mobile,
+      },
+      create: {
+        email,
+        name,
+        mobile_number: mobile,
+        role: 'PATIENT',
+        status: 'ACTIVE',
+        hospital_id: hospital.id,
+      },
+    });
+
     await prisma.appointment.create({
       data: {
-        hospital_id: user.hospital_id,
-        patient_id: user.id,
+        hospital_id: hospital.id,
+        patient_id: patient.id,
         doctor_id: doctor.id,
         appointment_date: appointmentDate,
         status: 'REQUESTED',
@@ -64,6 +87,5 @@ export async function bookAppointment(formData: FormData) {
     throw error;
   }
 
-  revalidatePath('/patient/dashboard');
-  redirect('/patient/dashboard');
+  redirect('/book?success=1');
 }
