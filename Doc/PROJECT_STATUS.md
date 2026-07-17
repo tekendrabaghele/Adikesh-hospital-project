@@ -38,7 +38,7 @@
 | **Admin** `/admin/dashboard` | Patient count, doctor count, staff list, CreateStaffForm, Clinical Data Management | Revenue is hardcoded ₹0 |
 | **Patient** `/patient/dashboard` | Upcoming appointments (live DB), recent reports (live DB), Book button, View History | None |
 | **Patient** `/patient/reports` | View all lab reports, download/view file links | None |
-| **Patient** `/patient/book` | Doctor select (live DB), date/time picker, `bookAppointment` Server Action | No slot availability check — any date/time works |
+| **Patient** `/patient/book` | Doctor select (live DB), date/time picker, `bookAppointment` Server Action, dynamic slot availability (prevents double-booking) | None |
 | **Doctor** `/doctor/dashboard` | Appointment list + status update (CONFIRMED/COMPLETED/CANCELLED), Patient Notes via `addPatientNote`, View patient lab reports | No patient search |
 | **Receptionist** `/receptionist/dashboard` | Walk-in registration form, today's queue (live DB), confirm & cancel buttons | None |
 | **Lab Tech** `/lab/dashboard` | Upload report form (by patient mobile), report type select, recent uploads list, real Firebase Storage file upload | None |
@@ -51,7 +51,6 @@
 |---|---|
 | Admin "Today's Revenue" | Hardcoded ₹0 — no billing module |
 | Doctor dashboard | No search for patients |
-| Appointment booking | No slot conflict/availability check |
 | Admin | Cannot manage announcements |
 
 ---
@@ -61,7 +60,7 @@
 ### High Priority (Core Functionality)
 | Feature | Why Important |
 |---|---|
-| **Appointment slot availability** | Double-booking is possible right now |
+| (None outstanding) | Core modules completed |
 
 ### Medium Priority (UX Polish)
 | Feature | Why Important |
@@ -89,4 +88,5 @@
 [x] 5. Sidebar nav for dashboards   ← UX is unusable without navigation
 [x] 6. Toast feedback on all forms  ← users don't know if actions succeeded
 [x] 7. Admin: departments/services  ← public site pages are fully static
+[x] 8. Appointment slot conflicts   ← dynamic slots in booking form
 ```

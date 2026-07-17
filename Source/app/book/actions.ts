@@ -36,6 +36,11 @@ export async function bookAppointment(formData: FormData) {
     throw new Error('Choose a valid future appointment time.');
   }
 
+  const minutes = appointmentDate.getMinutes();
+  if (minutes !== 0 && minutes !== 30) {
+    throw new Error('Appointments must be booked in 30-minute slots.');
+  }
+
   const doctor = await prisma.user.findFirst({
     where: {
       id: doctorId,
