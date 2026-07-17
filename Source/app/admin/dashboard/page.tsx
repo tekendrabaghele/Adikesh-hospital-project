@@ -82,7 +82,7 @@ export default async function AdminDashboardPage() {
               </p>
             ) : (
               <ul className="space-y-4">
-                {staff.map((s) => (
+                {staff.map((s: any) => (
                   <li
                     key={s.id}
                     className="flex justify-between items-center border-b pb-2"
