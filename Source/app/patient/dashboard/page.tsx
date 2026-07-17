@@ -93,9 +93,11 @@ export default async function PatientDashboardPage() {
                     ))}
                   </ul>
                 )}
-                <Button variant="outline" className="w-full">
-                  View History
-                </Button>
+                <Link href="/patient/reports" className="block w-full">
+                  <Button variant="outline" className="w-full">
+                    View All Reports
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
           </div>
