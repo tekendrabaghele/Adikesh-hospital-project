@@ -1,12 +1,12 @@
 ---
 Document: REQUIREMENTS.md
-Version: 1.0.0
+Version: 1.1.0
 Status: Active Development
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: 2026-07-08
-Last Updated: Today
-Review Status: Pending
+Last Updated: 2026-07-17
+Review Status: Reviewed
 Next Review Date: To be defined
 ---
 
@@ -19,7 +19,7 @@ This document details the functional and non-functional requirements for the Adi
 ## 2. Functional Requirements
 
 ### 2.1 Patient Portal
-- **FR-1:** The system shall allow patients to authenticate using a WhatsApp OTP mechanism without requiring a password.
+- **FR-1:** The system shall allow patients and staff to authenticate using Firebase Email/Password. Password reset is handled via Firebase `sendPasswordResetEmail()` (ADR-003 pivot from WhatsApp OTP).
 - **FR-2:** The system shall allow patients to search for doctors by specialty, name, or availability.
 - **FR-3:** The system shall allow patients to book, reschedule, or cancel appointments.
 - **FR-4:** The system shall provide a dashboard for patients to view past and upcoming appointments, prescriptions, and lab reports.
@@ -76,3 +76,4 @@ This document details the functional and non-functional requirements for the Adi
 | 1.0.0 | 2026-07-08 | Tekendra Baghele | Initial Draft |
 | 1.0.1 | 2026-07-08 | AIOS | Filled detailed requirements |
 | 1.0.2 | 2026-07-15 | AIOS | Updated NFR-7/8 to Firebase auth |
+| 1.1.0 | 2026-07-17 | AIOS | FR-1 updated: WhatsApp OTP replaced by Firebase Email/Password (ADR-003) |

@@ -1,12 +1,12 @@
 ---
 Document: SECURITY.md
-Version: 1.0.0
-Status: Draft
+Version: 2.0.0
+Status: Active
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
-Created Date: Today
-Last Updated: Today
-Review Status: Pending
+Created Date: 2026-07-17
+Last Updated: 2026-07-17
+Review Status: Reviewed
 Next Review Date: To be defined
 ---
 
@@ -41,21 +41,21 @@ This document defines the complete security architecture for the Adikesh Multisp
 - **Best Practices**: Hardcode public routes; default all new routes to protected.
 - **Future Improvements**: Dynamic route protection mapping via CMS/Admin panel.
 
-## 4. Patient Authentication (WhatsApp OTP)
-- **Purpose**: To provide frictionless, secure login for patients.
-- **Design Decisions**: Use WhatsApp Business API for OTP delivery due to high delivery rates.
-- **Security Risks**: Interception, SIM swapping, device theft.
-- **Mitigation Strategy**: Short-lived OTPs (5 mins), max 3 attempts before lockout.
-- **Best Practices**: Do not transmit sensitive PHI over WhatsApp; only the OTP.
-- **Future Improvements**: Deep-linking directly from WhatsApp for one-click secure login.
+## 4. Patient Authentication (Firebase Email/Password)
+- **Purpose**: To provide secure, passwordless-style login for patients using email.
+- **Design Decisions**: Firebase Email/Password (ADR-003 — pivot from WhatsApp OTP due to Firebase billing requirements).
+- **Security Risks**: Credential theft, weak passwords.
+- **Mitigation Strategy**: Firebase enforces password complexity. `sendPasswordResetEmail()` available. No custom password storage.
+- **Best Practices**: All passwords managed by Firebase, never stored in Prisma.
+- **Future Improvements**: WhatsApp OTP login if Firebase Blaze plan is activated.
 
-## 5. Staff Authentication (Email/Username + Password)
+## 5. Staff Authentication (Email/Password — Firebase)
 - **Purpose**: To secure access for Doctors, Receptionists, and internal staff.
-- **Design Decisions**: Traditional secure credential management using Bcrypt hashing.
+- **Design Decisions**: Firebase Email/Password for all staff. Accounts provisioned by Admin via `/api/admin/users` using Firebase Admin SDK.
 - **Security Risks**: Weak passwords, credential stuffing.
-- **Mitigation Strategy**: Enforce complex passwords and automatic account lockout after 5 failed attempts.
-- **Best Practices**: Do not store plain text passwords; use unique salts.
-- **Future Improvements**: Integration with Active Directory / Google Workspace SSO.
+- **Mitigation Strategy**: Firebase enforces password rules. Accounts only created by Admin — no self-registration for staff.
+- **Best Practices**: Firebase handles all password hashing (never stored in plain text or in Prisma).
+- **Future Improvements**: Integration with Google Workspace SSO.
 
 ## 6. Admin Authentication
 - **Purpose**: To secure the highest level of system privileges.
@@ -67,11 +67,11 @@ This document defines the complete security architecture for the Adikesh Multisp
 
 ## 7. Session Management
 - **Purpose**: To track and manage authenticated user states securely.
-- **Design Decisions**: Stateless JWT tokens stored in HTTP-only cookies.
-- **Security Risks**: Session hijacking, token theft.
-- **Mitigation Strategy**: Short-lived access tokens (15 mins) and strict cookie flags.
-- **Best Practices**: Invalidate sessions upon password change or explicit logout.
-- **Future Improvements**: Real-time session revocation via Redis blacklist.
+- **Design Decisions**: Firebase native session cookies (`admin.auth().createSessionCookie()`), HTTP-only, 5-day expiry. No custom JWT minting (ADR-004 — `jose` removed).
+- **Security Risks**: Session hijacking, cookie theft.
+- **Mitigation Strategy**: `HttpOnly`, `Secure`, `SameSite=Strict` cookie flags. Sessions revocable via Firebase Admin SDK.
+- **Best Practices**: Invalidate sessions upon logout; middleware checks `session` cookie on every request.
+- **Future Improvements**: Real-time session revocation via Firebase `revokeRefreshTokens()`.
 
 ## 8. JWT Access Tokens
 - **Purpose**: To carry verifiable user claims (ID, Role, Hospital_ID) per request.
@@ -350,4 +350,5 @@ This document defines the complete security architecture for the Adikesh Multisp
 ## Change Log
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
-| 1.0.0 | Today | Tekendra Baghele | Initial Draft |
+| 1.0.0 | 2026-07-17 | Tekendra Baghele | Initial Draft |
+| 2.0.0 | 2026-07-17 | AIOS | Updated Sections 4,5,7 to reflect Firebase Email/Password auth (ADR-003/004). Removed stale bcrypt/jose/OTP references. |

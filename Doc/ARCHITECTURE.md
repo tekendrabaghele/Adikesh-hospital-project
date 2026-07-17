@@ -5,8 +5,8 @@ Status: Active Development
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: 2026-07-08
-Last Updated: 2026-07-09
-Review Status: Reviewed
+Last Updated: 2026-07-17
+  Review Status: Reviewed
 Next Review Date: To be defined
 ---
 
@@ -36,8 +36,9 @@ The Adikesh Multispeciality Hospital platform is built on a modern, decoupled we
 - **Active Auth Routes:** `/api/auth/verify-firebase`, `/api/auth/register`, `/api/auth/logout`.
 
 ### 2.4 Database Layer
-- **Relational Database:** SQLite (local dev via Turso libSQL).
+- **Relational Database:** SQLite (local dev via `file:./dev.db`) → Turso libSQL cloud in production (`libsql://...turso.io`).
 - **ORM:** Prisma with `@prisma/adapter-libsql`.
+- **Schema Changes (session_003):** `firebase_uid` field added to `User` model to map Firebase Auth accounts to Prisma records.
 
 ## 3. Directory Structure
 
@@ -54,6 +55,8 @@ The Adikesh Multispeciality Hospital platform is built on a modern, decoupled we
 1. **Server-Side Rendering (SSR) & Static Site Generation (SSG):** Public pages (`/`, `/about`) use SSG. Dashboard pages use SSR.
 2. **Firebase-First Auth (ADR-003):** All authentication is delegated to Firebase. No local passwords. No custom JWT library. Firebase session cookies replace the former `jose`-based system.
 3. **Ponytail Cleanup (2026-07-09):** Removed speculative DI repository/service layers, 5 dead API routes, and the `jose`/`bcrypt` dependencies. See `DECISIONS.md` ADR-004.
+4. **Turso Cloud DB (2026-07-17):** Production database migrated from local SQLite to Turso cloud libSQL to support Vercel serverless. See `DECISIONS.md` ADR-005.
+5. **jose Downgrade Override (2026-07-17):** NPM `overrides` added to `package.json` to force `jose@^4.15.5` preventing Turbopack `ERR_REQUIRE_ESM` crash. See `DECISIONS.md` ADR-005.
 
 ## 5. Security Architecture
 
@@ -78,3 +81,4 @@ Refer to [SECURITY.md](./SECURITY.md) for in-depth details on authentication, JW
 | 1.0.0 | 2026-07-08 | Tekendra Baghele | Initial Draft |
 | 1.0.1 | 2026-07-08 | AIOS | Filled detailed architecture documentation |
 | 2.0.0 | 2026-07-09 | AIOS | Pivot to Firebase Email Auth. Removed mock DI layers, dead API routes, jose/bcrypt. Session now uses Firebase native session cookies. |
+| 2.1.0 | 2026-07-17 | AIOS | Added Turso cloud DB, firebase_uid, ADR-005/006 cross-references. |

@@ -78,6 +78,24 @@ Validates: TypeScript compilation + all 21 routes render without error.
 
 ---
 
+## Troubleshooting & Common Gotchas
+
+### Firebase Rate Limiting (`auth/too-many-requests`)
+Firebase Auth temporarily bans IP addresses if too many failed login attempts occur. 
+**Fix:** Switch to a mobile hotspot to change IP, or create a brand new user via `seed-admin.ts` to bypass the email-specific block.
+
+### Vercel Environment Variables Missing
+If client-side Firebase SDK crashes instantly with `invalid-api-key` or similar on production, it means Vercel didn't receive the `.env` variables.
+**Fix:** Run `node scripts/upload-env.js` locally to push keys to Vercel.
+
+### Vercel Local Testing
+To test Vercel production variables locally:
+```bash
+npx vercel env pull .env.vercel --environment=production
+```
+
+---
+
 ## Related Documents
 
 - [ARCHITECTURE.md](./ARCHITECTURE.md)

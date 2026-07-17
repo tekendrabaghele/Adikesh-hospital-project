@@ -86,11 +86,13 @@ node Source/test/security.test.mjs
 npm i -g vercel
 cd Source && vercel link
 
+# Upload Environment Variables (Mandatory)
+# Since .env is in .gitignore, Vercel will not have Firebase keys. Run:
+node scripts/upload-env.js
+
 # Deploy
 vercel --prod
 ```
-
-Set all environment variables in Vercel Dashboard → Project → Settings → Environment Variables.
 
 > **Root directory**: Set to `Source` in Vercel project settings.
 

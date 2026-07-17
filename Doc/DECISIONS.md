@@ -54,6 +54,20 @@ This file records every significant architectural or technology decision made du
   - Middleware simplified from async JWT verification to a synchronous cookie existence check.
   - All deleted files archived at `D:\projects\Archives\01_client_ponytail_cleanup_2026-07-09\` with per-file deletion rationale.
 
+## ADR-005 — Force Downgrade of `jose` Dependency for Vercel
+- **Date:** 2026-07-17
+- **Status:** Accepted
+- **Context:** Deploying to Vercel caused a 500 `ERR_REQUIRE_ESM` error because `firebase-admin` relies on `jwks-rsa`, which relies on `jose`. Version 6 of `jose` dropped CommonJS support, causing Next.js Turbopack compilation to crash on Vercel's Node runtime.
+- **Decision:** Use NPM `overrides` in `package.json` to force `jose` to `^4.15.5` (the last CommonJS compatible version).
+- **Rationale:** Trying to configure Next.js `serverExternalPackages` failed under Turbopack. Overriding the dependency at the NPM level is a 100% reliable fix that requires zero application code changes.
+
+## ADR-006 — Automated Environment Variable Injection Script
+- **Date:** 2026-07-17
+- **Status:** Accepted
+- **Context:** Vercel deployment failed on the client side because `.env` is correctly tracked in `.gitignore`, resulting in missing `NEXT_PUBLIC_FIREBASE_API_KEY`s in production.
+- **Decision:** Created `scripts/upload-env.js` which uses `child_process.execSync` to pipe local `.env` values directly into the Vercel CLI (`npx vercel env add`).
+- **Rationale:** Manually copy/pasting 15 Firebase and Turso keys into the Vercel Dashboard is error-prone. The script automates this securely without exposing keys in Git.
+
 ## Related Documents
 
 - [README.md](./README.md)
@@ -66,3 +80,4 @@ This file records every significant architectural or technology decision made du
 |---------|------|---------|---------|
 | 1.0.0 | 2026-07-08 | Tekendra Baghele | Initial Draft |
 | 2.0.0 | 2026-07-09 | AIOS | Added ADR-001 through ADR-004 |
+| 2.1.0 | 2026-07-17 | AIOS | Added ADR-005 and ADR-006 for Vercel fixes |

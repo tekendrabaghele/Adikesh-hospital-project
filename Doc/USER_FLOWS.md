@@ -47,22 +47,22 @@ This document outlines the step-by-step user workflows for the Adikesh Multispec
 
 ---
 
-## 3. WhatsApp OTP Login
+## 3. Patient Login (Firebase Email/Password)
 - **Actor**: Patient
-- **Preconditions**: Patient must have an active WhatsApp account linked to their mobile number.
+- **Preconditions**: Patient account exists in Firebase (created at registration).
 - **Main Flow**:
-  1. Patient enters their mobile number on the login screen.
-  2. System verifies the number format.
-  3. System generates a 6-digit OTP and dispatches it via WhatsApp API.
-  4. Patient enters the OTP on the web interface.
-  5. System validates OTP.
-  6. Secure JWT HTTP-only cookie is set. Patient is redirected to Dashboard.
-- **Alternative Flow**: Patient requests OTP via standard SMS if WhatsApp is unavailable.
+  1. Patient enters their Email and Password on the login screen.
+  2. Firebase client SDK validates credentials via `signInWithEmailAndPassword()`.
+  3. On success, Firebase returns an ID token.
+  4. Client POSTs the ID token to `POST /api/auth/verify-firebase`.
+  5. Server verifies the ID token via Firebase Admin SDK.
+  6. Firebase native HTTP-only session cookie is set (`admin.auth().createSessionCookie()`). Patient is redirected to `/patient/dashboard`.
+- **Alternative Flow**: Patient clicks "Forgot Password?" → Firebase `sendPasswordResetEmail()` is triggered.
 - **Exception Flow**:
-  - OTP expires (User requests a new one).
-  - Invalid OTP entered (Displays error message).
-- **Security Notes**: Rate limit OTP generation (e.g., max 3 requests per 5 mins). OTPs expire in 10 minutes.
-- **Future Expansion**: WhatsApp direct deep-link login without typing OTP.
+  - Wrong credentials → Firebase returns `auth/wrong-password`, generic error shown.
+  - Too many failed attempts → Firebase returns `auth/too-many-requests` (IP-level rate limit).
+- **Security Notes**: Firebase handles brute-force protection. Session cookie is HTTP-only, Secure, SameSite=Strict, 5-day expiry.
+- **Future Expansion**: WhatsApp OTP login if Firebase Blaze plan activated.
 
 ---
 
@@ -173,17 +173,18 @@ This document outlines the step-by-step user workflows for the Adikesh Multispec
 
 ---
 
-## 11. Doctor Login
-- **Actor**: Doctor
-- **Preconditions**: Doctor account exists.
+## 11. Doctor / Staff Login
+- **Actor**: Doctor, Receptionist, Lab Tech
+- **Preconditions**: Staff account provisioned by Admin via `/api/admin/users`.
 - **Main Flow**:
-  1. Enters Email/ID and Password.
-  2. Backend validates credentials.
-  3. Sets secure JWT cookie with `role: doctor`.
-  4. Redirects to Doctor Dashboard.
-- **Alternative Flow**: OAuth login via Hospital Google Workspace.
-- **Exception Flow**: Incorrect password (Shows error).
-- **Security Notes**: Rate limit login attempts to prevent brute force.
+  1. Enters Email and Password on `/login`.
+  2. Firebase client SDK validates credentials.
+  3. Client POSTs ID token to `POST /api/auth/verify-firebase`.
+  4. Firebase Admin SDK creates HTTP-only session cookie with `role: doctor` (or respective role).
+  5. Middleware reads `role` cookie and redirects to the appropriate dashboard.
+- **Alternative Flow**: OAuth login via Hospital Google Workspace (Future).
+- **Exception Flow**: Incorrect password → Firebase generic error shown.
+- **Security Notes**: Firebase rate-limits failed attempts automatically. Role is set server-side, not client-side.
 - **Future Expansion**: Enforce 2FA/MFA for all medical staff.
 
 ---
@@ -272,10 +273,11 @@ This document outlines the step-by-step user workflows for the Adikesh Multispec
 - **Preconditions**: User is logged in.
 - **Main Flow**:
   1. User clicks 'Logout' in the header/sidebar.
-  2. Backend invalidates JWT (if using sessions or redis blacklist) and clears HTTP-only cookie.
-  3. Redirects to public Home Page.
-- **Alternative Flow**: Local storage cleared simultaneously.
-- **Exception Flow**: Network drop during logout (Cookie cleared locally).
+  2. Client calls `POST /api/auth/logout`.
+  3. Backend clears the `session` and `role` HTTP-only cookies.
+  4. Redirects to public Home Page.
+- **Alternative Flow**: Firebase `revokeRefreshTokens()` called for high-security logout.
+- **Exception Flow**: Network drop during logout (Cookie cleared locally via client SDK).
 - **Security Notes**: Vital for shared devices in the hospital.
 - **Future Expansion**: Global logout across all devices.
 
@@ -378,3 +380,4 @@ This document outlines the step-by-step user workflows for the Adikesh Multispec
 |---------|------|--------|---------|
 | 1.0.0 | 2026-07-08 | Tekendra Baghele | Initial Draft |
 | 1.0.1 | 2026-07-15 | AIOS | Added Staff Creation Workflow |
+| 2.0.0 | 2026-07-17 | AIOS | Flow 3 rewritten: WhatsApp OTP → Firebase Email/Password. Flow 11 updated for Firebase session cookie. Flow 17 updated for cookie-based logout. |

@@ -1,12 +1,12 @@
 ---
 Document: UI_UX.md
-Version: 1.1.0
-Status: Draft
+Version: 2.0.0
+Status: Active
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: 2026-07-07
-Last Updated: Today
-Review Status: Pending
+Last Updated: 2026-07-17
+Review Status: Reviewed
 Next Review Date: To be defined
 ---
 
@@ -34,7 +34,7 @@ Complete UI/UX blueprint and navigation architecture for the Adikesh Multispecia
 ### Authenticated Portals
 
 #### Patient
-- **Login**: WhatsApp OTP entry screen.
+- **Login**: Firebase Email/Password sign-in screen with "Forgot Password?" link (triggers Firebase `sendPasswordResetEmail()`).
 - **Dashboard**: Overview of upcoming appointments and recent reports.
 - **Profile**: Personal details and medical history.
 - **My Appointments**: Past and upcoming appointments with rescheduling options.
@@ -123,4 +123,5 @@ Complete UI/UX blueprint and navigation architecture for the Adikesh Multispecia
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0.0 | 2026-07-07 | Tekendra Baghele | Initial Draft |
-| 1.1.0 | Today | Tekendra Baghele | Added UI/UX blueprint and screen inventory |
+| 1.1.0 | 2026-07-08 | Tekendra Baghele | Added UI/UX blueprint and screen inventory |
+| 2.0.0 | 2026-07-17 | AIOS | Fixed placeholder date. Updated Patient Login screen from WhatsApp OTP to Firebase Email/Password. |

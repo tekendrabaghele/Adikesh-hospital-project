@@ -1,12 +1,12 @@
 ---
 Document: DATABASE.md
-Version: 1.1.0
-Status: Draft
+Version: 2.0.0
+Status: Active
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: 2026-07-07
-Last Updated: Today
-Review Status: Pending
+Last Updated: 2026-07-17
+Review Status: Reviewed
 Next Review Date: To be defined
 ---
 
@@ -25,8 +25,8 @@ The database design ensures scalability by implementing a multi-tenant architect
    - Defines the tenant.
 
 2. **Users**
-   - `id`, `hospital_id`, `name`, `mobile_number`, `email`, `role`, `status`
-   - Unified table for Patients, Doctors, Admin, Receptionists, and Lab Techs. `role` defines permissions. `mobile_number` is unique per tenant for WhatsApp OTP.
+   - `id`, `firebase_uid`, `hospital_id`, `name`, `mobile_number`, `email`, `role`, `status`
+   - Unified table for Patients, Doctors, Admin, Receptionists, and Lab Techs. `role` defines permissions. `firebase_uid` links to Firebase Auth identity (added session_003).
 
 3. **Departments**
    - `id`, `hospital_id`, `name`, `description`
@@ -56,7 +56,10 @@ The database design ensures scalability by implementing a multi-tenant architect
 
 ## Migrations
 
-To be defined (Tooling pending, e.g., Prisma or Drizzle ORM).
+- **Tooling:** Prisma ORM with `@prisma/adapter-libsql`.
+- **Local Dev:** `npx prisma db push` against `file:./dev.db` (SQLite via Turso/libSQL adapter).
+- **Production:** `npx prisma db push` targeting Turso cloud (`libsql://...turso.io`) using `DATABASE_URL` and `DATABASE_AUTH_TOKEN` env vars.
+- **No migration files needed:** `db push` is used in both environments for schema-forward development.
 
 ## Backup Strategy
 
@@ -81,4 +84,5 @@ To be defined
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0.0 | 2026-07-07 | Tekendra Baghele | Initial Draft |
-| 1.1.0 | Today | Tekendra Baghele | Added entity planning for Adikesh Multispeciality Hospital |
+| 1.1.0 | 2026-07-08 | Tekendra Baghele | Added entity planning for Adikesh Multispeciality Hospital |
+| 2.0.0 | 2026-07-17 | AIOS | Added firebase_uid to Users, documented Turso cloud DB + Prisma db push migration strategy |

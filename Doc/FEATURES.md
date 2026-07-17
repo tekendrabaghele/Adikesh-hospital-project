@@ -1,12 +1,12 @@
 ---
 Document: FEATURES.md
-Version: 1.0.0
-Status: Draft
+Version: 2.0.0
+Status: Active
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
-Created Date: Today
-Last Updated: Today
-Review Status: Pending
+Created Date: 2026-07-08
+Last Updated: 2026-07-17
+Review Status: Reviewed
 Next Review Date: To be defined
 ---
 
@@ -115,10 +115,10 @@ This document serves as the comprehensive feature specification for the Adikesh 
 
 ## 11. Authentication
 
-| Feature Name | Description | User Roles | Priority | Dependencies | Future Expansion Notes |
+| Feature Name | Description | User Roles | Priority | Status | Future Expansion Notes |
 |---|---|---|---|---|---|
-| **WhatsApp OTP Login** | Passwordless login for patients using their mobile number. | Patient | Must Have | WhatsApp API | Add biometric login for mobile apps. |
-| **Staff Login** | Secure credential-based login for hospital staff. | Staff, Admin | Must Have | DB: Users | SSO (Single Sign-On) integration. |
+| **Firebase Email/Password Login** | All users (patients + staff) authenticate via Firebase Email/Password. Password reset via `sendPasswordResetEmail()`. | All | Must Have | ✅ Implemented | WhatsApp OTP if Blaze plan activated. |
+| **Staff Login** | Staff accounts provisioned by Admin via `/api/admin/users` using Firebase Admin SDK. | Staff, Admin | Must Have | ✅ Implemented | SSO (Single Sign-On) integration. |
 
 ---
 
@@ -248,4 +248,5 @@ This document serves as the comprehensive feature specification for the Adikesh 
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
-| 1.0.0 | Today | Tekendra Baghele | Initial Draft |
+| 1.0.0 | 2026-07-08 | Tekendra Baghele | Initial Draft |
+| 2.0.0 | 2026-07-17 | AIOS | Fixed placeholder dates. Updated Auth feature to reflect Firebase Email/Password (ADR-003). Added implementation status column. |

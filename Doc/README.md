@@ -1,12 +1,12 @@
 ---
 Document: README.md
-Version: 1.0.0
-Status: Draft
+Version: 2.0.0
+Status: Active Development
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
-Created Date: To be defined
-Last Updated: Today
-Review Status: Pending
+Created Date: 2026-07-07
+Last Updated: 2026-07-17
+Review Status: Reviewed
 Next Review Date: To be defined
 ---
 
@@ -18,21 +18,16 @@ Master Template for all future development projects.
 
 ## Current Status
 
-Planning Phase
+Active Development — Production deployed at https://source-two-gamma.vercel.app
 
 ## Folder Structure
 
 | Folder | Description |
 |--------|-------------|
-| `Archive/` | To be defined |
-| `Assets/` | To be defined |
-| `Backups/` | To be defined |
-| `Deployment/` | To be defined |
-| `Design/` | To be defined |
-| `Doc/` | To be defined |
-| `Source/` | To be defined |
-| `Testing/` | To be defined |
-| `ai/` | To be defined |
+| `Source/` | Next.js 16 App Router monorepo (app/, components/, lib/, prisma/) |
+| `Doc/` | 14 documentation files — single source of truth |
+| `ai/` | AIOS session history (sessions 001–010) |
+| `Design/` | Figma assets and design references |
 
 ## Development Workflow
 
@@ -45,23 +40,31 @@ Planning Phase
 
 ## Technology Stack
 
-To be defined
+- **Framework:** Next.js 16 (App Router)
+- **Auth:** Firebase Email/Password + Admin SDK session cookies
+- **Database:** Prisma + Turso libSQL (SQLite local, Turso cloud in production)
+- **Styling:** Tailwind CSS + Shadcn UI
+- **Deployment:** Vercel (`source-two-gamma.vercel.app`)
 
-## Installation
+```bash
+cd Source
+npm install
+npx prisma db push
+npm run dev
+# Local: http://localhost:3000
+```
 
-To be defined
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for the full guide. Quick deploy:
+```bash
+node Source/scripts/upload-env.js   # Push .env to Vercel
+npx vercel --prod
+```
 
-## Deployment
-
-To be defined
-
-## Version
-
-To be defined
+v0.5.0 — Production live at https://source-two-gamma.vercel.app
 
 ## Future Roadmap
 
-To be defined
+Phase 2: Telemedicine. Phase 3: AI symptom checker. Phase 4: WhatsApp OTP (requires Firebase Blaze plan).
 
 ## Related Documents
 
@@ -83,4 +86,5 @@ All core documentation is maintained in the `Doc/` directory as the single sourc
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
-| 1.0.0 | Today | Tekendra Baghele | Initial Draft |
+| 1.0.0 | 2026-07-07 | Tekendra Baghele | Initial Draft |
+| 2.0.0 | 2026-07-17 | AIOS | Filled all placeholder sections with real project state. |

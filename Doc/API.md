@@ -1,11 +1,11 @@
 ---
 Document: API.md
-Version: 2.0.0
+Version: 2.1.0
 Status: Active
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: 2026-07-07
-Last Updated: 2026-07-09
+Last Updated: 2026-07-17
 Review Status: Reviewed
 Next Review Date: To be defined
 ---
@@ -24,19 +24,23 @@ The API will be built using Next.js Route Handlers. It follows RESTful principle
 
 ## API Planning & Endpoints
 
-### Public Endpoints (No Auth Required)
+### Public Endpoints (No Auth Required) — Planned / Future
 - `GET /api/v1/hospitals/:id/info` - Fetch hospital details, gallery, and contact info.
 - `GET /api/v1/hospitals/:id/services` - List available services.
 - `GET /api/v1/hospitals/:id/departments` - List departments.
 - `GET /api/v1/hospitals/:id/doctors` - List doctors and their profiles.
 - `GET /api/v1/hospitals/:id/announcements` - Fetch latest announcements.
 
-### Authentication Endpoints (Current — Firebase-based)
+### Authentication Endpoints — ✅ Implemented
 - `POST /api/auth/register` — Creates a Prisma user record after Firebase registration. Body: `{ firebase_uid, email, name, mobile_number, role, hospital_id }`.
 - `POST /api/auth/verify-firebase` — Verifies Firebase ID token, creates session cookie, sets `role` cookie. Body: `{ idToken, email }`.
 - `POST /api/auth/logout` — Clears the `session` and `role` cookies.
 
-### Patient Endpoints (Requires Patient Role)
+### Admin Endpoints — ✅ Implemented
+- `GET /api/admin/users` — List all users (requires ADMIN role).
+- `POST /api/admin/users` — Create a new staff member via Firebase Admin SDK + Prisma.
+
+### Patient Endpoints (Requires Patient Role) — Planned / Future
 - `GET /api/v1/patient/appointments` - List patient's appointments.
 - `POST /api/v1/patient/appointments` - Book a new appointment.
 - `GET /api/v1/patient/reports` - List available lab/medical reports.
@@ -69,3 +73,4 @@ The API will be built using Next.js Route Handlers. It follows RESTful principle
 | 1.0.0 | 2026-07-07 | Tekendra Baghele | Initial Draft |
 | 1.1.0 | 2026-07-08 | AIOS | Added API planning for Adikesh Multispeciality Hospital |
 | 2.0.0 | 2026-07-09 | AIOS | Replaced stale OTP/JWT auth endpoints with current Firebase routes |
+| 2.1.0 | 2026-07-17 | AIOS | Added Admin endpoints. Marked implemented vs planned endpoints. Updated Last Updated. |

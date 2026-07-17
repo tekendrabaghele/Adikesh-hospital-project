@@ -1,12 +1,12 @@
 ---
 Document: PROJECT_OVERVIEW.md
-Version: 1.0.0
+Version: 2.0.0
 Status: Active Development
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: 2026-07-08
-Last Updated: Today
-Review Status: Pending
+Last Updated: 2026-07-17
+Review Status: Reviewed
 Next Review Date: To be defined
 ---
 
@@ -23,7 +23,8 @@ Next Review Date: To be defined
 - **Owner:** Tekendra Baghele
 - **Maintainer:** Tekendra Baghele
 - **Created Date:** 2026-07-08
-- **Last Updated:** Today
+- **Last Updated:** 2026-07-17
+- **Production URL:** https://source-two-gamma.vercel.app
 
 ## Vision
 
@@ -85,7 +86,7 @@ A unified web platform (built with Next.js) that offers a patient portal for eas
 
 ## Functional Overview
 
-The platform is divided into a public-facing website for general hospital information and a secure, authenticated portal for patients and staff. It features WhatsApp OTP for frictionless patient login and secure credential-based login for staff.
+The platform is divided into a public-facing website for general hospital information and a secure, authenticated portal for patients and staff. It features **Firebase Email/Password Authentication** for all users (patients and staff), with staff provisioned via the Admin Dashboard. Role-Based Access Control (RBAC) enforced at the middleware and API route level.
 
 ## Non Functional Goals
 
@@ -98,10 +99,11 @@ The platform is divided into a public-facing website for general hospital inform
 
 ## Technology Stack
 
-- **Frontend:** Next.js (App Router), React, Tailwind CSS, Shadcn UI
-- **Backend:** Next.js API Routes (or Custom Node.js Backend)
-- **Authentication:** WhatsApp OTP (Patients), Custom Auth (Staff)
-- **Deployment:** Vercel/Docker
+- **Frontend:** Next.js 16 (App Router), React, Tailwind CSS, Shadcn UI
+- **Backend:** Next.js API Routes + Server Actions
+- **Authentication:** Firebase Email/Password (all roles), Firebase Admin SDK for session cookies
+- **Database:** Prisma + Turso libSQL (local dev: SQLite, production: Turso cloud)
+- **Deployment:** Vercel (production: source-two-gamma.vercel.app)
 
 ## Risks
 
@@ -148,5 +150,6 @@ The platform is divided into a public-facing website for general hospital inform
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
-| 1.0.0 | Today | Tekendra Baghele | Initial Draft |
+| 1.0.0 | 2026-07-08 | Tekendra Baghele | Initial Draft |
 | 1.0.1 | 2026-07-08 | AIOS | Filled project overview details |
+| 2.0.0 | 2026-07-17 | AIOS | Updated auth method, tech stack, production URL to reflect current live state |
