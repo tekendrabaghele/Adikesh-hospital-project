@@ -1,0 +1,115 @@
+import { redirect } from 'next/navigation';
+import { getServerUser } from '@/lib/auth/server-user';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import prisma from '@/utils/db';
+import { CreateStaffForm } from './CreateStaffForm';
+
+export default async function AdminDashboardPage() {
+  const user = await getServerUser();
+
+  if (!user || user.role !== 'ADMIN') {
+    redirect('/login');
+  }
+
+  const patientCount = await prisma.user.count({
+    where: { hospital_id: user.hospital_id, role: 'PATIENT' },
+  });
+  const doctorCount = await prisma.user.count({
+    where: { hospital_id: user.hospital_id, role: 'DOCTOR' },
+  });
+
+  const staff = await prisma.user.findMany({
+    where: {
+      hospital_id: user.hospital_id,
+      role: { in: ['DOCTOR', 'RECEPTIONIST', 'LAB_TECH'] },
+    },
+    orderBy: { created_at: 'desc' },
+  });
+
+  return (
+    <div className="container mx-auto p-8 space-y-8">
+      <Card className="max-w-4xl mx-auto mt-8 glass">
+        <CardHeader>
+          <CardTitle className="text-3xl text-primary">
+            System Administration
+          </CardTitle>
+          <p className="text-muted-foreground">Welcome, {user.name}</p>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <Card className="bg-primary/5 border-primary/20">
+              <CardContent className="p-6">
+                <h3 className="font-semibold text-lg">Total Patients</h3>
+                <p className="text-3xl font-bold text-primary mt-2">
+                  {patientCount}
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="bg-primary/5 border-primary/20">
+              <CardContent className="p-6">
+                <h3 className="font-semibold text-lg">Total Doctors</h3>
+                <p className="text-3xl font-bold text-primary mt-2">
+                  {doctorCount}
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="bg-primary/5 border-primary/20">
+              <CardContent className="p-6">
+                <h3 className="font-semibold text-lg">Today&apos;s Revenue</h3>
+                <p className="text-3xl font-bold text-primary mt-2">₹0</p>
+              </CardContent>
+            </Card>
+          </div>
+
+          <form action="/api/auth/logout" method="POST">
+            <Button variant="destructive" type="submit">
+              Logout
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
+
+      <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+        <Card className="glass">
+          <CardHeader>
+            <CardTitle>Staff Members</CardTitle>
+          </CardHeader>
+          <CardContent>
+            {staff.length === 0 ? (
+              <p className="text-muted-foreground text-sm">
+                No staff members found.
+              </p>
+            ) : (
+              <ul className="space-y-4">
+                {staff.map((s) => (
+                  <li
+                    key={s.id}
+                    className="flex justify-between items-center border-b pb-2"
+                  >
+                    <div>
+                      <p className="font-medium">{s.name}</p>
+                      <p className="text-xs text-muted-foreground">{s.email}</p>
+                    </div>
+                    <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full font-semibold">
+                      {s.role}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </CardContent>
+        </Card>
+
+        <Card className="glass">
+          <CardHeader>
+            <CardTitle>Create Staff</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <CreateStaffForm />
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}

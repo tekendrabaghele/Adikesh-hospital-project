@@ -29,8 +29,8 @@
     --background: #ffffff;
     --foreground: #0f172a;
     
-    /* Medical Blue - Trust & Clarity */
-    --primary: #0284c7; 
+    /* Green / Slate Theme */
+    --primary: #059669;
     --primary-foreground: #ffffff;
     
     --secondary: #f1f5f9;
@@ -42,15 +42,15 @@
     --muted: #f8fafc;
     --muted-foreground: #64748b;
     
-    --accent: #e0f2fe;
-    --accent-foreground: #0c4a6e;
+    --accent: #d1fae5;
+    --accent-foreground: #064e3b;
     
     --destructive: #ef4444;
     --destructive-foreground: #ffffff;
 
     --border: #e2e8f0;
     --input: #e2e8f0;
-    --ring: #0284c7;
+    --ring: #059669;
     
     --radius: 0.5rem;
   }
@@ -59,7 +59,7 @@
     --background: #020617;
     --foreground: #f8fafc;
     
-    --primary: #38bdf8;
+    --primary: #34d399;
     --primary-foreground: #020617;
     
     --secondary: #1e293b;
@@ -71,15 +71,15 @@
     --muted: #0f172a;
     --muted-foreground: #94a3b8;
     
-    --accent: #0f172a;
-    --accent-foreground: #38bdf8;
+    --accent: #064e3b;
+    --accent-foreground: #34d399;
     
     --destructive: #7f1d1d;
     --destructive-foreground: #f8fafc;
 
     --border: #1e293b;
     --input: #1e293b;
-    --ring: #38bdf8;
+    --ring: #34d399;
   }
 }
 

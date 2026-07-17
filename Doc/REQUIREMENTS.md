@@ -1,72 +1,78 @@
 ---
 Document: REQUIREMENTS.md
-Version: 1.1.0
-Status: Draft
+Version: 1.0.0
+Status: Active Development
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
-Created Date: 2026-07-07
+Created Date: 2026-07-08
 Last Updated: Today
 Review Status: Pending
 Next Review Date: To be defined
 ---
 
-# Project Requirements
+# Requirements Specification
 
-## Overview
+## 1. Introduction
 
-Adikesh Multispeciality Hospital Management Platform. A scalable system designed initially for a single hospital, with the architectural foundation to support multi-tenant (multiple hospitals) operations in the future.
+This document details the functional and non-functional requirements for the Adikesh Multispeciality Hospital Management Platform.
 
-## Functional Requirements
+## 2. Functional Requirements
 
-### Public Access (No Authentication)
-- View hospital information and announcements
-- Browse services and departments
-- View doctor and staff profiles
-- View gallery, location, and contact details
+### 2.1 Patient Portal
+- **FR-1:** The system shall allow patients to authenticate using a WhatsApp OTP mechanism without requiring a password.
+- **FR-2:** The system shall allow patients to search for doctors by specialty, name, or availability.
+- **FR-3:** The system shall allow patients to book, reschedule, or cancel appointments.
+- **FR-4:** The system shall provide a dashboard for patients to view past and upcoming appointments, prescriptions, and lab reports.
 
-### Authenticated Access
-- **Patient Dashboard**: Manage appointments, view and download lab/medical reports.
-- **Internal Staff Dashboard**: Role-based access for operations, appointments, and report management.
+### 2.2 Doctor Dashboard
+- **FR-5:** The system shall allow doctors to log in securely using credentials.
+- **FR-6:** The system shall allow doctors to view their daily appointment schedules.
+- **FR-7:** The system shall allow doctors to access a patient's medical history during a consultation.
+- **FR-8:** The system shall allow doctors to input prescriptions and notes digitally.
 
-## Non-Functional Requirements
+### 2.3 Reception/Admin Dashboard
+- **FR-9:** The system shall allow receptionists to manage the daily queue and walk-in appointments.
+- **FR-10:** The system shall provide administrators with a dashboard to manage users (doctors, staff), departments, and system settings.
 
-- **Scalability**: Architecture must support multi-hospital scaling without major code rewrites (multi-tenant ready).
-- **Security**: Secure authentication via WhatsApp OTP for patients. Role-based Access Control (RBAC) for staff.
-- **Performance**: High-performance web experience using Next.js App Router and server-side rendering where applicable.
+### 2.4 Notifications
+- **FR-11:** The system shall send WhatsApp and SMS notifications for appointment confirmations, reminders, and cancellations.
 
-## User Roles
+## 3. Non-Functional Requirements
 
-- **Public Visitor**: Unauthenticated user browsing hospital details.
-- **Patient**: Authenticated via WhatsApp OTP. Can book appointments and access personal reports.
-- **Doctor**: Manages own appointments, patient consultations, and medical notes.
-- **Receptionist**: Manages hospital-wide appointments, patient registration, and inquiries.
-- **Lab Technician**: Uploads and manages patient medical reports.
-- **Admin**: Full system access, manages staff roles, hospital configurations, and multi-tenant setup (future).
+### 3.1 Performance
+- **NFR-1:** The website and patient portal shall load in under 2 seconds on a standard 4G connection.
+- **NFR-2:** API responses must be returned within 200ms.
 
-## Acceptance Criteria
+### 3.2 Scalability
+- **NFR-3:** The platform must support up to 1,000 concurrent users (patients/staff).
+- **NFR-4:** The database architecture must be scalable horizontally to accommodate 10+ years of medical records.
 
-- Public visitors can access all informational pages without login prompts.
-- Patients can successfully authenticate using a WhatsApp mobile number and OTP.
-- Staff members can access their respective dashboards restricted by their assigned roles.
-- Database and API design must include a `hospital_id` or equivalent tenant identifier to ensure future scalability.
+### 3.3 Security & Compliance
+- **NFR-5:** The system must comply with local data protection and healthcare data privacy standards (e.g. HIPAA equivalents).
+- **NFR-6:** All data in transit must be encrypted using TLS 1.3.
+- **NFR-7:** All passwords (staff/admin) must be hashed and managed via Firebase Authentication.
+- **NFR-8:** Sessions must utilize secure, HTTP-only Firebase session cookies.
+
+### 3.4 Usability
+- **NFR-9:** The UI must be fully responsive, supporting mobile, tablet, and desktop views.
+- **NFR-10:** The interface must support Dark Mode and Light Mode seamlessly.
+- **NFR-11:** The application must meet WCAG 2.1 AA accessibility guidelines.
+
+## 4. Integration Requirements
+- **IR-1:** Integration with WhatsApp Business API for OTP delivery (Future Phase).
+- **IR-2:** Integration with a Cloud Storage provider (e.g., AWS S3) for secure lab report storage via signed URLs.
 
 ## Related Documents
-
 - [README.md](./README.md)
 - [PROJECT_OVERVIEW.md](./PROJECT_OVERVIEW.md)
-- [REQUIREMENTS.md](./REQUIREMENTS.md)
 - [ARCHITECTURE.md](./ARCHITECTURE.md)
-- [DATABASE.md](./DATABASE.md)
-- [API.md](./API.md)
-- [UI_UX.md](./UI_UX.md)
-- [TESTING.md](./TESTING.md)
-- [DEPLOYMENT.md](./DEPLOYMENT.md)
-- [DECISIONS.md](./DECISIONS.md)
-- [CHANGELOG.md](./CHANGELOG.md)
+- [SECURITY.md](./SECURITY.md)
+- [USER_FLOWS.md](./USER_FLOWS.md)
 
 ## Change Log
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
-| 1.0.0 | 2026-07-07 | Tekendra Baghele | Initial Draft |
-| 1.1.0 | Today | Tekendra Baghele | Added requirements for Adikesh Multispeciality Hospital |
+| 1.0.0 | 2026-07-08 | Tekendra Baghele | Initial Draft |
+| 1.0.1 | 2026-07-08 | AIOS | Filled detailed requirements |
+| 1.0.2 | 2026-07-15 | AIOS | Updated NFR-7/8 to Firebase auth |

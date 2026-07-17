@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Hospital {
+  id              String         @id @default(uuid())
+  name            String
+  location        String?
+  contact_details String?
+  created_at      DateTime       @default(now())
+  users           User[]
+  departments     Department[]
+  services        Service[]
+  appointments    Appointment[]
+  reports         Report[]
+  announcements   Announcement[]
+}
+
+model User {
+  id            String    @id @default(uuid())
+  hospital_id   String
+  name          String
+  mobile_number String
+  email         String?   @unique
+  firebase_uid  String?   @unique
+  role          String    // PATIENT, DOCTOR, ADMIN, RECEPTIONIST, LAB_TECH
+  status        String    @default("ACTIVE") // ACTIVE, INACTIVE
+  created_at    DateTime  @default(now())
+  
+  hospital      Hospital  @relation(fields: [hospital_id], references: [id])
+  
+  // Relations for Doctors
+  doctor_appointments Appointment[] @relation("DoctorAppointments")
+  
+  // Relations for Patients
+  patient_appointments Appointment[] @relation("PatientAppointments")
+  patient_reports      Report[]      @relation("PatientReports")
+  
+  // Relations for Lab Techs
+  uploaded_reports     Report[]      @relation("UploadedReports")
+
+  @@unique([hospital_id, mobile_number])
+}
+
+model Department {
+  id          String   @id @default(uuid())
+  hospital_id String
+  name        String
+  description String?
+  hospital    Hospital @relation(fields: [hospital_id], references: [id])
+}
+
+model Service {
+  id          String   @id @default(uuid())
+  hospital_id String
+  name        String
+  description String?
+  price       Float
+  hospital    Hospital @relation(fields: [hospital_id], references: [id])
+}
+
+model Appointment {
+  id               String   @id @default(uuid())
+  hospital_id      String
+  patient_id       String
+  doctor_id        String
+  appointment_date DateTime
+  status           String   @default("REQUESTED") // REQUESTED, CONFIRMED, COMPLETED, CANCELLED
+  created_at       DateTime @default(now())
+
+  hospital Hospital @relation(fields: [hospital_id], references: [id])
+  patient  User     @relation("PatientAppointments", fields: [patient_id], references: [id])
+  doctor   User     @relation("DoctorAppointments", fields: [doctor_id], references: [id])
+
+  @@unique([doctor_id, appointment_date])
+}
+
+model Report {
+  id          String   @id @default(uuid())
+  hospital_id String
+  patient_id  String
+  uploaded_by String
+  file_url    String
+  report_type String
+  created_at  DateTime @default(now())
+
+  hospital Hospital @relation(fields: [hospital_id], references: [id])
+  patient  User     @relation("PatientReports", fields: [patient_id], references: [id])
+  uploader User     @relation("UploadedReports", fields: [uploaded_by], references: [id])
+}
+
+model Announcement {
+  id             String   @id @default(uuid())
+  hospital_id    String
+  title          String
+  content        String
+  published_date DateTime @default(now())
+
+  hospital Hospital @relation(fields: [hospital_id], references: [id])
+}
+
+model OtpCode {
+  id         String   @id @default(uuid())
+  mobile     String   @unique
+  code       String
+  expires_at DateTime
+  created_at DateTime @default(now())
+}

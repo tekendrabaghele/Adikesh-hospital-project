@@ -1,0 +1,45 @@
+
+> source@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.10 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.56.1:3000
+- Environments: .env.local, .env
+✓ Ready in 2.8s
+⚠ Slow filesystem detected. The benchmark took 319ms. If D:\projects\Clients\01_client\Source\.next/dev is a network drive, consider moving it to a local folder.
+See more: https://nextjs.org/docs/app/guides/local-development
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+○ Compiling /login ...
+ GET /login 200 in 12.1s (next.js: 10.3s, proxy.ts: 21ms, application-code: 1803ms)
+ GET /login 200 in 1337ms (next.js: 54ms, proxy.ts: 40ms, application-code: 1242ms)
+ GET /login 200 in 51ms (next.js: 12ms, proxy.ts: 14ms, application-code: 25ms)
+[browser] FirebaseError: Firebase: Error (auth/operation-not-allowed).
+    at async handleLogin (app/login/page.tsx:31:30)
+  29 |     setLoading(true);
+  30 |     try {
+> 31 |       const userCredential = await signInWithEmailAndPassword(auth, email, password);
+     |                              ^
+  32 |       const user = userCredential.user;
+  33 |       
+  34 |       const idToken = await user.getIdToken(); (app/login/page.tsx:50:15)
+ GET /about 200 in 250ms (next.js: 119ms, proxy.ts: 11ms, application-code: 120ms)
+ GET / 200 in 447ms (next.js: 304ms, proxy.ts: 14ms, application-code: 128ms)
+ GET /login 200 in 307ms (next.js: 19ms, proxy.ts: 12ms, application-code: 276ms)
+ GET /login 200 in 2.7s (next.js: 56ms, proxy.ts: 11ms, application-code: 2.6s)
+ GET /login 200 in 7.4s (next.js: 1533ms, proxy.ts: 54ms, application-code: 5.8s)
+✓ Compiled in 1275ms
+ GET /login 200 in 1787ms (next.js: 914ms, proxy.ts: 310ms, application-code: 562ms)
+ GET / 200 in 507ms (next.js: 68ms, proxy.ts: 7ms, application-code: 431ms)
+○ Compiling /register ...
+ GET /register 200 in 5.8s (next.js: 5.5s, proxy.ts: 13ms, application-code: 278ms)
+[browser] FirebaseError: Firebase: Error (auth/operation-not-allowed).
+    at async handleRegister (app/register/page.tsx:40:30)
+  38 |     try {
+  39 |       // 1. Create user in Firebase
+> 40 |       const userCredential = await createUserWithEmailAndPassword(auth, formData.email, fo...
+     |                              ^
+  41 |       const user = userCredential.user;
+  42 |       
+  43 |       // 2. Save user in Prisma via our backend API (app/register/page.tsx:76:15)

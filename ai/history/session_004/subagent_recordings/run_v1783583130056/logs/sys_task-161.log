@@ -1,0 +1,117 @@
+
+> source@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.10 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.56.1:3000
+- Environments: .env.local, .env
+✓ Ready in 2.1s
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ GET / 200 in 3.3s (next.js: 595ms, proxy.ts: 442ms, application-code: 2.2s)
+ GET /about 200 in 835ms (next.js: 513ms, proxy.ts: 62ms, application-code: 260ms)
+ GET /login 200 in 715ms (next.js: 328ms, proxy.ts: 17ms, application-code: 370ms)
+ GET /login 200 in 1489ms (next.js: 49ms, proxy.ts: 13ms, application-code: 1427ms)
+ GET /login 200 in 476ms (next.js: 23ms, proxy.ts: 8ms, application-code: 444ms)
+ GET /contact 200 in 3.1s (next.js: 197ms, proxy.ts: 23ms, application-code: 2.9s)
+ GET /contact? 200 in 976ms (next.js: 20ms, proxy.ts: 41ms, application-code: 915ms)
+ GET /login 200 in 1037ms (next.js: 26ms, proxy.ts: 8ms, application-code: 1004ms)
+ POST /login 200 in 1478ms (next.js: 33ms, proxy.ts: 10ms, application-code: 1435ms)
+ GET /login 200 in 1229ms (next.js: 29ms, proxy.ts: 8ms, application-code: 1192ms)
+ GET /login 200 in 253ms (next.js: 17ms, proxy.ts: 9ms, application-code: 227ms)
+ GET /login 200 in 440ms (next.js: 18ms, proxy.ts: 10ms, application-code: 412ms)
+ GET /login 200 in 435ms (next.js: 19ms, proxy.ts: 9ms, application-code: 406ms)
+ GET /login 200 in 909ms (next.js: 28ms, proxy.ts: 9ms, application-code: 871ms)
+ GET /login 200 in 257ms (next.js: 26ms, proxy.ts: 7ms, application-code: 224ms)
+ GET / 200 in 484ms (next.js: 23ms, proxy.ts: 8ms, application-code: 453ms)
+ GET /login 200 in 1032ms (next.js: 14ms, proxy.ts: 11ms, application-code: 1007ms)
+ POST /login 200 in 983ms (next.js: 25ms, proxy.ts: 13ms, application-code: 945ms)
+ GET /about 200 in 1119ms (next.js: 31ms, proxy.ts: 9ms, application-code: 1079ms)
+✓ Compiled in 628ms
+ GET /about 200 in 733ms (next.js: 284ms, proxy.ts: 186ms, application-code: 262ms)
+✓ Compiled in 564ms
+ GET /about 200 in 296ms (next.js: 19ms, proxy.ts: 14ms, application-code: 263ms)
+ GET /about 200 in 1239ms (next.js: 701ms, proxy.ts: 97ms, application-code: 440ms)
+ GET /about 200 in 794ms (next.js: 416ms, proxy.ts: 61ms, application-code: 317ms)
+ GET /about 200 in 711ms (next.js: 11ms, proxy.ts: 11ms, application-code: 689ms)
+ GET /about 200 in 42ms (next.js: 13ms, proxy.ts: 5ms, application-code: 24ms)
+ GET /about 200 in 172ms (next.js: 66ms, proxy.ts: 17ms, application-code: 89ms)
+ GET / 200 in 255ms (next.js: 78ms, proxy.ts: 8ms, application-code: 168ms)
+ GET /login 200 in 332ms (next.js: 218ms, proxy.ts: 8ms, application-code: 106ms)
+Error generating OTP: Error [PrismaClientKnownRequestError]: 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$utils$2f$db$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].otpCode.upsert()` invocation in
+D:\projects\Clients\01_client\Source\.next\dev\server\chunks\[root-of-the-server]__0hnu5rs._.js:110:144
+
+  107 // Set expiration for 5 minutes from now
+  108 const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
+  109 // Upsert the OTP in the database
+→ 110 await __TURBOPACK__imported__module__$5b$project$5d2f$utils$2f$db$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].otpCode.upsert(
+URL_INVALID: The URL 'undefined' is not in a valid format
+    at <unknown> (app\api\auth\request-otp\route.ts:19:26)
+    at async POST (app\api\auth\request-otp\route.ts:19:5)
+  17 |
+  18 |     // Upsert the OTP in the database
+> 19 |     await prisma.otpCode.upsert({
+     |                          ^
+  20 |       where: { mobile },
+  21 |       update: {
+  22 |         code: otp, {
+  code: 'URL_INVALID',
+  meta: { modelName: 'OtpCode' },
+  clientVersion: '7.8.0'
+}
+ POST /api/auth/request-otp 500 in 2.6s (next.js: 1974ms, proxy.ts: 14ms, application-code: 645ms)
+ GET /login 200 in 36ms (next.js: 12ms, proxy.ts: 5ms, application-code: 19ms)
+ GET /login 200 in 1718ms (next.js: 469ms, proxy.ts: 120ms, application-code: 1129ms)
+ GET /login 200 in 635ms (next.js: 31ms, proxy.ts: 16ms, application-code: 588ms)
+ GET /login 200 in 399ms (next.js: 184ms, proxy.ts: 15ms, application-code: 200ms)
+ GET /login 200 in 409ms (next.js: 27ms, proxy.ts: 17ms, application-code: 366ms)
+Error generating OTP: Error [PrismaClientKnownRequestError]: 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$utils$2f$db$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].otpCode.upsert()` invocation in
+D:\projects\Clients\01_client\Source\.next\dev\server\chunks\[root-of-the-server]__0hnu5rs._.js:86:144
+
+  83 // Set expiration for 5 minutes from now
+  84 const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
+  85 // Upsert the OTP in the database
+→ 86 await __TURBOPACK__imported__module__$5b$project$5d2f$utils$2f$db$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].otpCode.upsert(
+URL_INVALID: The URL 'undefined' is not in a valid format
+    at <unknown> (app\api\auth\request-otp\route.ts:19:26)
+    at async POST (app\api\auth\request-otp\route.ts:19:5)
+  17 |
+  18 |     // Upsert the OTP in the database
+> 19 |     await prisma.otpCode.upsert({
+     |                          ^
+  20 |       where: { mobile },
+  21 |       update: {
+  22 |         code: otp, {
+  code: 'URL_INVALID',
+  meta: { modelName: 'OtpCode' },
+  clientVersion: '7.8.0'
+}
+ POST /api/auth/request-otp 500 in 461ms (next.js: 135ms, proxy.ts: 9ms, application-code: 318ms)
+Error generating OTP: Error [PrismaClientKnownRequestError]: 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$utils$2f$db$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].otpCode.upsert()` invocation in
+D:\projects\Clients\01_client\Source\.next\dev\server\chunks\[root-of-the-server]__0hnu5rs._.js:86:144
+
+  83 // Set expiration for 5 minutes from now
+  84 const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
+  85 // Upsert the OTP in the database
+→ 86 await __TURBOPACK__imported__module__$5b$project$5d2f$utils$2f$db$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].otpCode.upsert(
+URL_INVALID: The URL 'undefined' is not in a valid format
+    at <unknown> (app\api\auth\request-otp\route.ts:19:26)
+    at async POST (app\api\auth\request-otp\route.ts:19:5)
+  17 |
+  18 |     // Upsert the OTP in the database
+> 19 |     await prisma.otpCode.upsert({
+     |                          ^
+  20 |       where: { mobile },
+  21 |       update: {
+  22 |         code: otp, {
+  code: 'URL_INVALID',
+  meta: { modelName: 'OtpCode' },
+  clientVersion: '7.8.0'
+}
+ POST /api/auth/request-otp 500 in 351ms (next.js: 12ms, proxy.ts: 13ms, application-code: 326ms)
+ GET / 200 in 167ms (next.js: 56ms, proxy.ts: 8ms, application-code: 103ms)
+ GET /login 200 in 162ms (next.js: 18ms, proxy.ts: 11ms, application-code: 134ms)

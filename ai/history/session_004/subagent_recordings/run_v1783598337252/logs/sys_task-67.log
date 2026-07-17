@@ -1,0 +1,29 @@
+
+> source@0.1.0 lint
+> next lint
+
+Invalid project directory provided, no such directory: D:\projects\Clients\01_client\Source\lint
+
+> source@0.1.0 build
+> next build
+
+▲ Next.js 16.2.10 (Turbopack)
+- Environments: .env.local, .env
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+✓ Compiled successfully in 14.5s
+  Running TypeScript ...
+Failed to type check.
+
+./utils/db.ts:9:21
+Type error: Cannot find name 'PrismaLibSQL'. Did you mean 'PrismaLibSql'?
+
+   7 | })
+   8 |
+>  9 | const adapter = new PrismaLibSQL(libsql)
+     |                     ^
+  10 |
+  11 | const prismaClientSingleton = () => {
+  12 |   return new PrismaClient({ adapter })
+Next.js build worker exited with code: 1 and signal: null

@@ -1,0 +1,19 @@
+- `[x]` 1. AI History & Traceability
+  - `[x]` Create `ai/history/session_001/` directory and save artifacts
+- `[x]` 2. Version Control Setup
+  - `[x]` Commit initial Next.js scaffold
+- `[x]` 3. Theme & Styling Update
+  - `[x]` Apply Green/Slate theme in globals.css/tailwind config
+- `[x]` 4. Documentation Phase
+  - `[x]` Modify PROJECT_OVERVIEW.md
+  - `[x]` Modify REQUIREMENTS.md
+  - `[x]` Modify ARCHITECTURE.md
+- `[x]` 5. Frontend Implementation
+  - `[x]` Create /about page
+  - `[x]` Create /doctors page
+  - `[x]` Create /departments page
+  - `[x]` Create /contact page
+  - `[x]` Create /login page (WhatsApp OTP)
+- `[x]` 6. Verification
+  - `[x]` Run build & lint
+  - `[x]` Create Walkthrough artifact and save to history

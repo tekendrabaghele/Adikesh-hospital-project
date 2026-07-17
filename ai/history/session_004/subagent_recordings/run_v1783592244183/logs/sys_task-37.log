@@ -1,0 +1,72 @@
+
+up to date, audited 471 packages in 15s
+
+166 packages are looking for funding
+  run `npm fund` for details
+
+5 moderate severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+
+> source@0.1.0 build
+> next build
+
+▲ Next.js 16.2.10 (Turbopack)
+- Environments: .env.local, .env
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+
+> Build error occurred
+Error: Turbopack build failed with 2 errors:
+./utils/db.ts:2:1
+Export PrismaLibSQL doesn't exist in target module
+  1 | import { PrismaClient } from '@prisma/client'
+> 2 | import { PrismaLibSQL } from '@prisma/adapter-libsql'
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 | import { createClient } from '@libsql/client'
+  4 |
+  5 | const libsql = createClient({
+
+The export PrismaLibSQL was not found in module [project]/node_modules/@prisma/adapter-libsql/dist/index-node.mjs [app-route] (ecmascript).
+Did you mean to import PrismaLibSql?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  App Route:
+    ./utils/db.ts
+    ./app/api/auth/verify-otp/route.ts
+
+  Server Component:
+    ./utils/db.ts
+    ./app/dashboard/page.tsx
+
+
+./utils/db.ts:2:1
+Export PrismaLibSQL doesn't exist in target module
+  1 | import { PrismaClient } from '@prisma/client'
+> 2 | import { PrismaLibSQL } from '@prisma/adapter-libsql'
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 | import { createClient } from '@libsql/client'
+  4 |
+  5 | const libsql = createClient({
+
+The export PrismaLibSQL was not found in module [project]/node_modules/@prisma/adapter-libsql/dist/index-node.mjs [app-rsc] (ecmascript).
+Did you mean to import PrismaLibSql?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  App Route:
+    ./utils/db.ts
+    ./app/api/auth/verify-otp/route.ts
+
+  Server Component:
+    ./utils/db.ts
+    ./app/dashboard/page.tsx
+
+
+    at <unknown> (./utils/db.ts:2:1)
+    at <unknown> (./utils/db.ts:2:1)

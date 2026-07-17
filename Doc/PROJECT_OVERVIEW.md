@@ -1,10 +1,10 @@
 ---
 Document: PROJECT_OVERVIEW.md
 Version: 1.0.0
-Status: Draft
+Status: Active Development
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
-Created Date: To be defined
+Created Date: 2026-07-08
 Last Updated: Today
 Review Status: Pending
 Next Review Date: To be defined
@@ -14,95 +14,121 @@ Next Review Date: To be defined
 
 ## Project Information
 
-- **Project Name:** To be defined
-- **Project Code:** To be defined
-- **Version:** To be defined
-- **Status:** Planning
-- **Project Type:** To be defined
+- **Project Name:** Adikesh Multispeciality Hospital Management Platform
+- **Project Code:** AMH-01
+- **Version:** 1.0.0
+- **Status:** Active Development
+- **Project Type:** Web Application (Frontend & Backend)
 - **Repository:** To be defined
-- **Owner:** To be defined
-- **Maintainer:** To be defined
-- **Created Date:** To be defined
-- **Last Updated:** To be defined
+- **Owner:** Tekendra Baghele
+- **Maintainer:** Tekendra Baghele
+- **Created Date:** 2026-07-08
+- **Last Updated:** Today
 
 ## Vision
 
-To be defined
+To provide a seamless, digital-first healthcare experience for patients and an efficient, robust management platform for hospital staff and doctors.
 
 ## Mission
 
-To be defined
+To bridge the gap between healthcare providers and patients through modern technology, ensuring quick access to medical services, zero wait times, and comprehensive digital records.
 
 ## Problem Statement
 
-To be defined
+Patients currently face long wait times, complicated appointment scheduling, and fragmented medical records. Hospital staff struggle with inefficient administrative tools, leading to operational bottlenecks.
 
 ## Proposed Solution
 
-To be defined
+A unified web platform (built with Next.js) that offers a patient portal for easy appointment booking and records access, alongside specialized dashboards for doctors, receptionists, and administrators.
 
 ## Business Goals
 
-To be defined
+1. Reduce average patient wait time by 40%.
+2. Increase online appointment bookings by 60% within the first year.
+3. Streamline hospital operations through centralized, role-based dashboards.
 
 ## Target Users
 
-To be defined
+- **Patients:** Seeking medical care, booking appointments, viewing records.
+- **Doctors:** Managing schedules, viewing patient history, conducting consultations.
+- **Reception/Staff:** Handling walk-in appointments, managing queues, billing.
+- **Administrators:** Overseeing hospital operations, managing users and departments.
 
 ## Stakeholders
 
-To be defined
+- Hospital Management Board
+- Medical Staff (Doctors, Nurses, Technicians)
+- IT Support Team
+- Patients
 
 ## Project Scope
 
 ### In Scope
 
-To be defined
+- Patient Portal (Authentication via WhatsApp OTP)
+- Doctor Directory & Search
+- Department Listings (Cardiology, Neurology, etc.)
+- Appointment Booking System
+- Role-Based Access Control (RBAC) Dashboards
 
 ### Out of Scope
 
-To be defined
+- Native Mobile Applications (iOS/Android)
+- Complex Hardware Integration (e.g., direct MRI machine data feeds)
+- Third-party Insurance processing (Phase 2)
 
 ## Success Criteria
 
-To be defined
+- 99.9% application uptime.
+- Successful adoption by 80% of current hospital staff.
+- Patient satisfaction score of 4.5/5 for the digital booking experience.
 
 ## Functional Overview
 
-To be defined
+The platform is divided into a public-facing website for general hospital information and a secure, authenticated portal for patients and staff. It features WhatsApp OTP for frictionless patient login and secure credential-based login for staff.
 
 ## Non Functional Goals
 
-- **Performance:** To be defined
-- **Security:** To be defined
-- **Scalability:** To be defined
-- **Maintainability:** To be defined
-- **Accessibility:** To be defined
-- **SEO (if website):** To be defined
+- **Performance:** Page load times under 2 seconds.
+- **Security:** HIPAA compliance, secure JWT sessions, rate limiting.
+- **Scalability:** Capable of handling 10,000+ concurrent users.
+- **Maintainability:** Modular Next.js App Router architecture with strict TypeScript typing.
+- **Accessibility:** WCAG 2.1 AA compliance.
+- **SEO (if website):** Optimized meta tags and server-side rendering for public pages.
 
 ## Technology Stack
 
-To be defined
+- **Frontend:** Next.js (App Router), React, Tailwind CSS, Shadcn UI
+- **Backend:** Next.js API Routes (or Custom Node.js Backend)
+- **Authentication:** WhatsApp OTP (Patients), Custom Auth (Staff)
+- **Deployment:** Vercel/Docker
 
 ## Risks
 
-To be defined
+- Adoption resistance from older hospital staff.
+- Delays in WhatsApp API approval for OTP services.
 
 ## Assumptions
 
-To be defined
+- Users have access to modern web browsers or smartphones.
+- Stable internet connection is available at the hospital premises.
 
 ## Constraints
 
-To be defined
+- Strict adherence to healthcare data privacy laws.
+- Must support responsive design across all devices.
 
 ## Dependencies
 
-To be defined
+- WhatsApp Business API
+- SMS Gateway (Fallback)
+- Cloud Database Provider
 
 ## Future Roadmap
 
-To be defined
+- Phase 2: Telemedicine & Video Consultations
+- Phase 3: AI-driven symptom checker
+- Phase 4: Integration with Wearable Health Devices
 
 ## Related Documents
 
@@ -123,3 +149,4 @@ To be defined
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0.0 | Today | Tekendra Baghele | Initial Draft |
+| 1.0.1 | 2026-07-08 | AIOS | Filled project overview details |

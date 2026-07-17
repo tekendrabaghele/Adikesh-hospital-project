@@ -1,12 +1,12 @@
 ---
 Document: API.md
-Version: 1.1.0
-Status: Draft
+Version: 2.0.0
+Status: Active
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: 2026-07-07
-Last Updated: Today
-Review Status: Pending
+Last Updated: 2026-07-09
+Review Status: Reviewed
 Next Review Date: To be defined
 ---
 
@@ -18,10 +18,9 @@ The API will be built using Next.js Route Handlers. It follows RESTful principle
 
 ## Authentication
 
-- **Method**: JWT via secure, HTTP-only cookies.
-- **Patient Login**: WhatsApp OTP validation.
-- **Staff Login**: Standard credentials or SSO.
-- **Headers**: CSRF tokens where applicable.
+- **Method:** Firebase session cookie (HTTP-only), set by `POST /api/auth/verify-firebase`.
+- **Patient & Staff Login:** Firebase Email/Password via client SDK → ID token → verify-firebase.
+- **Password Reset:** Firebase `sendPasswordResetEmail()` (client-side, no backend route needed).
 
 ## API Planning & Endpoints
 
@@ -32,11 +31,10 @@ The API will be built using Next.js Route Handlers. It follows RESTful principle
 - `GET /api/v1/hospitals/:id/doctors` - List doctors and their profiles.
 - `GET /api/v1/hospitals/:id/announcements` - Fetch latest announcements.
 
-### Authentication Endpoints
-- `POST /api/v1/auth/patient/request-otp` - Initiates WhatsApp OTP for the provided mobile number.
-- `POST /api/v1/auth/patient/verify-otp` - Validates OTP and sets JWT cookie.
-- `POST /api/v1/auth/staff/login` - Staff credential login.
-- `POST /api/v1/auth/logout` - Clears authentication cookies.
+### Authentication Endpoints (Current — Firebase-based)
+- `POST /api/auth/register` — Creates a Prisma user record after Firebase registration. Body: `{ firebase_uid, email, name, mobile_number, role, hospital_id }`.
+- `POST /api/auth/verify-firebase` — Verifies Firebase ID token, creates session cookie, sets `role` cookie. Body: `{ idToken, email }`.
+- `POST /api/auth/logout` — Clears the `session` and `role` cookies.
 
 ### Patient Endpoints (Requires Patient Role)
 - `GET /api/v1/patient/appointments` - List patient's appointments.
@@ -67,6 +65,7 @@ The API will be built using Next.js Route Handlers. It follows RESTful principle
 ## Change Log
 
 | Version | Date | Author | Changes |
-|---------|------|--------|---------|
+|---------|------|---------|---------|
 | 1.0.0 | 2026-07-07 | Tekendra Baghele | Initial Draft |
-| 1.1.0 | Today | Tekendra Baghele | Added API planning for Adikesh Multispeciality Hospital |
+| 1.1.0 | 2026-07-08 | AIOS | Added API planning for Adikesh Multispeciality Hospital |
+| 2.0.0 | 2026-07-09 | AIOS | Replaced stale OTP/JWT auth endpoints with current Firebase routes |

@@ -1,0 +1,68 @@
+
+> source@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.10 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.56.1:3000
+- Environments: .env.local, .env
+✓ Ready in 2.9s
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ GET /register 200 in 3.2s (next.js: 533ms, proxy.ts: 767ms, application-code: 1910ms)
+ GET /register 200 in 415ms (next.js: 20ms, proxy.ts: 18ms, application-code: 377ms)
+[browser] FirebaseError: Firebase: Error (auth/email-already-in-use).
+    at async handleRegister (app/register/page.tsx:40:30)
+  38 |     try {
+  39 |       // 1. Create user in Firebase
+> 40 |       const userCredential = await createUserWithEmailAndPassword(auth, formData.email, fo...
+     |                              ^
+  41 |       const user = userCredential.user;
+  42 |       
+  43 |       // 2. Save user in Prisma via our backend API (app/register/page.tsx:76:15)
+[browser] FirebaseError: Firebase: Error (auth/email-already-in-use).
+    at async handleRegister (app/register/page.tsx:40:30)
+  38 |     try {
+  39 |       // 1. Create user in Firebase
+> 40 |       const userCredential = await createUserWithEmailAndPassword(auth, formData.email, fo...
+     |                              ^
+  41 |       const user = userCredential.user;
+  42 |       
+  43 |       // 2. Save user in Prisma via our backend API (app/register/page.tsx:76:15)
+--- DB URL IS: file:///D:/projects/Clients/01_client/Source/dev.db ---
+ POST /api/auth/register 200 in 1036ms (next.js: 619ms, proxy.ts: 14ms, application-code: 403ms)
+⨯ TypeError: Cannot read properties of undefined (reading 'length')
+    at module evaluation (lib\firebase\admin.ts:3:17)
+    at <unknown> (app\api\auth\verify-firebase\route.ts:2:1)
+    at module evaluation (D:\projects\Clients\01_client\Source\.next\dev\server\chunks\[root-of-the-server]__1t5wt22._.js:115:30)
+    at Object.<anonymous> (D:\projects\Clients\01_client\Source\.next\dev\server\app\api\auth\verify-firebase\route.js:6:3)
+  1 | import * as admin from 'firebase-admin';
+  2 |
+> 3 | if (!admin.apps.length) {
+    |                 ^
+  4 |   try {
+  5 |     admin.initializeApp({
+  6 |       credential: admin.credential.cert({ {
+  page: '/api/auth/verify-firebase'
+}
+ POST /api/auth/verify-firebase 500 in 3.5s (next.js: 2.9s, proxy.ts: 17ms, application-code: 561ms)
+ GET /login 200 in 259ms (next.js: 128ms, proxy.ts: 23ms, application-code: 107ms)
+⨯ TypeError: Cannot read properties of undefined (reading 'length')
+    at module evaluation (lib\firebase\admin.ts:3:17)
+    at <unknown> (app\api\auth\verify-firebase\route.ts:2:1)
+    at module evaluation (D:\projects\Clients\01_client\Source\.next\dev\server\chunks\[root-of-the-server]__1t5wt22._.js:115:30)
+    at Object.<anonymous> (D:\projects\Clients\01_client\Source\.next\dev\server\app\api\auth\verify-firebase\route.js:6:3)
+  1 | import * as admin from 'firebase-admin';
+  2 |
+> 3 | if (!admin.apps.length) {
+    |                 ^
+  4 |   try {
+  5 |     admin.initializeApp({
+  6 |       credential: admin.credential.cert({ {
+  page: '/api/auth/verify-firebase'
+}
+ POST /api/auth/verify-firebase 500 in 145ms (next.js: 101ms, proxy.ts: 9ms, application-code: 35ms)
+[browser] SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid JSON
+SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid JSON (app/login/page.tsx:50:15)
+ GET /login 200 in 4.1s (next.js: 3.1s, proxy.ts: 325ms, application-code: 689ms)
+ GET /register 200 in 3.7s (next.js: 3.5s, proxy.ts: 12ms, application-code: 246ms)

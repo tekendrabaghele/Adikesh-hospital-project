@@ -1,0 +1,28 @@
+
+> source@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.10 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.56.1:3000
+- Environments: .env.local, .env
+✓ Ready in 2.8s
+⚠ Slow filesystem detected. The benchmark took 319ms. If D:\projects\Clients\01_client\Source\.next/dev is a network drive, consider moving it to a local folder.
+See more: https://nextjs.org/docs/app/guides/local-development
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+○ Compiling /login ...
+ GET /login 200 in 12.1s (next.js: 10.3s, proxy.ts: 21ms, application-code: 1803ms)
+ GET /login 200 in 1337ms (next.js: 54ms, proxy.ts: 40ms, application-code: 1242ms)
+ GET /login 200 in 51ms (next.js: 12ms, proxy.ts: 14ms, application-code: 25ms)
+[browser] FirebaseError: Firebase: Error (auth/operation-not-allowed).
+    at async handleLogin (app/login/page.tsx:31:30)
+  29 |     setLoading(true);
+  30 |     try {
+> 31 |       const userCredential = await signInWithEmailAndPassword(auth, email, password);
+     |                              ^
+  32 |       const user = userCredential.user;
+  33 |       
+  34 |       const idToken = await user.getIdToken(); (app/login/page.tsx:50:15)
+ GET /about 200 in 250ms (next.js: 119ms, proxy.ts: 11ms, application-code: 120ms)
+ GET / 200 in 447ms (next.js: 304ms, proxy.ts: 14ms, application-code: 128ms)

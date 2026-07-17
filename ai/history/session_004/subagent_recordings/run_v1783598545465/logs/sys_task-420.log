@@ -1,0 +1,233 @@
+
+> source@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.10 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.56.1:3000
+- Environments: .env.local, .env
+✓ Ready in 2.9s
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+ GET /login 200 in 4.1s (next.js: 880ms, proxy.ts: 826ms, application-code: 2.4s)
+ GET / 200 in 312ms (next.js: 119ms, proxy.ts: 20ms, application-code: 174ms)
+ GET /login 200 in 132ms (next.js: 18ms, proxy.ts: 13ms, application-code: 101ms)
+⨯ Error [PrismaClientConstructorValidationError]: Unknown property datasourceUrl provided to PrismaClient constructor.
+Read more at https://pris.ly/d/client-constructor
+    at prismaClientSingleton (utils\db.ts:12:10)
+    at <unknown> (utils\db.ts:22:43)
+  10 |
+  11 | const prismaClientSingleton = () => {
+> 12 |   return new PrismaClient({ 
+     |          ^
+  13 |     adapter,
+  14 |     datasourceUrl: process.env.DATABASE_URL || 'file:./dev.db'
+  15 |   }) {
+  page: '/api/auth/request-otp'
+}
+○ Compiling /_error ...
+ POST /api/auth/request-otp 500 in 6.7s (next.js: 5.9s, proxy.ts: 16ms, application-code: 781ms)
+ GET /login 200 in 513ms (next.js: 45ms, proxy.ts: 29ms, application-code: 439ms)
+⨯ Error [PrismaClientConstructorValidationError]: Unknown property datasourceUrl provided to PrismaClient constructor.
+Read more at https://pris.ly/d/client-constructor
+    at prismaClientSingleton (utils\db.ts:12:10)
+    at <unknown> (utils\db.ts:22:43)
+  10 |
+  11 | const prismaClientSingleton = () => {
+> 12 |   return new PrismaClient({ 
+     |          ^
+  13 |     adapter,
+  14 |     datasourceUrl: process.env.DATABASE_URL || 'file:./dev.db'
+  15 |   }) {
+  page: '/api/auth/request-otp'
+}
+ POST /api/auth/request-otp 500 in 329ms (next.js: 267ms, proxy.ts: 14ms, application-code: 49ms)
+ GET /login 200 in 2.6s (next.js: 1019ms, proxy.ts: 179ms, application-code: 1402ms)
+ GET /login 200 in 857ms (next.js: 116ms, proxy.ts: 11ms, application-code: 730ms)
+ GET /login 200 in 583ms (next.js: 57ms, proxy.ts: 22ms, application-code: 504ms)
+ GET /login 200 in 591ms (next.js: 218ms, proxy.ts: 15ms, application-code: 358ms)
+ GET /login 200 in 578ms (next.js: 313ms, proxy.ts: 32ms, application-code: 233ms)
+ GET /login 200 in 578ms (next.js: 416ms, proxy.ts: 34ms, application-code: 128ms)
+⨯ Error [PrismaClientConstructorValidationError]: Unknown property datasources provided to PrismaClient constructor.
+Read more at https://pris.ly/d/client-constructor
+    at prismaClientSingleton (utils\db.ts:4:10)
+    at module evaluation (utils\db.ts:17:43)
+    at module evaluation (app\api\auth\request-otp\route.ts:2:1)
+    at Object.<anonymous> (D:\projects\Clients\01_client\Source\.next\dev\server\app\api\auth\request-otp\route.js:6:3)
+  2 |
+  3 | const prismaClientSingleton = () => {
+> 4 |   return new PrismaClient({
+    |          ^
+  5 |     datasources: {
+  6 |       db: {
+  7 |         url: process.env.DATABASE_URL || 'file:./dev.db', {
+  page: '/api/auth/request-otp'
+}
+ POST /api/auth/request-otp 500 in 828ms (next.js: 729ms, proxy.ts: 18ms, application-code: 80ms)
+⨯ Error [PrismaClientConstructorValidationError]: Unknown property datasources provided to PrismaClient constructor.
+Read more at https://pris.ly/d/client-constructor
+    at prismaClientSingleton (utils\db.ts:4:10)
+    at module evaluation (utils\db.ts:17:43)
+    at module evaluation (app\api\auth\request-otp\route.ts:2:1)
+    at Object.<anonymous> (D:\projects\Clients\01_client\Source\.next\dev\server\app\api\auth\request-otp\route.js:6:3)
+  2 |
+  3 | const prismaClientSingleton = () => {
+> 4 |   return new PrismaClient({
+    |          ^
+  5 |     datasources: {
+  6 |       db: {
+  7 |         url: process.env.DATABASE_URL || 'file:./dev.db', {
+  page: '/api/auth/request-otp'
+}
+ POST /api/auth/request-otp 500 in 515ms (next.js: 450ms, proxy.ts: 15ms, application-code: 50ms)
+ GET /login 200 in 1105ms (next.js: 20ms, proxy.ts: 34ms, application-code: 1051ms)
+⨯ Error [PrismaClientConstructorValidationError]: Unknown property datasources provided to PrismaClient constructor.
+Read more at https://pris.ly/d/client-constructor
+    at prismaClientSingleton (utils\db.ts:4:10)
+    at module evaluation (utils\db.ts:17:43)
+    at module evaluation (app\api\auth\request-otp\route.ts:2:1)
+    at Object.<anonymous> (D:\projects\Clients\01_client\Source\.next\dev\server\app\api\auth\request-otp\route.js:6:3)
+  2 |
+  3 | const prismaClientSingleton = () => {
+> 4 |   return new PrismaClient({
+    |          ^
+  5 |     datasources: {
+  6 |       db: {
+  7 |         url: process.env.DATABASE_URL || 'file:./dev.db', {
+  page: '/api/auth/request-otp'
+}
+ POST /api/auth/request-otp 500 in 256ms (next.js: 205ms, proxy.ts: 14ms, application-code: 37ms)
+ GET /login 200 in 771ms (next.js: 172ms, proxy.ts: 71ms, application-code: 528ms)
+ GET /login 200 in 407ms (next.js: 17ms, proxy.ts: 48ms, application-code: 341ms)
+ GET /login 200 in 269ms (next.js: 21ms, proxy.ts: 14ms, application-code: 234ms)
+ GET /login 200 in 268ms (next.js: 129ms, proxy.ts: 13ms, application-code: 126ms)
+ GET /login 200 in 677ms (next.js: 14ms, proxy.ts: 9ms, application-code: 654ms)
+Error generating OTP: Error [PrismaClientKnownRequestError]: 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$utils$2f$db$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].otpCode.upsert()` invocation in
+D:\projects\Clients\01_client\Source\.next\dev\server\chunks\[root-of-the-server]__0hnu5rs._.js:115:144
+
+  112 // Set expiration for 5 minutes from now
+  113 const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
+  114 // Upsert the OTP in the database
+→ 115 await __TURBOPACK__imported__module__$5b$project$5d2f$utils$2f$db$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].otpCode.upsert(
+URL_INVALID: The URL 'undefined' is not in a valid format
+    at <unknown> (app\api\auth\request-otp\route.ts:19:26)
+    at async POST (app\api\auth\request-otp\route.ts:19:5)
+  17 |
+  18 |     // Upsert the OTP in the database
+> 19 |     await prisma.otpCode.upsert({
+     |                          ^
+  20 |       where: { mobile },
+  21 |       update: {
+  22 |         code: otp, {
+  code: 'URL_INVALID',
+  meta: { modelName: 'OtpCode' },
+  clientVersion: '7.8.0'
+}
+ POST /api/auth/request-otp 500 in 782ms (next.js: 203ms, proxy.ts: 10ms, application-code: 569ms)
+ GET /login 200 in 282ms (next.js: 21ms, proxy.ts: 14ms, application-code: 246ms)
+Error generating OTP: Error [PrismaClientKnownRequestError]: 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$utils$2f$db$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].otpCode.upsert()` invocation in
+D:\projects\Clients\01_client\Source\.next\dev\server\chunks\[root-of-the-server]__0hnu5rs._.js:115:144
+
+  112 // Set expiration for 5 minutes from now
+  113 const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
+  114 // Upsert the OTP in the database
+→ 115 await __TURBOPACK__imported__module__$5b$project$5d2f$utils$2f$db$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].otpCode.upsert(
+URL_INVALID: The URL 'undefined' is not in a valid format
+    at <unknown> (app\api\auth\request-otp\route.ts:19:26)
+    at async POST (app\api\auth\request-otp\route.ts:19:5)
+  17 |
+  18 |     // Upsert the OTP in the database
+> 19 |     await prisma.otpCode.upsert({
+     |                          ^
+  20 |       where: { mobile },
+  21 |       update: {
+  22 |         code: otp, {
+  code: 'URL_INVALID',
+  meta: { modelName: 'OtpCode' },
+  clientVersion: '7.8.0'
+}
+ POST /api/auth/request-otp 500 in 1935ms (next.js: 13ms, proxy.ts: 29ms, application-code: 1894ms)
+ GET /login 200 in 1684ms (next.js: 353ms, proxy.ts: 207ms, application-code: 1124ms)
+ GET /login 200 in 949ms (next.js: 22ms, proxy.ts: 14ms, application-code: 913ms)
+ GET /login 200 in 974ms (next.js: 174ms, proxy.ts: 17ms, application-code: 782ms)
+ GET /login 200 in 665ms (next.js: 29ms, proxy.ts: 14ms, application-code: 622ms)
+ GET /login 200 in 663ms (next.js: 168ms, proxy.ts: 15ms, application-code: 480ms)
+ GET /login 200 in 276ms (next.js: 31ms, proxy.ts: 80ms, application-code: 165ms)
+ GET /login 200 in 771ms (next.js: 329ms, proxy.ts: 74ms, application-code: 368ms)
+ GET /login 200 in 779ms (next.js: 555ms, proxy.ts: 66ms, application-code: 158ms)
+Error generating OTP: Error [PrismaClientKnownRequestError]: 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$utils$2f$db$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].otpCode.upsert()` invocation in
+D:\projects\Clients\01_client\Source\.next\dev\server\chunks\[root-of-the-server]__177vkw-._.js:128:144
+
+  125 // Set expiration for 5 minutes from now
+  126 const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
+  127 // Upsert the OTP in the database
+→ 128 await __TURBOPACK__imported__module__$5b$project$5d2f$utils$2f$db$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].otpCode.upsert(
+URL_INVALID: The URL 'undefined' is not in a valid format
+    at <unknown> (app\api\auth\request-otp\route.ts:19:26)
+    at async POST (app\api\auth\request-otp\route.ts:19:5)
+  17 |
+  18 |     // Upsert the OTP in the database
+> 19 |     await prisma.otpCode.upsert({
+     |                          ^
+  20 |       where: { mobile },
+  21 |       update: {
+  22 |         code: otp, {
+  code: 'URL_INVALID',
+  meta: { modelName: 'OtpCode' },
+  clientVersion: '7.8.0'
+}
+ POST /api/auth/request-otp 500 in 1126ms (next.js: 428ms, proxy.ts: 11ms, application-code: 688ms)
+ GET /login 200 in 962ms (next.js: 317ms, proxy.ts: 64ms, application-code: 580ms)
+ GET /login 200 in 947ms (next.js: 669ms, proxy.ts: 16ms, application-code: 263ms)
+Error generating OTP: Error [PrismaClientKnownRequestError]: 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$utils$2f$db$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].otpCode.upsert()` invocation in
+D:\projects\Clients\01_client\Source\.next\dev\server\chunks\[root-of-the-server]__177vkw-._.js:129:144
+
+  126 // Set expiration for 5 minutes from now
+  127 const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
+  128 // Upsert the OTP in the database
+→ 129 await __TURBOPACK__imported__module__$5b$project$5d2f$utils$2f$db$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].otpCode.upsert(
+URL_INVALID: The URL 'undefined' is not in a valid format
+    at <unknown> (app\api\auth\request-otp\route.ts:19:26)
+    at async POST (app\api\auth\request-otp\route.ts:19:5)
+  17 |
+  18 |     // Upsert the OTP in the database
+> 19 |     await prisma.otpCode.upsert({
+     |                          ^
+  20 |       where: { mobile },
+  21 |       update: {
+  22 |         code: otp, {
+  code: 'URL_INVALID',
+  meta: { modelName: 'OtpCode' },
+  clientVersion: '7.8.0'
+}
+ POST /api/auth/request-otp 500 in 544ms (next.js: 153ms, proxy.ts: 7ms, application-code: 385ms)
+ GET /login 200 in 1032ms (next.js: 600ms, proxy.ts: 59ms, application-code: 373ms)
+ GET /login 200 in 1039ms (next.js: 824ms, proxy.ts: 54ms, application-code: 161ms)
+--- DB URL IS: file:///D:/projects/Clients/01_client/Source/dev.db ---
+Error generating OTP: Error [PrismaClientKnownRequestError]: 
+Invalid `__TURBOPACK__imported__module__$5b$project$5d2f$utils$2f$db$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].otpCode.upsert()` invocation in
+D:\projects\Clients\01_client\Source\.next\dev\server\chunks\[root-of-the-server]__177vkw-._.js:130:144
+
+  127 // Set expiration for 5 minutes from now
+  128 const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
+  129 // Upsert the OTP in the database
+→ 130 await __TURBOPACK__imported__module__$5b$project$5d2f$utils$2f$db$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].otpCode.upsert(
+URL_INVALID: The URL 'undefined' is not in a valid format
+    at <unknown> (app\api\auth\request-otp\route.ts:19:26)
+    at async POST (app\api\auth\request-otp\route.ts:19:5)
+  17 |
+  18 |     // Upsert the OTP in the database
+> 19 |     await prisma.otpCode.upsert({
+     |                          ^
+  20 |       where: { mobile },
+  21 |       update: {
+  22 |         code: otp, {
+  code: 'URL_INVALID',
+  meta: { modelName: 'OtpCode' },
+  clientVersion: '7.8.0'
+}
+ POST /api/auth/request-otp 500 in 521ms (next.js: 98ms, proxy.ts: 7ms, application-code: 415ms)

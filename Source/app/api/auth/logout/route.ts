@@ -1,25 +1,16 @@
 import { NextResponse } from 'next/server';
-import { authService } from '@/features/auth/services/auth.service';
-import { clearAuthCookies } from '@/utils/auth/cookies';
-import { verifyToken } from '@/utils/auth/jwt';
 import { cookies } from 'next/headers';
+import { isSameOrigin } from '@/lib/security.mjs';
 
 export async function POST(req: Request) {
-  try {
-    const cookieStore = await cookies();
-    const accessToken = cookieStore.get('accessToken')?.value;
-
-    if (accessToken) {
-      const payload = await verifyToken(accessToken);
-      if (payload && payload.sessionId) {
-        await authService.logout(payload.sessionId);
-      }
-    }
-
-    await clearAuthCookies();
-    return NextResponse.json({ success: true });
-  } catch (error) {
-    await clearAuthCookies();
-    return NextResponse.json({ success: true });
+  if (!isSameOrigin(req)) {
+    return NextResponse.json(
+      { error: 'Invalid request origin' },
+      { status: 403 }
+    );
   }
+
+  (await cookies()).delete('session');
+  (await cookies()).delete('role');
+  return NextResponse.redirect(new URL('/login', req.url));
 }

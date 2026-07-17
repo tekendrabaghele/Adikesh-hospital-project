@@ -339,6 +339,23 @@ This document outlines the step-by-step user workflows for the Adikesh Multispec
 
 ---
 
+## 22. Staff Creation Workflow
+- **Actor**: Administrator
+- **Preconditions**: Logged in as Admin.
+- **Main Flow**:
+  1. Admin navigates to the Admin Dashboard.
+  2. Fills in the "Create Staff Member" inline form (Name, Email, Mobile, Password, Role).
+  3. Clicks 'Create'.
+  4. Backend creates the Firebase Auth identity via Admin SDK.
+  5. Backend provisions the user record in Prisma with the selected role (`DOCTOR`, `RECEPTIONIST`, `LAB_TECH`).
+  6. Admin Dashboard refreshes to show the newly created staff member in the list.
+- **Alternative Flow**: N/A.
+- **Exception Flow**: Missing fields or duplicate email/mobile (Displays error toast/message).
+- **Security Notes**: Endpoint `/api/admin/users` strictly requires `ADMIN` role. Must use Firebase Admin SDK to prevent overwriting the Admin's own client session during creation.
+- **Future Expansion**: Auto-generate strong passwords and email them to the new staff member.
+
+---
+
 ## Related Documents
 
 - [README.md](./README.md)
@@ -359,4 +376,5 @@ This document outlines the step-by-step user workflows for the Adikesh Multispec
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
-| 1.0.0 | Today | Tekendra Baghele | Initial Draft |
+| 1.0.0 | 2026-07-08 | Tekendra Baghele | Initial Draft |
+| 1.0.1 | 2026-07-15 | AIOS | Added Staff Creation Workflow |

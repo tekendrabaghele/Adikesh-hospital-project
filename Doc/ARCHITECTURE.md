@@ -1,95 +1,80 @@
 ---
 Document: ARCHITECTURE.md
-Version: 1.1.0
-Status: Draft
+Version: 2.0.0
+Status: Active Development
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
-Created Date: 2026-07-07
-Last Updated: Today
-Review Status: Pending
+Created Date: 2026-07-08
+Last Updated: 2026-07-09
+Review Status: Reviewed
 Next Review Date: To be defined
 ---
 
-# Architecture Documentation
+# System Architecture
 
-## System Overview
+## 1. Overview
 
-Adikesh Multispeciality Hospital Management Platform is a web-based system built on Next.js (App Router), React, TypeScript, and Tailwind CSS. The architecture is multi-tenant ready to support future expansion to multiple hospitals without significant code changes.
+The Adikesh Multispeciality Hospital platform is built on a modern, decoupled web architecture, centered around the **Next.js App Router**. It unifies both the public-facing hospital website and the secure, role-based portals for patients and staff within a single monolithic repository.
 
-## High-Level Architecture
+## 2. High-Level Architecture
 
-- **Frontend**: Next.js App Router providing SSR, SSG, and client-side rendering.
-- **Backend/API**: Next.js API Routes (Server Actions/Route Handlers) acting as the BFF (Backend for Frontend).
-- **Authentication**: Custom OTP-based auth for Patients (via WhatsApp), and standard/OAuth for staff.
-- **Multi-tenant Strategy**: Every core entity in the system will include a `hospital_id` to partition data logically.
+### 2.1 Frontend Layer
+- **Framework:** Next.js 14+ (React 18)
+- **Styling:** Tailwind CSS combined with Shadcn UI for a consistent, accessible component library.
+  - **State Management:** Server Components for data fetching. Theme context via `next-themes`. Auth state is server-side only (cookie-based), not stored in client React context.
+  - **Theme:** Configured with a custom Green/Slate color palette supporting native Light/Dark modes.
 
-## Module Breakdown
+### 2.2 Authentication Layer
+- **Provider:** Firebase Authentication (Email/Password). All auth flows go through Firebase client SDK → `POST /api/auth/verify-firebase` → Firebase Admin SDK.
+- **Session:** Firebase native session cookie (`admin.auth().createSessionCookie()`), HTTP-only, 5-day expiry. No custom JWT minting.
+- **RBAC:** A non-secret `role` cookie (set alongside session cookie) is read by `middleware.ts` for route-prefix gating without a database round-trip.
+- **Registration:** `POST /api/auth/register` creates the Prisma user record after Firebase creates the auth account.
 
-1. **Public Information Module**: Marketing pages, hospital info, gallery, services.
-2. **Patient Portal Module**: OTP Login, appointment booking, report viewing/downloading.
-3. **Staff Dashboard Module**: RBAC-protected internal operations.
-4. **Appointment Management Module**: Scheduling, doctor availability, cancellations.
-5. **Report Management Module**: Lab technicians uploading reports, linked to patient profiles.
-6. **Core Administration Module**: User management, roles, hospital settings.
+### 2.3 API / Backend Layer
+- **API Routes:** Next.js Route Handlers (`app/api/*`) serve as the backend layer.
+- **Middleware:** Next.js edge middleware (`middleware.ts`) — reads `session` and `role` cookies only. Sync, no DB calls on the edge.
+- **Active Auth Routes:** `/api/auth/verify-firebase`, `/api/auth/register`, `/api/auth/logout`.
 
-## Folder Responsibility
+### 2.4 Database Layer
+- **Relational Database:** SQLite (local dev via Turso libSQL).
+- **ORM:** Prisma with `@prisma/adapter-libsql`.
 
-- `/src/app`: Next.js App Router pages, layouts, and route handlers.
-- `/src/components`: Reusable UI components (buttons, modals, forms).
-- `/src/features`: Domain-specific logic (e.g., `features/appointments`, `features/auth`).
-- `/src/lib`: Core utilities, database clients, API wrappers.
-- `/src/types`: Global TypeScript definitions.
-- `/public`: Static assets, images, icons.
+## 3. Directory Structure
 
-## Authentication & Authorization Flow
+- `app/`: Next.js App Router core (pages, layouts, API routes).
+- `components/ui/`: Reusable, accessible UI components (Shadcn).
+- `components/layout/`: Global layout structures (Header, Footer, Nav).
+- `features/`: Domain-specific UI hooks and components (e.g., `features/auth/hooks/`).
+- `utils/`: Shared helpers — `cn.ts` (Tailwind merge), `db.ts` (Prisma singleton).
+- `lib/firebase/`: Firebase client and Admin SDK initialization.
+- `types/`: Global TypeScript definitions.
 
-### Authentication Flow (WhatsApp OTP for Patients)
-1. Patient enters mobile number on the login page.
-2. System verifies number format and triggers WhatsApp API to send OTP.
-3. Patient submits OTP.
-4. System validates OTP. If valid, issues a secure HTTP-only JWT cookie.
-5. Patient is redirected to the Patient Dashboard.
+## 4. Key Architectural Decisions
 
-### Authorization Flow (RBAC)
-1. Staff user logs in (credentials/SSO).
-2. JWT payload includes user `role` and `hospital_id`.
-3. Middleware intercepts protected routes (`/dashboard/*`).
-4. Middleware validates JWT and checks if `role` has permission for the requested route.
-5. Unauthorized access redirects to a 403/Forbidden page.
+1. **Server-Side Rendering (SSR) & Static Site Generation (SSG):** Public pages (`/`, `/about`) use SSG. Dashboard pages use SSR.
+2. **Firebase-First Auth (ADR-003):** All authentication is delegated to Firebase. No local passwords. No custom JWT library. Firebase session cookies replace the former `jose`-based system.
+3. **Ponytail Cleanup (2026-07-09):** Removed speculative DI repository/service layers, 5 dead API routes, and the `jose`/`bcrypt` dependencies. See `DECISIONS.md` ADR-004.
 
-## Lifecycles
+## 5. Security Architecture
 
-### Appointment Lifecycle
-1. **Requested**: Patient requests a slot online or Receptionist books it.
-2. **Confirmed**: Slot is locked and confirmed with the patient.
-3. **Completed**: Consultation takes place; Doctor adds notes.
-4. **Cancelled**: Either party cancels before the appointment time.
-5. **No-Show**: Patient fails to attend.
+Refer to [SECURITY.md](./SECURITY.md) for in-depth details on authentication, JWTs, and authorization scopes.
 
-### Report Lifecycle
-1. **Prescribed**: Doctor orders a lab test.
-2. **Sample Collected**: Lab Technician marks sample as collected.
-3. **Processing**: Lab processes the test.
-4. **Uploaded/Published**: Lab Technician uploads the final PDF report.
-5. **Viewed/Downloaded**: Patient or Doctor accesses the report securely.
+## 6. Deployment Architecture
+
+- **Hosting:** Designed for edge-network deployments (Vercel) or containerized deployment (Docker/Node.js).
+- **CI/CD:** Automated testing and deployment pipelines to be configured via GitHub Actions.
 
 ## Related Documents
-
 - [README.md](./README.md)
 - [PROJECT_OVERVIEW.md](./PROJECT_OVERVIEW.md)
 - [REQUIREMENTS.md](./REQUIREMENTS.md)
-- [ARCHITECTURE.md](./ARCHITECTURE.md)
+- [SECURITY.md](./SECURITY.md)
 - [DATABASE.md](./DATABASE.md)
-- [API.md](./API.md)
-- [UI_UX.md](./UI_UX.md)
-- [TESTING.md](./TESTING.md)
-- [DEPLOYMENT.md](./DEPLOYMENT.md)
-- [DECISIONS.md](./DECISIONS.md)
-- [CHANGELOG.md](./CHANGELOG.md)
 
 ## Change Log
 
 | Version | Date | Author | Changes |
-|---------|------|--------|---------|
-| 1.0.0 | 2026-07-07 | Tekendra Baghele | Initial Draft |
-| 1.1.0 | Today | Tekendra Baghele | Added architecture for Adikesh Multispeciality Hospital |
+|---------|------|---------|---------|
+| 1.0.0 | 2026-07-08 | Tekendra Baghele | Initial Draft |
+| 1.0.1 | 2026-07-08 | AIOS | Filled detailed architecture documentation |
+| 2.0.0 | 2026-07-09 | AIOS | Pivot to Firebase Email Auth. Removed mock DI layers, dead API routes, jose/bcrypt. Session now uses Firebase native session cookies. |

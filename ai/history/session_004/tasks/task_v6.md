@@ -1,0 +1,7 @@
+- `[x]` Create `lib/auth/server-user.ts`
+- `[x]` Update `app/dashboard/page.tsx` (redirect router)
+- `[x]` Create `app/patient/dashboard/page.tsx`
+- `[x]` Create `app/doctor/dashboard/page.tsx`
+- `[x]` Create `app/admin/dashboard/page.tsx`
+- `[x]` Verify successful compilation
+- `[x]` Run traceability sync

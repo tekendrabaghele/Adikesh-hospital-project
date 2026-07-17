@@ -1,0 +1,13 @@
+- `[x]` 1. Environment Setup
+  - `[x]` Install Prisma and @prisma/client
+  - `[x]` Initialize Prisma with SQLite
+- `[x]` 2. Database Schema
+  - `[x]` Define Hospital, User, Department, Service, Appointment, Report, Announcement models in `schema.prisma`
+  - `[x]` Create Prisma singleton `utils/db.ts`
+  - `[x]` Run `npx prisma db push`
+- `[x]` 3. Authentication Backend
+  - `[x]` Create `utils/session.ts` for JWT handling
+  - `[x]` Create `api/auth/request-otp` route
+  - `[x]` Create `api/auth/verify-otp` route
+- `[x]` 4. Authentication Frontend
+  - `[x]` Update `app/login/page.tsx` with OTP verification logic

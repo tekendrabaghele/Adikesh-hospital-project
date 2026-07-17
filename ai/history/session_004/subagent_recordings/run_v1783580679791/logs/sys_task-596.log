@@ -1,0 +1,53 @@
+
+> source@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.10 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.56.1:3000
+- Environments: .env.local, .env
+✓ Ready in 2.1s
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+--- DB URL IS: file:///D:/projects/Clients/01_client/Source/dev.db ---
+
+=========================================
+🔑 MOCK OTP FOR 1234567890: 552311
+=========================================
+
+ POST /api/auth/request-otp 200 in 2.0s (next.js: 1317ms, proxy.ts: 285ms, application-code: 430ms)
+ GET /login 200 in 1464ms (next.js: 306ms, proxy.ts: 26ms, application-code: 1132ms)
+ GET /login 200 in 549ms (next.js: 77ms, proxy.ts: 70ms, application-code: 402ms)
+
+=========================================
+🔑 MOCK OTP FOR 7894561230: 932026
+=========================================
+
+ POST /api/auth/request-otp 200 in 63ms (next.js: 10ms, proxy.ts: 14ms, application-code: 39ms)
+ POST /api/auth/verify-otp 400 in 1034ms (next.js: 986ms, proxy.ts: 13ms, application-code: 34ms)
+ GET /login 200 in 269ms (next.js: 11ms, proxy.ts: 7ms, application-code: 251ms)
+
+=========================================
+🔑 MOCK OTP FOR 1234567890: 239267
+=========================================
+
+ POST /api/auth/request-otp 200 in 74ms (next.js: 14ms, proxy.ts: 11ms, application-code: 49ms)
+ GET /login 200 in 531ms (next.js: 42ms, proxy.ts: 11ms, application-code: 478ms)
+ GET /login 200 in 419ms (next.js: 12ms, proxy.ts: 10ms, application-code: 398ms)
+ GET / 200 in 265ms (next.js: 116ms, proxy.ts: 10ms, application-code: 140ms)
+ GET / 200 in 1468ms (next.js: 14ms, proxy.ts: 9ms, application-code: 1445ms)
+ GET /login 200 in 198ms (next.js: 19ms, proxy.ts: 13ms, application-code: 166ms)
+
+=========================================
+🔑 MOCK OTP FOR 1234567890: 782448
+=========================================
+
+ POST /api/auth/request-otp 200 in 53ms (next.js: 9ms, proxy.ts: 7ms, application-code: 38ms)
+ GET /login 200 in 250ms (next.js: 16ms, proxy.ts: 8ms, application-code: 226ms)
+
+=========================================
+🔑 MOCK OTP FOR 1234567890: 462394
+=========================================
+
+ POST /api/auth/request-otp 200 in 79ms (next.js: 14ms, proxy.ts: 15ms, application-code: 49ms)
+ GET /login 200 in 347ms (next.js: 25ms, proxy.ts: 10ms, application-code: 311ms)
