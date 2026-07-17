@@ -36,7 +36,9 @@ export default function DoctorsPage() {
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground mb-4">Experience: {doc.experience}</p>
-              <Button className="w-full">Book Appointment</Button>
+              <a href={`/book?doctor=${idx}`} className="inline-flex h-10 w-full items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring bg-primary text-primary-foreground shadow hover:bg-primary/90">
+                Book Appointment
+              </a>
             </CardContent>
           </Card>
         ))}

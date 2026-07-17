@@ -36,13 +36,27 @@ export async function POST(req: Request) {
     const decodedToken = await authAdmin.verifyIdToken(idToken, true);
     const uid = decodedToken.uid;
 
-    const user = await prisma.user.findUnique({
+    let user = await prisma.user.findUnique({
       where: { firebase_uid: uid },
     });
 
+    // ponytail: auto-link patient accounts when they use magic link
+    if (!user && decodedToken.email) {
+      const existingUser = await prisma.user.findUnique({
+        where: { email: decodedToken.email },
+      });
+      
+      if (existingUser && existingUser.role === 'PATIENT') {
+        user = await prisma.user.update({
+          where: { id: existingUser.id },
+          data: { firebase_uid: uid },
+        });
+      }
+    }
+
     if (!user || user.status !== 'ACTIVE') {
       return NextResponse.json(
-        { error: 'This account is unavailable.' },
+        { error: 'This account is unavailable or not registered.' },
         { status: 401 }
       );
     }
