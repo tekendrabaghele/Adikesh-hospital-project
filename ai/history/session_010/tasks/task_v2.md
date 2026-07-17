@@ -1,0 +1,6 @@
+- `[x]` Admin Data Actions (`Source/app/admin/data/actions.ts`): Implement `createDepartment`, `deleteDepartment`, `createService`, `deleteService`.
+- `[x]` Admin Data UI (`Source/app/admin/data/page.tsx`): Implement layout, tabs, forms, and lists.
+- `[x]` Admin Dashboard Update (`Source/app/admin/dashboard/page.tsx`): Add link to `/admin/data`.
+- `[x]` Public Departments Update (`Source/app/departments/page.tsx`): Fetch from DB instead of hardcoded array.
+- `[x]` Public Services Creation (`Source/app/services/page.tsx`): Create page fetching Services from DB.
+- `[/]` Traceability Updates: Update `PROJECT_STATUS.md`.
