@@ -26,7 +26,7 @@ export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-slate-50 dark:bg-slate-950 pt-20 pb-32">
+      <section className="relative overflow-hidden bg-background pt-20 pb-32">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop')] bg-cover bg-center opacity-5 dark:opacity-10 mix-blend-multiply" />
         <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent dark:from-primary/5" />
 
@@ -201,7 +201,7 @@ export default function HomePage() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-24 bg-slate-50 dark:bg-slate-900/50 border-t">
+      <section className="py-24 bg-muted/30 border-t">
         <div className="container px-4 md:px-8 mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
@@ -277,12 +277,12 @@ export default function HomePage() {
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-3xl font-bold text-primary">10k+</p>
-                        <p className="text-sm text-gray-300">Happy Patients</p>
+                        <p className="text-sm text-muted-foreground">Happy Patients</p>
                       </div>
                       <div className="h-12 w-px bg-white/20 mx-4" />
                       <div>
                         <p className="text-3xl font-bold text-primary">15+</p>
-                        <p className="text-sm text-gray-300">
+                        <p className="text-sm text-muted-foreground">
                           Years Experience
                         </p>
                       </div>

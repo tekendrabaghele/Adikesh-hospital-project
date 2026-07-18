@@ -37,7 +37,7 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center py-24 px-4 bg-slate-50 dark:bg-slate-950">
+    <div className="min-h-[80vh] flex items-center justify-center py-24 px-4 bg-background">
       <Card className="w-full max-w-md glass border-primary/20 shadow-xl">
         <CardHeader className="text-center space-y-2">
           <div className="mx-auto bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mb-2">

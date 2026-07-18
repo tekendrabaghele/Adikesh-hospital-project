@@ -83,7 +83,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center py-24 px-4 bg-slate-50 dark:bg-slate-950">
+    <div className="min-h-[80vh] flex items-center justify-center py-24 px-4 bg-background">
       <Card className="w-full max-w-md glass border-primary/20 shadow-xl">
         <CardHeader className="text-center space-y-2">
           <CardTitle className="text-2xl font-bold">Universal Portal</CardTitle>
@@ -113,7 +113,7 @@ export default function LoginPage() {
               <Button 
                 type="button" 
                 onClick={handleGoogleLogin} 
-                className="w-full h-12 text-lg bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 shadow-sm flex items-center justify-center gap-3 transition-all"
+                className="w-full h-12 text-lg bg-secondary hover:bg-secondary/80 text-secondary-foreground border border-border shadow-sm flex items-center justify-center gap-3 transition-all"
                 disabled={loading}
               >
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
