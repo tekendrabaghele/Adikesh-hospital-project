@@ -45,6 +45,19 @@ export async function removeStaff(formData: FormData) {
       }
     }
 
+    // Delete related appointments and reports to satisfy foreign key constraints
+    await prisma.appointment.deleteMany({
+      where: {
+        OR: [{ doctor_id: staffId }, { patient_id: staffId }],
+      },
+    });
+
+    await prisma.report.deleteMany({
+      where: {
+        OR: [{ patient_id: staffId }, { uploaded_by: staffId }],
+      },
+    });
+
     // Delete from Database
     await prisma.user.delete({
       where: { id: staffId },
