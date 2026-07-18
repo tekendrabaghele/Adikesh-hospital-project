@@ -1,6 +1,6 @@
 ---
 Document: CHANGELOG.md
-Version: 2.5.0
+Version: 2.6.0
 Status: Active
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
@@ -15,6 +15,16 @@ Next Review Date: To be defined
 ## Overview
 
 All notable changes to this project are documented in this file following [Keep a Changelog](https://keepachangelog.com) format.
+
+---
+
+## [0.9.4] — 2026-07-18
+
+### Added
+- **Admin Patient Management**: Added a "Recent Patients" list to the Admin Dashboard (limited to the 50 most recent patients to avoid UI clutter). Admins can now view Patient details (Name, Email, Mobile) and permanently remove them from the system, automatically cleaning up their associated appointments and lab reports.
+
+### Fixed
+- **Staff Creation Constraint Errors**: Fixed an issue where duplicate mobile numbers or emails were returning a generic "Unable to create staff account" error due to the new LibSQL Driver Adapter throwing an uppercase `UNIQUE constraint failed` message. The API now correctly catches both Prisma and Firebase unique constraint errors and returns specific, actionable error messages to the frontend.
 
 ---
 
@@ -224,3 +234,4 @@ All notable changes to this project are documented in this file following [Keep 
 | 2.2.0 | 2026-07-17 | AIOS | Added UI/UX polish, file uploads, patient reports, and unified toast feedback |
 | 2.4.0 | 2026-07-18 | AIOS | Added Google OAuth patient pivot and comprehensive design token UI audit |
 | 2.5.0 | 2026-07-18 | AIOS | Added Originkit animations (framer-motion) and fixed staff deletion constraints |
+| 2.6.0 | 2026-07-18 | AIOS | Added Admin patient management UI and fixed staff creation unique constraint errors |
