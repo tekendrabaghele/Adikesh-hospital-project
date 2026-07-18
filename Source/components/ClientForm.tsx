@@ -27,6 +27,9 @@ export function ClientForm({ action, children, successMessage, resetOnSuccess = 
         if (successMessage) toast.success(successMessage);
         if (resetOnSuccess) ref.current?.reset();
       } catch (err: any) {
+        if (err?.message === 'NEXT_REDIRECT' || (err?.digest && err.digest.startsWith('NEXT_REDIRECT'))) {
+          throw err;
+        }
         toast.error(err.message || 'An error occurred. Please try again.');
       }
     });
