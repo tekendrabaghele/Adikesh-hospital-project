@@ -68,6 +68,13 @@ This file records every significant architectural or technology decision made du
 - **Decision:** Created `scripts/upload-env.js` which uses `child_process.execSync` to pipe local `.env` values directly into the Vercel CLI (`npx vercel env add`).
 - **Rationale:** Manually copy/pasting 15 Firebase and Turso keys into the Vercel Dashboard is error-prone. The script automates this securely without exposing keys in Git.
 
+## ADR-007 — Pivot to Google OAuth for Patients
+- **Date:** 2026-07-18
+- **Status:** Accepted
+- **Context:** The original authentication flow for patients utilized Firebase Magic Links (passwordless email). However, Magic Links caused major UX friction: React 18 Strict mode double-fire bugs, complex cross-device authentication loops (requiring `window.prompt`), and general user confusion navigating between email apps and browsers.
+- **Decision:** Removed Magic Links (`sendSignInLinkToEmail`) entirely and replaced them with Google OAuth (`signInWithPopup` via `GoogleAuthProvider`).
+- **Rationale:** Google Sign-In is a familiar, one-click authorization flow that bypasses email clients entirely. Furthermore, the `verify-firebase` API seamlessly hooks into this, auto-registering brand new patients into the Prisma database upon first OAuth consent. Required updating Next.js `Cross-Origin-Opener-Policy` to `same-origin-allow-popups` to prevent the popup window from being isolated.
+
 ## Related Documents
 
 - [README.md](./README.md)

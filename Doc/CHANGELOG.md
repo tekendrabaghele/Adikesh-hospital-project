@@ -18,6 +18,15 @@ All notable changes to this project are documented in this file following [Keep 
 
 ---
 
+## [0.9.1] — 2026-07-18
+
+### Changed
+- **Patient Authentication Pivot**: Completely removed Firebase Magic Links (passwordless email) from the `/login` and `/verify` flows due to severe UX friction and browser security blocks (e.g. `window.prompt` blocking on cross-device link clicks, React 18 strict mode double-firing).
+- **Google Sign In**: Implemented seamless Google OAuth `signInWithPopup` for patients on `/login`.
+- **Content Security Policy**: Updated `next.config.ts` headers to allow Firebase auth iframes (`frame-src`) and changed `Cross-Origin-Opener-Policy` to `same-origin-allow-popups` to fix fatal popup disconnect errors during Google OAuth.
+
+---
+
 ## [0.9.0] — 2026-07-18
 
 ### Added
