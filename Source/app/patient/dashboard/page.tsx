@@ -27,7 +27,7 @@ export default async function PatientDashboardPage() {
   });
 
   const reports = await prisma.report.findMany({
-    where: { patient_id: user.id },
+    where: { patient_id: user.id, report_type: { not: 'NOTE' } },
     orderBy: { created_at: 'desc' },
     take: 3,
   });
@@ -59,24 +59,32 @@ export default async function PatientDashboardPage() {
                     {appointments.map((app: any) => (
                       <li
                         key={app.id}
-                        className="text-sm border-b border-border pb-3 flex justify-between items-center gap-2"
+                        className="text-sm border-b border-border pb-3 flex flex-col gap-2"
                       >
-                        <div>
-                          Dr. {app.doctor.name} -{' '}
-                          {new Date(app.appointment_date).toLocaleDateString()}{' '}
-                          {new Date(app.appointment_date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                          <span className="block mt-1 text-xs text-muted-foreground font-semibold">
-                            Status: {app.status}
-                          </span>
+                        <div className="flex justify-between items-start gap-2">
+                          <div>
+                            Dr. {app.doctor.name} -{' '}
+                            {new Date(app.appointment_date).toLocaleDateString()}{' '}
+                            {new Date(app.appointment_date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                            <span className="block mt-1 text-xs text-muted-foreground font-semibold">
+                              Status: {app.status}
+                            </span>
+                          </div>
+                          
+                          {(app.status === 'REQUESTED' || app.status === 'CONFIRMED') && (
+                            <ClientForm action={cancelAppointment} successMessage="Appointment cancelled">
+                              <input type="hidden" name="appointment_id" value={app.id} />
+                              <Button variant="destructive" size="sm" type="submit" className="h-8">
+                                Cancel
+                              </Button>
+                            </ClientForm>
+                          )}
                         </div>
-                        
-                        {(app.status === 'REQUESTED' || app.status === 'CONFIRMED') && (
-                          <ClientForm action={cancelAppointment} successMessage="Appointment cancelled">
-                            <input type="hidden" name="appointment_id" value={app.id} />
-                            <Button variant="destructive" size="sm" type="submit" className="h-8">
-                              Cancel
-                            </Button>
-                          </ClientForm>
+                        {app.notes && (
+                          <div className="mt-1 p-3 bg-secondary/50 rounded-md border border-border">
+                            <span className="block text-xs font-semibold text-primary mb-1">Doctor's Note:</span>
+                            <span className="whitespace-pre-wrap">{app.notes}</span>
+                          </div>
                         )}
                       </li>
                     ))}

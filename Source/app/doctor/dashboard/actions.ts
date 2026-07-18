@@ -38,30 +38,23 @@ export async function addPatientNote(formData: FormData) {
   const user = await getServerUser();
   if (!user || user.role !== 'DOCTOR') redirect('/login');
 
-  const patientId = formData.get('patient_id');
+  const appointmentId = formData.get('appointment_id');
   const note = formData.get('note');
 
-  if (typeof patientId !== 'string' || typeof note !== 'string' || !note.trim()) {
-    throw new Error('Patient and note content are required.');
+  if (typeof appointmentId !== 'string' || typeof note !== 'string' || !note.trim()) {
+    throw new Error('Appointment ID and note content are required.');
   }
 
-  // Verify patient belongs to same hospital
-  const patient = await prisma.user.findFirst({
-    where: { id: patientId, hospital_id: user.hospital_id, role: 'PATIENT' },
+  // Verify this appointment belongs to the logged-in doctor
+  const appt = await prisma.appointment.findFirst({
+    where: { id: appointmentId, doctor_id: user.id },
     select: { id: true },
   });
-  if (!patient) throw new Error('Patient not found.');
+  if (!appt) throw new Error('Appointment not found.');
 
-  // ponytail: reuse Report model with report_type='NOTE', file_url holds the note text.
-  // No schema change needed. Upgrade path: add a dedicated Note model when notes need attachments.
-  await prisma.report.create({
-    data: {
-      hospital_id: user.hospital_id,
-      patient_id: patientId,
-      uploaded_by: user.id,
-      report_type: 'NOTE',
-      file_url: note.trim(),
-    },
+  await prisma.appointment.update({
+    where: { id: appointmentId },
+    data: { notes: note.trim() },
   });
 
   revalidatePath('/doctor/dashboard');

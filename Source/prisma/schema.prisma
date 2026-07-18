@@ -71,6 +71,7 @@ model Appointment {
   doctor_id        String
   appointment_date DateTime
   status           String   @default("REQUESTED") // REQUESTED, CONFIRMED, COMPLETED, CANCELLED
+  notes            String?  // Doctor's note for the patient
   created_at       DateTime @default(now())
 
   hospital Hospital @relation(fields: [hospital_id], references: [id])

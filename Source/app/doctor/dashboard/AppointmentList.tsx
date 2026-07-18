@@ -89,18 +89,19 @@ export function AppointmentList({ appointments }: { appointments: any[] }) {
 
               <details className="text-sm">
                 <summary className="cursor-pointer text-muted-foreground hover:text-foreground transition-colors">
-                  Add Note for {app.patient.name}
+                  {app.notes ? `Edit Note for ${app.patient.name}` : `Add Note for ${app.patient.name}`}
                 </summary>
                 <ClientForm
                   action={addPatientNote}
                   successMessage="Note saved successfully"
                   className="mt-2 space-y-2"
                 >
-                  <input type="hidden" name="patient_id" value={app.patient.id} />
+                  <input type="hidden" name="appointment_id" value={app.id} />
                   <textarea
                     name="note"
                     rows={3}
                     required
+                    defaultValue={app.notes || ''}
                     placeholder="Clinical notes, prescription, observations..."
                     className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
                   />
@@ -115,32 +116,26 @@ export function AppointmentList({ appointments }: { appointments: any[] }) {
 
               <details className="text-sm">
                 <summary className="cursor-pointer text-muted-foreground hover:text-foreground transition-colors">
-                  View Reports ({app.patient.patient_reports?.length || 0})
+                  View Lab Reports ({app.patient.patient_reports?.filter((r: any) => r.report_type !== 'NOTE').length || 0})
                 </summary>
-                {app.patient.patient_reports?.length === 0 ? (
+                {app.patient.patient_reports?.filter((r: any) => r.report_type !== 'NOTE').length === 0 ? (
                   <p className="mt-2 text-xs text-muted-foreground">
-                    No reports available.
+                    No lab reports available.
                   </p>
                 ) : (
                   <ul className="mt-2 space-y-2 pl-2 border-l border-border">
-                    {app.patient.patient_reports.map((rep: any) => (
+                    {app.patient.patient_reports?.filter((r: any) => r.report_type !== 'NOTE').map((rep: any) => (
                       <li key={rep.id} className="text-xs">
                         <span className="font-medium">{rep.report_type}</span> —{' '}
                         {new Date(rep.created_at).toLocaleDateString()}
-                        {rep.report_type === 'NOTE' ? (
-                          <div className="mt-1 p-2 bg-secondary/50 rounded-md whitespace-pre-wrap">
-                            {rep.file_url}
-                          </div>
-                        ) : (
-                          <a
-                            href={rep.file_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="ml-2 text-primary hover:underline"
-                          >
-                            View File ↗
-                          </a>
-                        )}
+                        <a
+                          href={rep.file_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="ml-2 text-primary hover:underline"
+                        >
+                          View File ↗
+                        </a>
                       </li>
                     ))}
                   </ul>
