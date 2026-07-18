@@ -42,6 +42,15 @@ export default async function AdminDashboardPage() {
     orderBy: { created_at: 'desc' },
   });
 
+  const patients = await prisma.user.findMany({
+    where: {
+      hospital_id: user.hospital_id,
+      role: 'PATIENT',
+    },
+    orderBy: { created_at: 'desc' },
+    take: 50, // Limit to 50 most recent patients to avoid UI clutter
+  });
+
   return (
     <div className="container mx-auto p-8 space-y-8">
       <Card className="max-w-4xl mx-auto mt-8">
@@ -145,6 +154,44 @@ export default async function AdminDashboardPage() {
         <a href="/admin/announcements" className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-10 px-8 w-full sm:w-auto">
           Manage Announcements
         </a>
+      </div>
+
+      <div className="max-w-4xl mx-auto mt-8">
+        <Card className="">
+          <CardHeader>
+            <CardTitle>Recent Patients</CardTitle>
+          </CardHeader>
+          <CardContent>
+            {patients.length === 0 ? (
+              <p className="text-muted-foreground text-sm">
+                No patients found.
+              </p>
+            ) : (
+              <ul className="space-y-4">
+                {patients.map((p: any) => (
+                  <li
+                    key={p.id}
+                    className="flex justify-between items-center border-b pb-2"
+                  >
+                    <div>
+                      <p className="font-medium">{p.name}</p>
+                      <p className="text-xs text-muted-foreground">{p.email}</p>
+                    </div>
+                    <div className="flex items-center gap-4">
+                      <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full font-semibold">
+                        {p.mobile_number}
+                      </span>
+                      <ClientForm action={removeStaff} successMessage="Patient removed successfully!" className="flex items-center">
+                        <input type="hidden" name="staff_id" value={p.id} />
+                        <button type="submit" className="text-xs text-destructive hover:underline px-2 group-disabled:opacity-50">Remove</button>
+                      </ClientForm>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
