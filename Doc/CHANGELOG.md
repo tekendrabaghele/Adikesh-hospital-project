@@ -1,11 +1,11 @@
 ---
 Document: CHANGELOG.md
-Version: 2.4.0
+Version: 2.5.0
 Status: Active
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: 2026-07-08
-Last Updated: 2026-07-17
+Last Updated: 2026-07-18
 Review Status: Reviewed
 Next Review Date: To be defined
 ---
@@ -17,6 +17,27 @@ Next Review Date: To be defined
 All notable changes to this project are documented in this file following [Keep a Changelog](https://keepachangelog.com) format.
 
 ---
+
+## [0.9.3] — 2026-07-18
+
+### Added
+- **Originkit Animations**: Integrated `framer-motion` to build premium, reusable animation components.
+  - **`ScrollReveal`**: Added cascading fade-up effects to all Department, Service, and Quick Action cards.
+  - **`TextReveal`**: Added a spring-loaded staggered character reveal to the main Hero section headings.
+  - **`ShinyButton`**: Added an animated gradient hover state to primary Call-To-Action buttons (e.g., Book Appointment).
+
+### Fixed
+- **Staff Deletion (Firebase Desync)**: Fixed a bug where deleting a staff member who was missing from Firebase Authentication would crash the server, preventing their removal from the database. Added safe try/catch error suppression for `auth/user-not-found`.
+- **Staff Deletion (SQLite Constraint)**: Fixed `SQLITE_CONSTRAINT: FOREIGN KEY constraint failed` by explicitly cascading deletion of associated `Appointment` and `Report` records before deleting the doctor.
+
+---
+
+## [0.9.2] — 2026-07-18
+
+### Changed
+- **Design Tokens (lib/ui.ts)**: Centralized all common UI class structures (like `card`, `cardForm`, `pageWrapper`, `badge`) into a single source of truth for unified styling across the site.
+- **Theme Polish (Hardcoded Color Removal)**: Conducted a massive sitewide audit and removed all hardcoded Tailwind color utility classes (e.g. `bg-red-500`, `text-green-600`, `bg-slate-50`) from buttons, alerts, status badges, forms, and department cards. Replaced them with theme-aware tokens like `primary`, `destructive`, `background`, and `muted`.
+- **Glass Effect Cleanup**: Purged over-applied `glass` (`backdrop-blur`) utility from standard cards across all pages and dashboards (Departments, Services, Doctors, Dashboards, Contact, About). Standardized them to use solid `bg-card` for perfect Light/Dark mode contrast without muddy artifacts. `glass` is now strictly restricted to overlays placed on top of photographs.
 
 ## [0.9.1] — 2026-07-18
 
@@ -200,3 +221,5 @@ All notable changes to this project are documented in this file following [Keep 
 | 2.0.0 | 2026-07-09 | AIOS | Filled all changelog entries for sessions 003-004 |
 | 2.1.0 | 2026-07-17 | AIOS | Added session_010 Vercel env injection and Firebase fixes |
 | 2.2.0 | 2026-07-17 | AIOS | Added UI/UX polish, file uploads, patient reports, and unified toast feedback |
+| 2.4.0 | 2026-07-18 | AIOS | Added Google OAuth patient pivot and comprehensive design token UI audit |
+| 2.5.0 | 2026-07-18 | AIOS | Added Originkit animations (framer-motion) and fixed staff deletion constraints |
