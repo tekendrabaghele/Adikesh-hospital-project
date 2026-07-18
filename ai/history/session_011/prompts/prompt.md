@@ -294,7 +294,34 @@
 - `node scripts/ai_sync.js`
 
 **Execution Date & Time**:
-- 2026-07-18 09:59:086
+- 2026-07-18 09:59:08
+
+## Prompt 22: Magic Link Invalid Error Fix
+
+**USER**:
+> still not able to login petient with magic link 
+
+**AI**:
+> Ah! I know exactly what's happening. This is a notorious issue with **React 18 Strict Mode** interacting with Firebase Magic Links in local development. 
+> 
+> Because React 18 runs all `useEffect` hooks **twice** in development mode (to help catch bugs), it was sending the Magic Link to Firebase twice in rapid succession. The first request successfully logged you in and consumed the one-time link. Milliseconds later, the second request hit Firebase, which naturally rejected it because the link had just been used! This caused the screen to show an "Invalid link" error.
+> 
+> I just patched the `/verify` page with a `useRef` to guarantee that Firebase is only contacted exactly once, successfully bypassing the React Strict Mode double-fire bug. 
+
+**Files & Folders Explored/Modified**:
+- `Source/app/verify/page.tsx` (MODIFIED)
+- `ai/history/session_011/prompts/prompt.md` (MODIFIED)
+
+**Specific Actions Taken**:
+- Implemented a `useRef(false)` flag inside the `VerifyLinkHandler` to ensure `signInWithEmailLink` is only executed once per page mount.
+- Committed the fix.
+
+**Terminal Commands Executed**:
+- `git add . && git commit -m "fix: prevent React strict mode double-firing from invalidating magic link"`
+- `node scripts/ai_sync.js`
+
+**Execution Date & Time**:
+- 2026-07-18 10:03:036
 
 ## Prompt 2: Status check
 

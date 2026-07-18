@@ -10,6 +10,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 function VerifyLinkHandler() {
   const [status, setStatus] = useState('Verifying your magic link...');
   const [error, setError] = useState('');
+  const [needsEmail, setNeedsEmail] = useState(false);
+  const [emailInput, setEmailInput] = useState('');
   const router = useRouter();
   const hasAttempted = useRef(false);
 
@@ -18,41 +20,52 @@ function VerifyLinkHandler() {
     hasAttempted.current = true;
 
     if (isSignInWithEmailLink(auth, window.location.href)) {
-      let email = window.localStorage.getItem('emailForSignIn');
-      if (!email) {
-        email = window.prompt('Please provide your email for confirmation');
-      }
-
-      if (email) {
-        signInWithEmailLink(auth, email, window.location.href)
-          .then(async (result) => {
-            window.localStorage.removeItem('emailForSignIn');
-            setStatus('Link verified! Establishing secure session...');
-
-            const idToken = await result.user.getIdToken();
-
-            const res = await fetch('/api/auth/verify-firebase', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ idToken }),
-            });
-
-            const data = await res.json();
-
-            if (res.ok) {
-              window.location.href = data.redirect || '/patient/dashboard';
-            } else {
-              setError(data.error || 'Failed to create secure session');
-            }
-          })
-          .catch((err) => {
-            setError(err.message || 'Failed to sign in with this link.');
-          });
+      const storedEmail = window.localStorage.getItem('emailForSignIn');
+      if (!storedEmail) {
+        setNeedsEmail(true);
+        setStatus('Please confirm your email address');
+      } else {
+        processSignIn(storedEmail);
       }
     } else {
       setError('Invalid or expired sign-in link.');
     }
   }, []);
+
+  const processSignIn = (email: string) => {
+    setNeedsEmail(false);
+    setStatus('Link verified! Establishing secure session...');
+    
+    signInWithEmailLink(auth, email, window.location.href)
+      .then(async (result) => {
+        window.localStorage.removeItem('emailForSignIn');
+        const idToken = await result.user.getIdToken();
+
+        const res = await fetch('/api/auth/verify-firebase', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ idToken }),
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          window.location.href = data.redirect || '/patient/dashboard';
+        } else {
+          setError(data.error || 'Failed to create secure session');
+        }
+      })
+      .catch((err) => {
+        setError(err.message || 'Failed to sign in with this link.');
+      });
+  };
+
+  const handleEmailSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (emailInput) {
+      processSignIn(emailInput);
+    }
+  };
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center py-24 px-4 bg-slate-50 dark:bg-slate-950">
@@ -68,6 +81,21 @@ function VerifyLinkHandler() {
                 Return to Login
               </button>
             </div>
+          ) : needsEmail ? (
+            <form onSubmit={handleEmailSubmit} className="space-y-4">
+              <p className="text-sm text-muted-foreground">{status}</p>
+              <input 
+                type="email" 
+                value={emailInput}
+                onChange={(e) => setEmailInput(e.target.value)}
+                placeholder="name@example.com"
+                required
+                className="w-full px-3 py-2 border rounded-md"
+              />
+              <button type="submit" className="w-full bg-primary text-white py-2 rounded-md">
+                Confirm Email
+              </button>
+            </form>
           ) : (
             <div className="flex flex-col items-center gap-4">
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
