@@ -36,7 +36,13 @@ export async function removeStaff(formData: FormData) {
 
     // Delete from Firebase Auth
     if (staff.firebase_uid) {
-      await authAdmin.deleteUser(staff.firebase_uid);
+      try {
+        await authAdmin.deleteUser(staff.firebase_uid);
+      } catch (authError: any) {
+        if (authError.code !== 'auth/user-not-found') {
+          console.error('Failed to delete user from Firebase Auth:', authError);
+        }
+      }
     }
 
     // Delete from Database
