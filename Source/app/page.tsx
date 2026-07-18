@@ -137,9 +137,9 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Dept 1 */}
             <Link href="/departments/cardiology" className="block group">
-              <Card className="h-full border-border/50 hover:border-primary/50 transition-colors bg-gradient-to-br from-background to-slate-50 dark:to-slate-900/50">
+              <Card className="h-full border-border/50 hover:border-primary/50 transition-colors bg-gradient-to-br from-background to-muted/50">
                 <CardHeader>
-                  <div className="h-12 w-12 rounded-xl bg-red-100 dark:bg-red-900/20 text-red-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <div className="h-12 w-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                     <HeartPulse className="h-6 w-6" />
                   </div>
                   <CardTitle>Cardiology</CardTitle>
@@ -155,9 +155,9 @@ export default function HomePage() {
 
             {/* Dept 2 */}
             <Link href="/departments/neurology" className="block group">
-              <Card className="h-full border-border/50 hover:border-primary/50 transition-colors bg-gradient-to-br from-background to-slate-50 dark:to-slate-900/50">
+              <Card className="h-full border-border/50 hover:border-primary/50 transition-colors bg-gradient-to-br from-background to-muted/50">
                 <CardHeader>
-                  <div className="h-12 w-12 rounded-xl bg-blue-100 dark:bg-blue-900/20 text-blue-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <div className="h-12 w-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                     <Brain className="h-6 w-6" />
                   </div>
                   <CardTitle>Neurology</CardTitle>
@@ -173,9 +173,9 @@ export default function HomePage() {
 
             {/* Dept 3 */}
             <Link href="/departments/orthopedics" className="block group">
-              <Card className="h-full border-border/50 hover:border-primary/50 transition-colors bg-gradient-to-br from-background to-slate-50 dark:to-slate-900/50">
+              <Card className="h-full border-border/50 hover:border-primary/50 transition-colors bg-gradient-to-br from-background to-muted/50">
                 <CardHeader>
-                  <div className="h-12 w-12 rounded-xl bg-green-100 dark:bg-green-900/20 text-green-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <div className="h-12 w-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                     <Bone className="h-6 w-6" />
                   </div>
                   <CardTitle>Orthopedics</CardTitle>
@@ -280,7 +280,7 @@ export default function HomePage() {
                         <p className="text-3xl font-bold text-primary">10k+</p>
                         <p className="text-sm text-muted-foreground">Happy Patients</p>
                       </div>
-                      <div className="h-12 w-px bg-white/20 mx-4" />
+                      <div className="h-12 w-px bg-border mx-4" />
                       <div>
                         <p className="text-3xl font-bold text-primary">15+</p>
                         <p className="text-sm text-muted-foreground">
