@@ -6,6 +6,7 @@ import { auth } from '@/lib/firebase/config';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Loader2 } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { pageWrapper, cardForm } from '@/lib/ui';
 
 function VerifyLinkHandler() {
   const [status, setStatus] = useState('Verifying your magic link...');
@@ -68,14 +69,14 @@ function VerifyLinkHandler() {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center py-24 px-4 bg-slate-50 dark:bg-slate-950">
-      <Card className="w-full max-w-md glass border-primary/20 shadow-xl">
+    <div className={pageWrapper}>
+      <Card className={cardForm}>
         <CardHeader className="text-center space-y-2">
           <CardTitle className="text-2xl font-bold">Authenticating</CardTitle>
         </CardHeader>
         <CardContent className="text-center pb-8">
           {error ? (
-            <div className="text-red-500">
+            <div className="text-destructive">
               <p>{error}</p>
               <button onClick={() => router.push('/login')} className="mt-4 text-primary hover:underline">
                 Return to Login
@@ -90,9 +91,9 @@ function VerifyLinkHandler() {
                 onChange={(e) => setEmailInput(e.target.value)}
                 placeholder="name@example.com"
                 required
-                className="w-full px-3 py-2 border rounded-md"
+                className="w-full px-3 py-2 border border-input rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
               />
-              <button type="submit" className="w-full bg-primary text-white py-2 rounded-md">
+              <button type="submit" className="w-full bg-primary text-primary-foreground py-2 rounded-md hover:bg-primary/90 transition-colors">
                 Confirm Email
               </button>
             </form>

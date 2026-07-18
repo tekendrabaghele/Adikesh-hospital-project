@@ -35,7 +35,7 @@ export default async function PatientProfilePage() {
         </Link>
       </div>
 
-      <Card className="glass border-primary/20">
+      <Card className="border-primary/20">
         <CardHeader>
           <CardTitle>Personal Details</CardTitle>
         </CardHeader>

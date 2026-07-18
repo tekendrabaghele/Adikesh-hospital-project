@@ -74,7 +74,7 @@ export function AppointmentList({ appointments }: { appointments: any[] }) {
                   <button
                     name="status"
                     value="COMPLETED"
-                    className="text-xs bg-green-500/10 text-green-600 border border-green-500/30 px-3 py-1 rounded hover:bg-green-500/20 transition-colors group-disabled:opacity-50"
+                    className="text-xs bg-primary/10 text-primary border border-primary/30 px-3 py-1 rounded hover:bg-primary/20 transition-colors group-disabled:opacity-50"
                   >
                     Mark Complete
                   </button>

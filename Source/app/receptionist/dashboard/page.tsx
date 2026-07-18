@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import prisma from '@/utils/db';
 import { createWalkIn, cancelAppointment, confirmAppointment } from './actions';
 import { ClientForm } from '@/components/ClientForm';
+import { badge } from '@/lib/ui';
 
 export default async function ReceptionistDashboardPage() {
   const user = await getServerUser();
@@ -26,16 +27,11 @@ export default async function ReceptionistDashboardPage() {
     }),
   ]);
 
-  const statusColor: Record<string, string> = {
-    REQUESTED:  'bg-yellow-500/10 text-yellow-600 border-yellow-500/30',
-    CONFIRMED:  'bg-primary/10 text-primary border-primary/30',
-    COMPLETED:  'bg-green-500/10 text-green-600 border-green-500/30',
-    CANCELLED:  'bg-destructive/10 text-destructive border-destructive/30',
-  };
+
 
   return (
     <div className="container mx-auto p-8 space-y-8">
-      <Card className="max-w-5xl mx-auto mt-8 glass">
+      <Card className="max-w-5xl mx-auto mt-8">
         <CardHeader>
           <CardTitle className="text-3xl text-primary">Reception Portal</CardTitle>
           <p className="text-muted-foreground">
@@ -107,13 +103,13 @@ export default async function ReceptionistDashboardPage() {
                         </p>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className={`text-xs border px-2 py-0.5 rounded-full ${statusColor[appt.status] ?? ''}`}>
+                        <span className={`${badge[appt.status] ?? 'text-xs font-medium px-2.5 py-0.5 rounded-full border border-border text-muted-foreground'}`}>
                           {appt.status}
                         </span>
                         {appt.status === 'REQUESTED' && (
                           <ClientForm action={confirmAppointment} successMessage="Appointment confirmed" resetOnSuccess={false}>
                             <input type="hidden" name="appointment_id" value={appt.id} />
-                            <button className="text-xs text-green-600 hover:underline font-medium group-disabled:opacity-50">Confirm</button>
+                            <button className="text-xs text-primary hover:underline font-medium group-disabled:opacity-50">Confirm</button>
                           </ClientForm>
                         )}
                         {appt.status !== 'CANCELLED' && appt.status !== 'COMPLETED' && (

@@ -83,7 +83,7 @@ export function UploadReportForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {error && <div className="text-sm text-destructive bg-destructive/10 p-2 rounded">{error}</div>}
-      {success && <div className="text-sm text-green-600 bg-green-500/10 p-2 rounded">{success}</div>}
+      {success && <div className="text-sm text-primary bg-primary/10 p-2 rounded">{success}</div>}
 
       <div className="space-y-2">
         <label htmlFor="patient_mobile" className="text-sm font-medium">

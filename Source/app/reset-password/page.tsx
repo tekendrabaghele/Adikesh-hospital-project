@@ -63,7 +63,7 @@ export default function ResetPasswordPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                 />
-                {error && <p className="text-sm text-red-500 mt-1">{error}</p>}
+                {error && <p className="text-sm text-destructive mt-1">{error}</p>}
               </div>
               
               <Button type="submit" className="w-full h-11 text-lg" disabled={loading}>

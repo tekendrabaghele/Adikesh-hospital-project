@@ -43,7 +43,7 @@ export default async function AdminDashboardPage() {
 
   return (
     <div className="container mx-auto p-8 space-y-8">
-      <Card className="max-w-4xl mx-auto mt-8 glass">
+      <Card className="max-w-4xl mx-auto mt-8">
         <CardHeader>
           <CardTitle className="text-3xl text-primary">
             System Administration
@@ -86,7 +86,7 @@ export default async function AdminDashboardPage() {
       </Card>
 
       <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
-        <Card className="glass">
+        <Card className="">
           <CardHeader>
             <CardTitle>Staff Members</CardTitle>
           </CardHeader>
@@ -122,7 +122,7 @@ export default async function AdminDashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="glass">
+        <Card className="">
           <CardHeader>
             <CardTitle>Create Staff</CardTitle>
           </CardHeader>

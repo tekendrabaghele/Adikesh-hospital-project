@@ -31,7 +31,7 @@ export default async function AdminAnnouncementsPage() {
         </a>
       </div>
 
-      <Card className="glass border-primary/20">
+      <Card className="border-primary/20">
         <CardHeader>
           <CardTitle>Post New Announcement</CardTitle>
         </CardHeader>
@@ -52,7 +52,7 @@ export default async function AdminAnnouncementsPage() {
         </CardContent>
       </Card>
 
-      <Card className="glass border-primary/20">
+      <Card className="border-primary/20">
         <CardHeader>
           <CardTitle>Recent Announcements</CardTitle>
         </CardHeader>

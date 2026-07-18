@@ -34,7 +34,7 @@ export default async function PatientDashboardPage() {
 
   return (
     <div className="container mx-auto p-8">
-      <Card className="max-w-4xl mx-auto mt-8 glass">
+      <Card className="max-w-4xl mx-auto mt-8">
         <CardHeader>
           <CardTitle className="text-3xl text-primary">
             Welcome, {user.name}

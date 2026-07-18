@@ -126,7 +126,7 @@ export default function LoginPage() {
                 {loading ? 'Connecting...' : 'Sign in with Google'}
               </Button>
 
-              {error && <p className="text-sm text-red-500 mt-1 text-center">{error}</p>}
+              {error && <p className="text-sm text-destructive mt-1 text-center">{error}</p>}
               
               <div className="relative my-6">
                 <div className="absolute inset-0 flex items-center">
@@ -187,7 +187,7 @@ export default function LoginPage() {
                   </div>
                 </div>
 
-                {error && <p className="text-sm text-red-500 mt-1">{error}</p>}
+                {error && <p className="text-sm text-destructive mt-1">{error}</p>}
               </div>
 
               <Button

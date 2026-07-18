@@ -25,17 +25,17 @@ export default async function BookAppointmentPage(props: { searchParams?: Promis
 
   return (
     <div className="container mx-auto p-8">
-      <Card className="max-w-md mx-auto mt-8 glass">
+      <Card className="max-w-md mx-auto mt-8 border-primary/20">
         <CardHeader>
           <CardTitle className="text-2xl text-primary">Book Appointment</CardTitle>
         </CardHeader>
         <CardContent>
           {isSuccess ? (
             <div className="text-center py-8 space-y-4">
-              <div className="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
               </div>
-              <h2 className="text-2xl font-bold text-green-700">Appointment Requested!</h2>
+              <h2 className="text-2xl font-bold text-primary">Appointment Requested!</h2>
               <p className="text-muted-foreground">Your appointment has been successfully requested. Our team will confirm it shortly.</p>
               <p className="text-sm">You can view your appointment status and access future reports by registering an account with the email address you just provided.</p>
               <div className="pt-4">

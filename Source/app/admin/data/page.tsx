@@ -37,7 +37,7 @@ export default async function AdminDataManagementPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Departments Section */}
         <div className="space-y-6">
-          <Card className="glass border-primary/20">
+          <Card className="border-primary/20">
             <CardHeader>
               <CardTitle>Departments</CardTitle>
             </CardHeader>
@@ -77,7 +77,7 @@ export default async function AdminDataManagementPage() {
 
         {/* Services Section */}
         <div className="space-y-6">
-          <Card className="glass border-primary/20">
+          <Card className="border-primary/20">
             <CardHeader>
               <CardTitle>Services & Pricing</CardTitle>
             </CardHeader>
