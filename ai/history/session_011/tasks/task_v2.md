@@ -1,0 +1,13 @@
+- [x] Fix 1: `/doctors` page (Live DB data)
+  - [x] Modify `app/doctors/page.tsx`
+- [x] Fix 2: Public `/announcements` page
+  - [x] Create `app/announcements/page.tsx`
+  - [x] Modify `app/page.tsx` (Add link)
+- [x] Fix 3: Patient Cancel Appointment
+  - [x] Create `app/patient/dashboard/actions.ts`
+  - [x] Modify `app/patient/dashboard/page.tsx`
+- [x] Fix 4: `/book` Rate Limiting
+  - [x] Modify `app/book/actions.ts`
+- [x] Fix 5: Doctor link pre-select
+  - [x] Modify `app/book/BookForm.tsx`
+  - [x] Modify `app/book/page.tsx`

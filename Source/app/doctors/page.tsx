@@ -2,21 +2,19 @@ import { Metadata } from "next";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
+import prisma from "@/utils/db";
+
 export const metadata: Metadata = {
   title: "Our Doctors | Adikesh Multispeciality Hospital",
   description: "Find and book appointments with top specialists.",
 };
 
-const DOCTORS = [
-  { name: "Dr. Arvind Rao", specialty: "Cardiologist", experience: "15 Years", image: "👨‍⚕️" },
-  { name: "Dr. Sunita Menon", specialty: "Neurologist", experience: "12 Years", image: "👩‍⚕️" },
-  { name: "Dr. Rajeev Singh", specialty: "Orthopedic", experience: "20 Years", image: "👨‍⚕️" },
-  { name: "Dr. Priya Desai", specialty: "Pediatrician", experience: "10 Years", image: "👩‍⚕️" },
-  { name: "Dr. Amit Patel", specialty: "Dermatologist", experience: "8 Years", image: "👨‍⚕️" },
-  { name: "Dr. Kavita Nair", specialty: "Oncologist", experience: "18 Years", image: "👩‍⚕️" },
-];
+export default async function DoctorsPage() {
+  const doctors = await prisma.user.findMany({
+    where: { role: 'DOCTOR', status: 'ACTIVE' },
+    select: { id: true, name: true, created_at: true },
+  });
 
-export default function DoctorsPage() {
   return (
     <div className="container mx-auto px-4 py-24">
       <div className="mb-12 text-center">
@@ -25,18 +23,20 @@ export default function DoctorsPage() {
       </div>
       
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {DOCTORS.map((doc, idx) => (
-          <Card key={idx} className="glass overflow-hidden hover:border-primary/50 transition-colors">
+        {doctors.map((doc) => (
+          <Card key={doc.id} className="glass overflow-hidden hover:border-primary/50 transition-colors">
             <CardHeader className="flex flex-row items-center gap-4">
-              <div className="text-4xl bg-primary/10 p-4 rounded-full">{doc.image}</div>
+              <div className="text-2xl font-bold bg-primary/10 w-16 h-16 flex items-center justify-center rounded-full text-primary uppercase">
+                {doc.name.substring(0, 2)}
+              </div>
               <div>
-                <CardTitle className="text-xl">{doc.name}</CardTitle>
-                <p className="text-sm font-medium text-primary mt-1">{doc.specialty}</p>
+                <CardTitle className="text-xl">Dr. {doc.name}</CardTitle>
+                <p className="text-sm font-medium text-primary mt-1">Specialist</p>
               </div>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-muted-foreground mb-4">Experience: {doc.experience}</p>
-              <a href={`/book?doctor=${idx}`} className="inline-flex h-10 w-full items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring bg-primary text-primary-foreground shadow hover:bg-primary/90">
+              <p className="text-sm text-muted-foreground mb-4">Joined: {new Date(doc.created_at).getFullYear()}</p>
+              <a href={`/book?doctor=${doc.id}`} className="inline-flex h-10 w-full items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring bg-primary text-primary-foreground shadow hover:bg-primary/90">
                 Book Appointment
               </a>
             </CardContent>

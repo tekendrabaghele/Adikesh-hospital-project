@@ -21,6 +21,18 @@ export default async function AdminDashboardPage() {
     where: { hospital_id: user.hospital_id, role: 'DOCTOR' },
   });
 
+  const startOfDay = new Date();
+  startOfDay.setHours(0, 0, 0, 0);
+  const endOfDay = new Date();
+  endOfDay.setHours(23, 59, 59, 999);
+
+  const appointmentCount = await prisma.appointment.count({
+    where: {
+      hospital_id: user.hospital_id,
+      appointment_date: { gte: startOfDay, lte: endOfDay },
+    },
+  });
+
   const staff = await prisma.user.findMany({
     where: {
       hospital_id: user.hospital_id,
@@ -58,8 +70,9 @@ export default async function AdminDashboardPage() {
             </Card>
             <Card className="bg-primary/5 border-primary/20">
               <CardContent className="p-6">
-                <h3 className="font-semibold text-lg">Today&apos;s Revenue</h3>
-                <p className="text-3xl font-bold text-primary mt-2">₹0</p>
+                <h3 className="font-semibold text-lg">Today&apos;s Appointments</h3>
+                {/* ponytail: revenue requires billing module (Phase 2), using real appointment count instead */}
+                <p className="text-3xl font-bold text-primary mt-2">{appointmentCount}</p>
               </CardContent>
             </Card>
           </div>
@@ -120,9 +133,12 @@ export default async function AdminDashboardPage() {
       </div>
 
       {/* Clinical Data Link */}
-      <div className="max-w-4xl mx-auto mt-8 text-center">
+      <div className="max-w-4xl mx-auto mt-8 text-center flex flex-col sm:flex-row gap-4 justify-center">
         <a href="/admin/data" className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-10 px-8 w-full sm:w-auto">
-          Manage Clinical Data (Departments & Services)
+          Manage Clinical Data
+        </a>
+        <a href="/admin/announcements" className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-10 px-8 w-full sm:w-auto">
+          Manage Announcements
         </a>
       </div>
     </div>

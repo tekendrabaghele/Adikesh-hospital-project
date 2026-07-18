@@ -18,6 +18,23 @@ All notable changes to this project are documented in this file following [Keep 
 
 ---
 
+## [0.9.0] — 2026-07-18
+
+### Added
+- **Patient Profile**: Added `/patient/profile` for patients to update their own name and mobile number.
+- **Admin Announcements**: Added `/admin/announcements` with full CRUD capabilities.
+- **Doctor Search**: Added client-side patient search/filtering on the Doctor Dashboard.
+- **Public Announcements**: Added `/announcements` page to display health camps and notices to the public. Link added to landing page.
+- **Patient Cancel Appointment**: Added ability for patients to cancel their own appointments in the `REQUESTED` or `CONFIRMED` state from the Patient Dashboard.
+
+### Changed
+- **Admin Dashboard**: Replaced the hardcoded `₹0` Revenue widget with a real "Today's Appointments" count fetched from the database, officially resolving all Phase 1 gaps.
+- **Doctors Directory**: Upgraded `/doctors` from a static hardcoded array to a dynamic page fetching real `DOCTOR` users from the database.
+- **Doctor Booking Pre-selection**: Clicking "Book Appointment" from a doctor's card now successfully passes their ID to `/book` and pre-selects them in the booking form.
+- **Booking Rate Limit**: Added a strict rate limit (5 requests per minute) to the `/book` action to prevent anonymous booking spam, maintaining the walk-in design while securing data integrity.
+
+---
+
 ## [0.8.0] — 2026-07-17
 
 ### Added

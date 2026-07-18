@@ -4,6 +4,8 @@ import { getServerUser } from '@/lib/auth/server-user';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import prisma from '@/utils/db';
+import { ClientForm } from '@/components/ClientForm';
+import { cancelAppointment } from './actions';
 
 export default async function PatientDashboardPage() {
   const user = await getServerUser();
@@ -53,14 +55,29 @@ export default async function PatientDashboardPage() {
                     You have no upcoming appointments.
                   </p>
                 ) : (
-                  <ul className="space-y-2 mb-4">
+                  <ul className="space-y-3 mb-4">
                     {appointments.map((app: any) => (
                       <li
                         key={app.id}
-                        className="text-sm border-b border-border pb-2"
+                        className="text-sm border-b border-border pb-3 flex justify-between items-center gap-2"
                       >
-                        Dr. {app.doctor.name} -{' '}
-                        {new Date(app.appointment_date).toLocaleDateString()}
+                        <div>
+                          Dr. {app.doctor.name} -{' '}
+                          {new Date(app.appointment_date).toLocaleDateString()}{' '}
+                          {new Date(app.appointment_date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                          <span className="block mt-1 text-xs text-muted-foreground font-semibold">
+                            Status: {app.status}
+                          </span>
+                        </div>
+                        
+                        {(app.status === 'REQUESTED' || app.status === 'CONFIRMED') && (
+                          <ClientForm action={cancelAppointment} successMessage="Appointment cancelled">
+                            <input type="hidden" name="appointment_id" value={app.id} />
+                            <Button variant="destructive" size="sm" type="submit" className="h-8">
+                              Cancel
+                            </Button>
+                          </ClientForm>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -96,6 +113,11 @@ export default async function PatientDashboardPage() {
                 <Link href="/patient/reports" className="block w-full">
                   <Button variant="outline" className="w-full">
                     View All Reports
+                  </Button>
+                </Link>
+                <Link href="/patient/profile" className="block w-full mt-2">
+                  <Button variant="secondary" className="w-full">
+                    My Profile
                   </Button>
                 </Link>
               </CardContent>

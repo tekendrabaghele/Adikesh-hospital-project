@@ -6,8 +6,14 @@ import { bookAppointment } from './actions';
 import { getAvailableSlots } from './available-slots';
 import { Button } from '@/components/ui/button';
 
-export function BookForm({ doctors }: { doctors: { id: string; name: string }[] }) {
-  const [doctorId, setDoctorId] = useState('');
+export function BookForm({ 
+  doctors, 
+  defaultDoctorId = '' 
+}: { 
+  doctors: { id: string; name: string }[];
+  defaultDoctorId?: string;
+}) {
+  const [doctorId, setDoctorId] = useState(defaultDoctorId);
   const [dateStr, setDateStr] = useState('');
   const [slots, setSlots] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);

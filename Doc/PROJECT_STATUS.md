@@ -49,9 +49,7 @@
 
 | Item | Issue |
 |---|---|
-| Admin "Today's Revenue" | Hardcoded ₹0 — no billing module |
-| Doctor dashboard | No search for patients |
-| Admin | Cannot manage announcements |
+| Admin "Today's Revenue" | Phase 2. Currently showing Appointment Count. |
 
 ---
 
@@ -89,4 +87,8 @@
 [x] 6. Toast feedback on all forms  ← users don't know if actions succeeded
 [x] 7. Admin: departments/services  ← public site pages are fully static
 [x] 8. Appointment slot conflicts   ← dynamic slots in booking form
+[x] 9. Patient profile page         ← patient can update name/mobile
+[x] 10. Admin Announcements         ← CRUD for announcements table
+[x] 11. Doctor patient search       ← client-side filter for appointment list
 ```
+**Phase 1 Complete.** All core functionality is built and live.

@@ -4,8 +4,14 @@ import { redirect } from 'next/navigation';
 import { Prisma } from '@prisma/client';
 import { parseFutureAppointment, normalizeEmail, normalizeName, normalizeMobileNumber } from '@/lib/security.mjs';
 import prisma from '@/utils/db';
+import { takeRateLimit } from '@/lib/security.mjs';
 
 export async function bookAppointment(formData: FormData) {
+  const rl = takeRateLimit('book_appointment', { limit: 5, windowMs: 60000 });
+  if (!rl.allowed) {
+    throw new Error(`Too many requests. Try again later.`);
+  }
+
   const hospital = await prisma.hospital.findFirst();
   if (!hospital) {
     throw new Error("System is not configured");

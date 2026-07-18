@@ -5,9 +5,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import prisma from "@/utils/db";
 import { BookForm } from "./BookForm";
 
-export default async function BookAppointmentPage(props: { searchParams?: Promise<{ success?: string }> }) {
+export default async function BookAppointmentPage(props: { searchParams?: Promise<{ success?: string, doctor?: string }> }) {
   const searchParams = await props.searchParams;
   const isSuccess = searchParams?.success === '1';
+  const defaultDoctorId = searchParams?.doctor || '';
 
   // ponytail: get the default hospital
   const hospital = await prisma.hospital.findFirst();
@@ -44,7 +45,7 @@ export default async function BookAppointmentPage(props: { searchParams?: Promis
               </div>
             </div>
           ) : (
-            <BookForm doctors={doctors} />
+            <BookForm doctors={doctors} defaultDoctorId={defaultDoctorId} />
           )}
         </CardContent>
       </Card>
