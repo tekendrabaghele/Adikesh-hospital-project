@@ -10,7 +10,7 @@ interface ClientFormProps extends React.FormHTMLAttributes<HTMLFormElement> {
   onSuccess?: () => void;
 }
 
-export function ClientForm({ action, children, successMessage, resetOnSuccess = true, ...props }: ClientFormProps) {
+export function ClientForm({ action, children, successMessage, resetOnSuccess = true, onSuccess, ...props }: ClientFormProps) {
   const ref = useRef<HTMLFormElement>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -27,7 +27,7 @@ export function ClientForm({ action, children, successMessage, resetOnSuccess = 
         await action(formData);
         if (successMessage) toast.success(successMessage);
         if (resetOnSuccess) ref.current?.reset();
-        if (props.onSuccess) props.onSuccess();
+        if (onSuccess) onSuccess();
       } catch (err: any) {
         if (err?.message === 'NEXT_REDIRECT' || (err?.digest && err.digest.startsWith('NEXT_REDIRECT'))) {
           throw err;
