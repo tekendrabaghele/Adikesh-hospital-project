@@ -21,6 +21,7 @@ All notable changes to this project are documented in this file following [Keep 
 ## [0.9.3] — 2026-07-18
 
 ### Added
+- **Admin Edit Staff**: Added an interactive "Edit" modal to the Admin Dashboard staff list. Admins can now update a staff member's Name, Mobile Number, Role, and securely update their Firebase Authentication Password directly from the dashboard without needing to delete and recreate them.
 - **Originkit Animations**: Integrated `framer-motion` to build premium, reusable animation components.
   - **`ScrollReveal`**: Added cascading fade-up effects to all Department, Service, and Quick Action cards.
   - **`TextReveal`**: Added a spring-loaded staggered character reveal to the main Hero section headings.

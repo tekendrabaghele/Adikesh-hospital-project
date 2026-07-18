@@ -6,6 +6,7 @@ import prisma from '@/utils/db';
 import { CreateStaffForm } from './CreateStaffForm';
 import { ClientForm } from '@/components/ClientForm';
 import { removeStaff } from './actions';
+import { EditStaffDialog } from './EditStaffDialog';
 
 export default async function AdminDashboardPage() {
   const user = await getServerUser();
@@ -110,10 +111,14 @@ export default async function AdminDashboardPage() {
                       <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full font-semibold">
                         {s.role}
                       </span>
-                      <ClientForm action={removeStaff} successMessage="Staff removed successfully!" className="flex items-center">
-                        <input type="hidden" name="staff_id" value={s.id} />
-                        <button type="submit" className="text-xs text-destructive hover:underline group-disabled:opacity-50">Remove</button>
-                      </ClientForm>
+                      <div className="flex items-center gap-1">
+                        <EditStaffDialog staff={s} />
+                        <span className="text-muted-foreground/30">|</span>
+                        <ClientForm action={removeStaff} successMessage="Staff removed successfully!" className="flex items-center">
+                          <input type="hidden" name="staff_id" value={s.id} />
+                          <button type="submit" className="text-xs text-destructive hover:underline px-2 group-disabled:opacity-50">Remove</button>
+                        </ClientForm>
+                      </div>
                     </div>
                   </li>
                 ))}

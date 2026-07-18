@@ -68,3 +68,62 @@ export async function removeStaff(formData: FormData) {
     throw new Error(error.message || 'Failed to remove staff member');
   }
 }
+
+export async function updateStaff(formData: FormData) {
+  try {
+    const admin = await getServerUser();
+    if (!admin || admin.role !== 'ADMIN') {
+      throw new Error('Unauthorized');
+    }
+
+    const staffId = formData.get('staff_id') as string;
+    const name = formData.get('name') as string;
+    const mobile = formData.get('mobile_number') as string;
+    const role = formData.get('role') as string;
+    const password = formData.get('password') as string;
+
+    if (!staffId || !name || !mobile || !role) {
+      throw new Error('Missing required fields');
+    }
+
+    const staff = await prisma.user.findUnique({
+      where: { id: staffId },
+    });
+
+    if (!staff || staff.hospital_id !== admin.hospital_id || staff.role === 'ADMIN') {
+      throw new Error('Unauthorized or invalid staff member');
+    }
+
+    // Update Firebase Auth if they exist there
+    if (staff.firebase_uid) {
+      const updateData: any = {
+        displayName: name,
+      };
+      // Only update password if a new one is provided
+      if (password && password.trim() !== '') {
+        updateData.password = password;
+      }
+      try {
+        await authAdmin.updateUser(staff.firebase_uid, updateData);
+      } catch (authError) {
+        console.error('Firebase update failed:', authError);
+        throw new Error('Failed to update credentials in authentication system');
+      }
+    }
+
+    // Update Database
+    await prisma.user.update({
+      where: { id: staffId },
+      data: {
+        name,
+        mobile_number: mobile,
+        role,
+      },
+    });
+
+    revalidatePath('/admin/dashboard');
+  } catch (error: any) {
+    throw new Error(error.message || 'Failed to update staff member');
+  }
+}
+
