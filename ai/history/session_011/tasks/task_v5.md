@@ -1,0 +1,6 @@
+- [x] Create `updateStaff` server action in `actions.ts`
+- [x] Create `EditStaffDialog.tsx` UI component
+- [ ] Integrate `EditStaffDialog` into `page.tsx`
+- [ ] Update `Doc/UI_UX.md` (if needed)
+- [ ] Update `Doc/CHANGELOG.md`
+- [ ] Update `Doc/API.md` (documenting the new server action)

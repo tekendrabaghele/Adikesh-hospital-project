@@ -1,0 +1,6 @@
+- [x] Install `framer-motion`
+- [x] Create `Source/components/ui/ScrollReveal.tsx`
+- [x] Create `Source/components/ui/TextReveal.tsx`
+- [x] Update `Source/components/ui/button.tsx` (add Shiny variant)
+- [x] Update `Source/app/page.tsx`
+- [x] Update `Doc/UI_UX.md` with animation documentation
