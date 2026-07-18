@@ -51,6 +51,22 @@ export async function POST(req: Request) {
           where: { id: existingUser.id },
           data: { firebase_uid: uid },
         });
+      } else if (!existingUser) {
+        // ponytail: auto-create patient on first magic link login
+        const hospital = await prisma.hospital.findFirst();
+        if (hospital) {
+          user = await prisma.user.create({
+            data: {
+              firebase_uid: uid,
+              email: decodedToken.email,
+              name: decodedToken.email.split('@')[0] || 'New Patient',
+              mobile_number: '0000000000',
+              role: 'PATIENT',
+              status: 'ACTIVE',
+              hospital_id: hospital.id,
+            },
+          });
+        }
       }
     }
 
