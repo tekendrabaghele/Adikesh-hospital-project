@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { auth } from '@/lib/firebase/config';
 import { isStrongPassword } from '@/lib/security.mjs';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { pageWrapper, cardForm } from '@/lib/ui';
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -103,8 +104,8 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center py-24 px-4 bg-background">
-      <Card className="w-full max-w-md glass border-primary/20 shadow-xl">
+    <div className={pageWrapper}>
+      <Card className={cardForm}>
         <CardHeader className="text-center space-y-2">
           <CardTitle className="text-2xl font-bold">
             Patient Registration

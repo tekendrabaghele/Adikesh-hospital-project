@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { ClientForm } from '@/components/ClientForm';
 import { updateAppointmentStatus, addPatientNote } from './actions';
 import { Input } from '@/components/ui/input';
+import { textarea } from '@/lib/ui';
 
 export function AppointmentList({ appointments }: { appointments: any[] }) {
   const [search, setSearch] = useState('');
@@ -103,7 +104,7 @@ export function AppointmentList({ appointments }: { appointments: any[] }) {
                     required
                     defaultValue={app.notes || ''}
                     placeholder="Clinical notes, prescription, observations..."
-                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                    className={textarea}
                   />
                   <button
                     type="submit"

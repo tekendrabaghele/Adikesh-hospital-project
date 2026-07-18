@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Mail, Lock, User, ShieldAlert } from 'lucide-react';
 import { auth } from '@/lib/firebase/config';
 import { signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
+import { pageWrapper, cardForm, tabActive, tabInactive, oauthButton } from '@/lib/ui';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -83,8 +84,8 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center py-24 px-4 bg-background">
-      <Card className="w-full max-w-md glass border-primary/20 shadow-xl">
+    <div className={pageWrapper}>
+      <Card className={cardForm}>
         <CardHeader className="text-center space-y-2">
           <CardTitle className="text-2xl font-bold">Universal Portal</CardTitle>
           <p className="text-sm text-muted-foreground">
@@ -96,13 +97,13 @@ export default function LoginPage() {
           <div className="flex rounded-lg bg-muted p-1 mb-6">
             <button
               onClick={() => setTab('patient')}
-              className={`flex-1 flex items-center justify-center gap-2 rounded-md py-2 text-sm font-medium transition-all ${tab === 'patient' ? 'bg-background shadow text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
+              className={`${tab === 'patient' ? tabActive : tabInactive}`}
             >
               <User className="h-4 w-4" /> Patient
             </button>
             <button
               onClick={() => setTab('staff')}
-              className={`flex-1 flex items-center justify-center gap-2 rounded-md py-2 text-sm font-medium transition-all ${tab === 'staff' ? 'bg-background shadow text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
+              className={`${tab === 'staff' ? tabActive : tabInactive}`}
             >
               <ShieldAlert className="h-4 w-4" /> Staff
             </button>
@@ -113,7 +114,7 @@ export default function LoginPage() {
               <Button 
                 type="button" 
                 onClick={handleGoogleLogin} 
-                className="w-full h-12 text-lg bg-secondary hover:bg-secondary/80 text-secondary-foreground border border-border shadow-sm flex items-center justify-center gap-3 transition-all"
+                className={oauthButton}
                 disabled={loading}
               >
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">

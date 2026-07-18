@@ -15,6 +15,7 @@ import {
   Clock,
   Users,
 } from 'lucide-react';
+import { sectionHero, sectionAlt, iconBox, iconBoxSm, cardHover, cardDept, heading2, subtext, imageOverlayCard, imageGradient } from '@/lib/ui';
 
 export const metadata: Metadata = {
   title: 'Adikesh Multispeciality Hospital | Expert Care',
@@ -26,7 +27,7 @@ export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-background pt-20 pb-32">
+      <section className={sectionHero}>
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop')] bg-cover bg-center opacity-5 dark:opacity-10 mix-blend-multiply" />
         <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent dark:from-primary/5" />
 
@@ -80,7 +81,7 @@ export default function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <Card className="glass group hover:-translate-y-1 transition-transform duration-300">
             <CardContent className="p-6 flex items-start space-x-4">
-              <div className="p-3 bg-primary/10 rounded-lg text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+              <div className={iconBox}>
                 <Phone className="h-6 w-6" />
               </div>
               <div>
@@ -93,7 +94,7 @@ export default function HomePage() {
           </Card>
           <Card className="glass group hover:-translate-y-1 transition-transform duration-300">
             <CardContent className="p-6 flex items-start space-x-4">
-              <div className="p-3 bg-primary/10 rounded-lg text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+              <div className={iconBox}>
                 <Calendar className="h-6 w-6" />
               </div>
               <div>
@@ -106,7 +107,7 @@ export default function HomePage() {
           </Card>
           <Card className="glass group hover:-translate-y-1 transition-transform duration-300">
             <CardContent className="p-6 flex items-start space-x-4">
-              <div className="p-3 bg-primary/10 rounded-lg text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+              <div className={iconBox}>
                 <Activity className="h-6 w-6" />
               </div>
               <div>
@@ -201,7 +202,7 @@ export default function HomePage() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-24 bg-muted/30 border-t">
+      <section className={sectionAlt}>
         <div className="container px-4 md:px-8 mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
@@ -216,7 +217,7 @@ export default function HomePage() {
 
               <div className="space-y-6">
                 <div className="flex items-start space-x-4">
-                  <div className="p-2 bg-primary/10 rounded-lg text-primary shrink-0">
+                  <div className={iconBoxSm}>
                     <ShieldCheck className="h-5 w-5" />
                   </div>
                   <div>
@@ -231,7 +232,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="p-2 bg-primary/10 rounded-lg text-primary shrink-0">
+                  <div className={iconBoxSm}>
                     <Users className="h-5 w-5" />
                   </div>
                   <div>
@@ -246,7 +247,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="p-2 bg-primary/10 rounded-lg text-primary shrink-0">
+                  <div className={iconBoxSm}>
                     <Clock className="h-5 w-5" />
                   </div>
                   <div>
@@ -272,7 +273,7 @@ export default function HomePage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               <div className="absolute bottom-6 left-6 right-6">
-                <Card className="glass border-white/10 bg-black/40 text-white backdrop-blur-xl">
+                <Card className={imageOverlayCard}>
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">
                       <div>
