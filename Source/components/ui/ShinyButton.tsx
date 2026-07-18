@@ -13,7 +13,7 @@ export function ShinyButton({ children, className, ...props }: ButtonProps) {
         className
       )}
     >
-      <span className="relative z-10">{children}</span>
+      <span className="relative z-10 flex items-center justify-center whitespace-nowrap gap-2">{children}</span>
       <motion.div
         className="absolute inset-0 z-0 h-full w-[200%] bg-gradient-to-r from-transparent via-white/20 to-transparent"
         initial={{ x: "-100%" }}

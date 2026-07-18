@@ -54,11 +54,11 @@ export function TextReveal({ segments, className, delay = 0 }: TextRevealProps) 
       variants={container}
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
-      className={cn("flex flex-wrap justify-center", className)}
+      className={cn("text-center", className)}
     >
       {segments.map((segment, segmentIndex) => (
         <span key={segmentIndex} className={segment.className}>
-          {segment.text.split(" ").map((word, wordIndex) => (
+          {segment.text.split(" ").filter(Boolean).map((word, wordIndex) => (
             <motion.span variants={child} key={`${segmentIndex}-${wordIndex}`} className="mr-[0.3em] inline-block">
               {word}
             </motion.span>

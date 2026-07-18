@@ -44,7 +44,7 @@ export default function HomePage() {
             className="text-5xl md:text-7xl font-extrabold tracking-tight text-foreground mb-6 max-w-4xl mx-auto"
             segments={[
               { text: "World-Class Care," },
-              { text: " Right Here.", className: "text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400" }
+              { text: "Right Here.", className: "text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400" }
             ]} 
           />
 
@@ -61,7 +61,7 @@ export default function HomePage() {
                 className="h-14 px-8 text-lg w-full sm:w-auto group"
               >
                 Book Appointment
-                <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </ShinyButton>
             </Link>
             <Link
