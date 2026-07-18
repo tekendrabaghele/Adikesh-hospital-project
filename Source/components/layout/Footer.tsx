@@ -1,6 +1,5 @@
 import Link from "next/link"
-import { Phone, Mail, MapPin } from "lucide-react"
-import { Logo } from "@/components/Logo"
+import { Activity, Phone, Mail, MapPin } from "lucide-react"
 
 export function Footer() {
   return (
@@ -9,8 +8,8 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="space-y-4">
             <Link href="/" className="flex items-center space-x-2">
-              <Logo className="w-12 h-12" />
-              <span className="font-bold text-primary text-xl">Adikesh Clinic</span>
+              <Activity className="h-6 w-6 text-primary" />
+              <span className="font-bold text-primary text-xl">Adikesh</span>
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Providing world-class healthcare with compassion. Multi-speciality services equipped with state-of-the-art technology.
