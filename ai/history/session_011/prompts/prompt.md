@@ -269,7 +269,32 @@
 - `node scripts/ai_sync.js`
 
 **Execution Date & Time**:
-- 2026-07-18 09:52:376
+- 2026-07-18 09:52:37
+
+## Prompt 21: Magic Link Fix
+
+**USER**:
+> patient get the magic link but not able to login 
+
+**AI**:
+> Ah, I found the bug! When a *completely new* patient tried to log in via the Magic Link, Firebase was verifying their email successfully, but our database was rejecting them because they hadn't filled out the `/register` form yet. 
+> 
+> I've upgraded the Magic Link flow to act as a **Passwordless Sign-Up** as well! Now, if a new patient clicks a magic link, it will automatically register them in the database and log them in instantly. (They can fill out their full name and mobile number later in their Profile settings).
+
+**Files & Folders Explored/Modified**:
+- `Source/app/api/auth/verify-firebase/route.ts` (MODIFIED)
+- `ai/history/session_011/prompts/prompt.md` (MODIFIED)
+
+**Specific Actions Taken**:
+- Added an auto-registration block for `PATIENT` roles when verifying a new magic link token without an existing user record.
+- Committed the fix.
+
+**Terminal Commands Executed**:
+- `git add . && git commit -m "fix: auto-register new patients using magic link"`
+- `node scripts/ai_sync.js`
+
+**Execution Date & Time**:
+- 2026-07-18 09:59:086
 
 ## Prompt 2: Status check
 
