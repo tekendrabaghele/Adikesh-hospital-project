@@ -24,7 +24,7 @@ export default async function DoctorsPage() {
       
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {doctors.map((doc) => (
-          <Card key={doc.id} className="glass overflow-hidden hover:border-primary/50 transition-colors">
+          <Card key={doc.id} className="overflow-hidden hover:border-primary/50 transition-colors">
             <CardHeader className="flex flex-row items-center gap-4">
               <div className="text-2xl font-bold bg-primary/10 w-16 h-16 flex items-center justify-center rounded-full text-primary uppercase">
                 {doc.name.substring(0, 2)}

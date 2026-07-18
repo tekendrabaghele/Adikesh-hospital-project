@@ -29,7 +29,7 @@ export default async function DepartmentsPage() {
       ) : (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {departments.map((dept) => (
-            <Card key={dept.id} className="glass hover:-translate-y-1 transition-transform">
+            <Card key={dept.id} className="hover:-translate-y-1 transition-transform">
               <CardHeader>
                 <div className="p-4 bg-background rounded-full w-16 h-16 flex items-center justify-center shadow-sm mb-4 text-primary">
                   <Stethoscope className="w-8 h-8" />

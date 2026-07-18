@@ -30,7 +30,7 @@ export default async function ServicesPage() {
       ) : (
         <div className="max-w-4xl mx-auto space-y-4">
           {services.map((service) => (
-            <Card key={service.id} className="glass hover:bg-background/80 transition-colors">
+            <Card key={service.id} className="hover:bg-background/80 transition-colors">
               <CardContent className="p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div className="flex items-start gap-4">
                   <div className="p-3 bg-primary/10 rounded-full text-primary mt-1">

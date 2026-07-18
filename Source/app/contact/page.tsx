@@ -19,7 +19,7 @@ export default function ContactPage() {
       
       <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
         <div className="space-y-6">
-          <Card className="glass">
+          <Card>
             <CardHeader className="flex flex-row items-center gap-4">
               <Phone className="w-6 h-6 text-primary" />
               <CardTitle>Phone & Emergency</CardTitle>
@@ -31,7 +31,7 @@ export default function ContactPage() {
             </CardContent>
           </Card>
           
-          <Card className="glass">
+          <Card>
             <CardHeader className="flex flex-row items-center gap-4">
               <MapPin className="w-6 h-6 text-primary" />
               <CardTitle>Location</CardTitle>
@@ -43,7 +43,7 @@ export default function ContactPage() {
             </CardContent>
           </Card>
 
-          <Card className="glass">
+          <Card>
             <CardHeader className="flex flex-row items-center gap-4">
               <Mail className="w-6 h-6 text-primary" />
               <CardTitle>Email</CardTitle>
@@ -54,7 +54,7 @@ export default function ContactPage() {
           </Card>
         </div>
 
-        <Card className="glass h-full">
+        <Card className="h-full">
           <CardHeader>
             <CardTitle className="text-2xl">Send us a Message</CardTitle>
           </CardHeader>

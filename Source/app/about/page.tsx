@@ -33,14 +33,14 @@ export default function AboutPage() {
         <section className="space-y-6">
           <h2 className="text-3xl font-bold">Leadership</h2>
           <div className="grid md:grid-cols-2 gap-8 mt-8">
-            <div className="p-6 border rounded-xl glass">
+            <div className="p-6 border rounded-xl bg-card">
               <h3 className="text-xl font-bold">Dr. Sharma</h3>
               <p className="text-primary font-medium mb-2">Chief Medical Officer</p>
               <p className="text-muted-foreground text-sm">
                 With over 25 years of experience in cardiac surgery, Dr. Sharma leads our medical board with a focus on patient safety and clinical excellence.
               </p>
             </div>
-            <div className="p-6 border rounded-xl glass">
+            <div className="p-6 border rounded-xl bg-card">
               <h3 className="text-xl font-bold">Dr. Gupta</h3>
               <p className="text-primary font-medium mb-2">Director of Operations</p>
               <p className="text-muted-foreground text-sm">

@@ -20,13 +20,13 @@ export default async function AnnouncementsPage() {
       </div>
       
       {announcements.length === 0 ? (
-        <div className="text-center py-12 glass rounded-lg">
+        <div className="text-center py-12 rounded-lg bg-card border">
           <p className="text-muted-foreground text-lg">No announcements at this time.</p>
         </div>
       ) : (
         <div className="space-y-6">
           {announcements.map((announcement) => (
-            <Card key={announcement.id} className="glass overflow-hidden hover:border-primary/50 transition-colors">
+            <Card key={announcement.id} className="overflow-hidden hover:border-primary/50 transition-colors">
               <CardHeader>
                 <CardTitle className="text-2xl text-primary">{announcement.title}</CardTitle>
                 <p className="text-sm font-medium text-muted-foreground mt-1">
