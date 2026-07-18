@@ -1,0 +1,12 @@
+- [x] Gap 1: Patient Profile Page
+  - [x] Create `app/patient/profile/actions.ts`
+  - [x] Create `app/patient/profile/page.tsx`
+  - [x] Update `app/patient/dashboard/page.tsx`
+- [x] Gap 2: Admin Revenue Widget Fix
+  - [x] Update `app/admin/dashboard/page.tsx`
+- [x] Gap 3: Doctor Patient Search
+  - [x] Extract `AppointmentList` to Client Component
+  - [x] Implement search filter
+- [x] Gap 4: Admin Announcements CRUD
+  - [x] Create `app/admin/announcements/actions.ts`
+  - [x] Create `app/admin/announcements/page.tsx`
