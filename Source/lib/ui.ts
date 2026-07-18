@@ -13,8 +13,10 @@ export const sectionAlt = "py-24 bg-muted/30 border-t border-border";
 export const sectionHero = "relative overflow-hidden bg-background pt-20 pb-32";
 
 // Cards
-export const cardHover = "glass group hover:-translate-y-1 transition-transform duration-300";
-export const cardForm = "w-full max-w-md glass border-primary/20 shadow-xl";
+/** Hoverable action card */
+export const cardHover = "group hover:-translate-y-1 transition-transform duration-300";
+/** Centered auth / form card */
+export const cardForm = "w-full max-w-md border-primary/20 shadow-xl";
 export const cardDept = "h-full border-border/50 hover:border-primary/50 transition-colors bg-card";
 
 // Icons

@@ -100,8 +100,9 @@
 }
 
 @layer utilities {
+  /* Only use .glass on elements overlaid on photos/images */
   .glass {
-    @apply bg-white/70 dark:bg-slate-900/80 backdrop-blur-md border border-white/20 dark:border-slate-700/50;
+    @apply bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-white/30 dark:border-slate-700/50;
   }
 }
 

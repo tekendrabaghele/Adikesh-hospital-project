@@ -62,13 +62,13 @@ export default function HomePage() {
             </Link>
             <Link
               href="/doctors"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-14 px-8 text-lg w-full sm:w-auto glass"
+              className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-card text-card-foreground shadow-sm hover:bg-accent hover:text-accent-foreground h-14 px-8 text-lg w-full sm:w-auto"
             >
               Find a Doctor
             </Link>
             <Link
               href="/announcements"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-14 px-8 text-lg w-full sm:w-auto glass"
+              className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-card text-card-foreground shadow-sm hover:bg-accent hover:text-accent-foreground h-14 px-8 text-lg w-full sm:w-auto"
             >
               Announcements
             </Link>
@@ -79,7 +79,7 @@ export default function HomePage() {
       {/* Quick Actions Bar (Overlapping Hero) */}
       <section className="relative z-20 -mt-16 container px-4 md:px-8 mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card className="glass group hover:-translate-y-1 transition-transform duration-300">
+          <Card className="group hover:-translate-y-1 transition-transform duration-300">
             <CardContent className="p-6 flex items-start space-x-4">
               <div className={iconBox}>
                 <Phone className="h-6 w-6" />
@@ -92,7 +92,7 @@ export default function HomePage() {
               </div>
             </CardContent>
           </Card>
-          <Card className="glass group hover:-translate-y-1 transition-transform duration-300">
+          <Card className="group hover:-translate-y-1 transition-transform duration-300">
             <CardContent className="p-6 flex items-start space-x-4">
               <div className={iconBox}>
                 <Calendar className="h-6 w-6" />
@@ -105,7 +105,7 @@ export default function HomePage() {
               </div>
             </CardContent>
           </Card>
-          <Card className="glass group hover:-translate-y-1 transition-transform duration-300">
+          <Card className="group hover:-translate-y-1 transition-transform duration-300">
             <CardContent className="p-6 flex items-start space-x-4">
               <div className={iconBox}>
                 <Activity className="h-6 w-6" />
