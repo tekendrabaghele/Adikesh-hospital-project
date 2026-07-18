@@ -28,7 +28,6 @@ export const tabActive = "flex-1 flex items-center justify-center gap-2 rounded-
 export const tabInactive = "flex-1 flex items-center justify-center gap-2 rounded-md py-2 text-sm font-medium transition-all text-muted-foreground hover:text-foreground";
 
 // Overlays — intentionally non-themed, always dark (used on top of photos)
-export const imageOverlayCard = "glass border-white/10 bg-black/50 text-white backdrop-blur-xl";
 export const imageGradient = "absolute inset-0 bg-gradient-to-t from-black/60 to-transparent";
 
 // Text

@@ -273,17 +273,17 @@ export default function HomePage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               <div className="absolute bottom-6 left-6 right-6">
-                <Card className={imageOverlayCard}>
+                <Card>
                   <CardContent className="p-6">
-                    <div className="flex items-center justify-between text-white">
+                    <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-3xl font-bold text-green-400">10k+</p>
-                        <p className="text-sm text-white/80">Happy Patients</p>
+                        <p className="text-3xl font-bold text-primary">10k+</p>
+                        <p className="text-sm text-muted-foreground">Happy Patients</p>
                       </div>
-                      <div className="h-12 w-px bg-white/20 mx-4" />
+                      <div className="h-12 w-px bg-border mx-4" />
                       <div>
-                        <p className="text-3xl font-bold text-green-400">15+</p>
-                        <p className="text-sm text-white/80">
+                        <p className="text-3xl font-bold text-primary">15+</p>
+                        <p className="text-sm text-muted-foreground">
                           Years Experience
                         </p>
                       </div>
