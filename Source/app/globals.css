@@ -26,6 +26,8 @@
 
 @layer base {
   :root {
+    color-scheme: light;
+
     --background: #ffffff;
     --foreground: #0f172a;
     
@@ -56,26 +58,28 @@
   }
 
   .dark {
-    --background: #020617;
-    --foreground: #f8fafc;
-    
+    color-scheme: dark;
+
+    --background: #0a0f1e;
+    --foreground: #e2e8f0;
+
     --primary: #34d399;
     --primary-foreground: #020617;
-    
+
     --secondary: #1e293b;
-    --secondary-foreground: #f8fafc;
-    
-    --card: #020617;
-    --card-foreground: #f8fafc;
-    
-    --muted: #0f172a;
+    --secondary-foreground: #e2e8f0;
+
+    --card: #111827;
+    --card-foreground: #e2e8f0;
+
+    --muted: #1e293b;
     --muted-foreground: #94a3b8;
-    
+
     --accent: #064e3b;
-    --accent-foreground: #34d399;
-    
-    --destructive: #7f1d1d;
-    --destructive-foreground: #f8fafc;
+    --accent-foreground: #6ee7b7;
+
+    --destructive: #dc2626;
+    --destructive-foreground: #fef2f2;
 
     --border: #1e293b;
     --input: #1e293b;
@@ -86,6 +90,8 @@
 @layer base {
   * {
     @apply border-border;
+    /* Smooth theme transition on all elements */
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   }
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
@@ -95,6 +101,7 @@
 
 @layer utilities {
   .glass {
-    @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-white/20 dark:border-slate-800/50;
+    @apply bg-white/70 dark:bg-slate-900/80 backdrop-blur-md border border-white/20 dark:border-slate-700/50;
   }
 }
+
