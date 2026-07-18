@@ -68,7 +68,7 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json({ success: true, user: dbUser });
-  } catch (error) {
+  } catch (error: any) {
     if (firebaseUid) {
       try {
         await authAdmin.deleteUser(firebaseUid);
@@ -77,9 +77,18 @@ export async function POST(req: Request) {
       }
     }
     console.error('Admin user creation error:', error);
+    
+    let errorMessage = 'Unable to create the staff account.';
+    
+    if (error.code === 'auth/email-already-exists' || error.code === 'auth/email-already-in-use') {
+      errorMessage = 'An account with this email address already exists.';
+    } else if (error.code === 'P2002' || (error.message && error.message.includes('Unique constraint failed'))) {
+      errorMessage = 'A staff member with this mobile number or email already exists.';
+    }
+
     return NextResponse.json(
-      { error: 'Unable to create the staff account.' },
-      { status: 500 }
+      { error: errorMessage },
+      { status: 400 }
     );
   }
 }
