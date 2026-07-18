@@ -1,11 +1,11 @@
 ---
 Document: UI_UX.md
-Version: 2.0.0
+Version: 2.1.0
 Status: Active
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: 2026-07-07
-Last Updated: 2026-07-17
+Last Updated: 2026-07-18
 Review Status: Reviewed
 Next Review Date: To be defined
 ---
@@ -91,6 +91,26 @@ Complete UI/UX blueprint and navigation architecture for the Adikesh Multispecia
 - **Toasts**: Non-blocking notifications for success/error feedback (e.g., "Report Uploaded").
 - **Search**: Global search in header and context-specific search within tables.
 
+## Design Tokens & Centralization
+
+To ensure perfect Light/Dark mode transitions and maintain a consistent aesthetic, all colors and common container classes are centralized in `lib/ui.ts`. 
+- **Colors**: Never use hardcoded colors (e.g., `text-green-500`, `bg-slate-50`). Always use theme-aware tokens: `primary`, `secondary`, `destructive`, `muted`, `accent`, `background`, `foreground`, `card`, `border`.
+- **Glass Effect**: The `glass` class (`backdrop-blur`) is strictly reserved for elements that overlay rich photography (e.g., hero banners). It must never be used on standard cards or forms, which use solid `bg-card` to prevent muddy contrast issues in varying themes.
+
+## Animations & Interactions
+
+We use `framer-motion` for standardized, reusable animations across the site to provide a premium feel (inspired by Originkit).
+
+- **`<ScrollReveal>`**: Wrapper component that animates its children when they enter the viewport.
+  - **Props**: `delay` (number, staggers the animation), `direction` ("up" | "down" | "left" | "right").
+  - **Usage**: Used for Cards (Departments, Services, Stats) to create a cascading fade-up waterfall effect on scroll.
+- **`<TextReveal>`**: Text component that splits a string and reveals it word-by-word with a spring animation.
+  - **Props**: `segments` (array of `{ text: string, className?: string }` objects), `delay` (number).
+  - **Usage**: Used for primary Hero Headings to give a sophisticated "Text Reveal Wall" effect.
+- **`<ShinyButton>`**: A wrapper around the standard `<Button>` that adds an animated sweeping gradient shine on hover.
+  - **Props**: Inherits standard ButtonProps.
+  - **Usage**: Reserved for the most important primary CTAs (e.g., "Book Appointment") to draw the user's eye.
+
 ## System States
 
 - **Empty States**: Friendly graphics and actionable text when a table or list has no data (e.g., "No appointments today").
@@ -125,3 +145,4 @@ Complete UI/UX blueprint and navigation architecture for the Adikesh Multispecia
 | 1.0.0 | 2026-07-07 | Tekendra Baghele | Initial Draft |
 | 1.1.0 | 2026-07-08 | Tekendra Baghele | Added UI/UX blueprint and screen inventory |
 | 2.0.0 | 2026-07-17 | AIOS | Fixed placeholder date. Updated Patient Login screen from WhatsApp OTP to Firebase Email/Password. |
+| 2.1.0 | 2026-07-18 | AIOS | Added Design Tokens & Centralization rules after completing full UI audit. |

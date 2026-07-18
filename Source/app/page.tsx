@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { ShinyButton } from '@/components/ui/ShinyButton';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
+import { TextReveal } from '@/components/ui/TextReveal';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Phone,
@@ -37,12 +40,13 @@ export default function HomePage() {
             24/7 Emergency Services Available
           </div>
 
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-foreground mb-6 max-w-4xl mx-auto">
-            World-Class Care,{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">
-              Right Here.
-            </span>
-          </h1>
+          <TextReveal 
+            className="text-5xl md:text-7xl font-extrabold tracking-tight text-foreground mb-6 max-w-4xl mx-auto"
+            segments={[
+              { text: "World-Class Care," },
+              { text: " Right Here.", className: "text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400" }
+            ]} 
+          />
 
           <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
             Experience healthcare excellence with our team of top specialists,
@@ -51,14 +55,14 @@ export default function HomePage() {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="/book">
-              <Button
+              <ShinyButton
                 type="button"
                 size="lg"
                 className="h-14 px-8 text-lg w-full sm:w-auto group"
               >
                 Book Appointment
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-              </Button>
+              </ShinyButton>
             </Link>
             <Link
               href="/doctors"
@@ -79,45 +83,51 @@ export default function HomePage() {
       {/* Quick Actions Bar (Overlapping Hero) */}
       <section className="relative z-20 -mt-16 container px-4 md:px-8 mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card className="group hover:-translate-y-1 transition-transform duration-300">
-            <CardContent className="p-6 flex items-start space-x-4">
-              <div className={iconBox}>
-                <Phone className="h-6 w-6" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-lg">Emergency Contact</h3>
-                <p className="text-sm text-muted-foreground mt-1">
-                  +91 98765 43210
-                </p>
-              </div>
-            </CardContent>
-          </Card>
-          <Card className="group hover:-translate-y-1 transition-transform duration-300">
-            <CardContent className="p-6 flex items-start space-x-4">
-              <div className={iconBox}>
-                <Calendar className="h-6 w-6" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-lg">Working Hours</h3>
-                <p className="text-sm text-muted-foreground mt-1">
-                  24/7 Outpatient Dept.
-                </p>
-              </div>
-            </CardContent>
-          </Card>
-          <Card className="group hover:-translate-y-1 transition-transform duration-300">
-            <CardContent className="p-6 flex items-start space-x-4">
-              <div className={iconBox}>
-                <Activity className="h-6 w-6" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-lg">Ambulance Service</h3>
-                <p className="text-sm text-muted-foreground mt-1">
-                  +91 98765 43211
-                </p>
-              </div>
-            </CardContent>
-          </Card>
+          <ScrollReveal delay={0.1}>
+            <Card className="group hover:-translate-y-1 transition-transform duration-300">
+              <CardContent className="p-6 flex items-start space-x-4">
+                <div className={iconBox}>
+                  <Phone className="h-6 w-6" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-lg">Emergency Contact</h3>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    +91 98765 43210
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </ScrollReveal>
+          <ScrollReveal delay={0.2}>
+            <Card className="group hover:-translate-y-1 transition-transform duration-300">
+              <CardContent className="p-6 flex items-start space-x-4">
+                <div className={iconBox}>
+                  <Calendar className="h-6 w-6" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-lg">Working Hours</h3>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    24/7 Outpatient Dept.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </ScrollReveal>
+          <ScrollReveal delay={0.3}>
+            <Card className="group hover:-translate-y-1 transition-transform duration-300">
+              <CardContent className="p-6 flex items-start space-x-4">
+                <div className={iconBox}>
+                  <Activity className="h-6 w-6" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-lg">Ambulance Service</h3>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    +91 98765 43211
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -136,7 +146,8 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Dept 1 */}
-            <Link href="/departments/cardiology" className="block group">
+            <ScrollReveal delay={0.1}>
+              <Link href="/departments/cardiology" className="block group">
               <Card className="h-full border-border/50 hover:border-primary/50 transition-colors bg-gradient-to-br from-background to-muted/50">
                 <CardHeader>
                   <div className="h-12 w-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
@@ -151,10 +162,12 @@ export default function HomePage() {
                   </p>
                 </CardContent>
               </Card>
-            </Link>
+              </Link>
+            </ScrollReveal>
 
             {/* Dept 2 */}
-            <Link href="/departments/neurology" className="block group">
+            <ScrollReveal delay={0.2}>
+              <Link href="/departments/neurology" className="block group">
               <Card className="h-full border-border/50 hover:border-primary/50 transition-colors bg-gradient-to-br from-background to-muted/50">
                 <CardHeader>
                   <div className="h-12 w-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
@@ -169,10 +182,12 @@ export default function HomePage() {
                   </p>
                 </CardContent>
               </Card>
-            </Link>
+              </Link>
+            </ScrollReveal>
 
             {/* Dept 3 */}
-            <Link href="/departments/orthopedics" className="block group">
+            <ScrollReveal delay={0.3}>
+              <Link href="/departments/orthopedics" className="block group">
               <Card className="h-full border-border/50 hover:border-primary/50 transition-colors bg-gradient-to-br from-background to-muted/50">
                 <CardHeader>
                   <div className="h-12 w-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
@@ -187,7 +202,8 @@ export default function HomePage() {
                   </p>
                 </CardContent>
               </Card>
-            </Link>
+              </Link>
+            </ScrollReveal>
           </div>
 
           <div className="mt-12 text-center">
@@ -273,23 +289,25 @@ export default function HomePage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               <div className="absolute bottom-6 left-6 right-6">
-                <Card>
-                  <CardContent className="p-6">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-3xl font-bold text-primary">10k+</p>
-                        <p className="text-sm text-muted-foreground">Happy Patients</p>
+                <ScrollReveal delay={0.2} direction="up">
+                  <Card>
+                    <CardContent className="p-6">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <p className="text-3xl font-bold text-primary">10k+</p>
+                          <p className="text-sm text-muted-foreground">Happy Patients</p>
+                        </div>
+                        <div className="h-12 w-px bg-border mx-4" />
+                        <div>
+                          <p className="text-3xl font-bold text-primary">15+</p>
+                          <p className="text-sm text-muted-foreground">
+                            Years Experience
+                          </p>
+                        </div>
                       </div>
-                      <div className="h-12 w-px bg-border mx-4" />
-                      <div>
-                        <p className="text-3xl font-bold text-primary">15+</p>
-                        <p className="text-sm text-muted-foreground">
-                          Years Experience
-                        </p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+                    </CardContent>
+                  </Card>
+                </ScrollReveal>
               </div>
             </div>
           </div>
