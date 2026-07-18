@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Button, ButtonProps } from "./button";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/cn";
 
 export function ShinyButton({ children, className, ...props }: ButtonProps) {
   return (

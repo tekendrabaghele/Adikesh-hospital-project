@@ -18,7 +18,7 @@ import {
   Clock,
   Users,
 } from 'lucide-react';
-import { sectionHero, sectionAlt, iconBox, iconBoxSm, cardHover, cardDept, heading2, subtext, imageOverlayCard, imageGradient } from '@/lib/ui';
+import { sectionHero, sectionAlt, iconBox, iconBoxSm, cardHover, cardDept, heading2, subtext, imageGradient } from '@/lib/ui';
 
 export const metadata: Metadata = {
   title: 'Adikesh Multispeciality Hospital | Expert Care',
