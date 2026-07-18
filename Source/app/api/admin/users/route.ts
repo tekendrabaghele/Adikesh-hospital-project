@@ -82,7 +82,7 @@ export async function POST(req: Request) {
     
     if (error.code === 'auth/email-already-exists' || error.code === 'auth/email-already-in-use') {
       errorMessage = 'An account with this email address already exists.';
-    } else if (error.code === 'P2002' || (error.message && error.message.includes('Unique constraint failed'))) {
+    } else if (error.code === 'P2002' || (error.message && error.message.toLowerCase().includes('unique constraint failed'))) {
       errorMessage = 'A staff member with this mobile number or email already exists.';
     }
 
