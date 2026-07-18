@@ -16,6 +16,10 @@ export function ClientForm({ action, children, successMessage, resetOnSuccess = 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
+    const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | HTMLInputElement;
+    if (submitter && submitter.name) {
+      formData.append(submitter.name, submitter.value);
+    }
     
     startTransition(async () => {
       try {

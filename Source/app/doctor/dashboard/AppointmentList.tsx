@@ -41,7 +41,7 @@ export function AppointmentList({ appointments }: { appointments: any[] }) {
               <div className="flex justify-between items-center">
                 <div>
                   <p className="font-medium">{app.patient.name}</p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs text-muted-foreground" suppressHydrationWarning>
                     {new Date(app.appointment_date).toLocaleTimeString([], {
                       hour: '2-digit',
                       minute: '2-digit',
