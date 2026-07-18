@@ -1,0 +1,8 @@
+- [x] 1. Logo Assets
+  - [x] Create `Source/public/logo.svg`
+  - [x] Create `Source/components/Logo.tsx`
+- [x] 2. Global Integration
+  - [x] Update `Source/app/layout.tsx` (Favicon)
+  - [x] Update `Source/components/Header.tsx`
+  - [x] Update `Source/components/Footer.tsx`
+  - [x] Update `Source/app/page.tsx` (Hero Section)

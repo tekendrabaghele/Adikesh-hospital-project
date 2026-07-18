@@ -16,6 +16,8 @@ import {
   Users,
 } from 'lucide-react';
 
+import { Logo } from '@/components/Logo';
+
 export const metadata: Metadata = {
   title: 'Adikesh Multispeciality Hospital | Expert Care',
   description:
@@ -34,6 +36,10 @@ export default function HomePage() {
           <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-sm text-primary mb-8">
             <span className="flex h-2 w-2 rounded-full bg-primary mr-2 animate-pulse" />
             24/7 Emergency Services Available
+          </div>
+
+          <div className="flex justify-center mb-8">
+            <Logo className="w-32 h-32 md:w-40 md:h-40 shadow-2xl rounded-full bg-white/50 backdrop-blur-sm p-2 border border-white/20" />
           </div>
 
           <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-foreground mb-6 max-w-4xl mx-auto">

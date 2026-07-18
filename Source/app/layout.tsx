@@ -8,6 +8,9 @@ import { Toaster } from 'sonner';
 export const metadata: Metadata = {
   title: 'Adikesh Multispeciality Hospital',
   description: 'Enterprise Hospital Management Platform',
+  icons: {
+    icon: '/logo.svg',
+  },
 };
 
 export default function RootLayout({
