@@ -1,26 +1,28 @@
 import { redirect } from 'next/navigation';
-import { getServerUser } from '@/lib/auth/server-user';
+import { getUser } from '@/lib/auth/server-user';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import prisma from '@/utils/db';
 import { ClientForm } from '@/components/ClientForm';
 import { createDepartment, deleteDepartment, createService, deleteService } from './actions';
+import Link from 'next/link';
 
 export default async function AdminDataManagementPage() {
-  const user = await getServerUser();
+  const user = await getUser();
 
   if (!user || user.role !== 'ADMIN') {
     redirect('/login');
   }
 
-  const departments = await prisma.department.findMany({
-    where: { hospital_id: user.hospital_id },
-  });
-
-  const services = await prisma.service.findMany({
-    where: { hospital_id: user.hospital_id },
-  });
+  const [departments, services] = await Promise.all([
+    prisma.department.findMany({
+      where: { hospital_id: user.hospital_id },
+    }),
+    prisma.service.findMany({
+      where: { hospital_id: user.hospital_id },
+    }),
+  ]);
 
   return (
     <div className="container mx-auto p-8 space-y-8 max-w-6xl">
@@ -29,9 +31,9 @@ export default async function AdminDataManagementPage() {
           <h1 className="text-3xl font-bold text-primary">Clinical Data Management</h1>
           <p className="text-muted-foreground">Manage departments and services for the public website</p>
         </div>
-        <a href="/admin/dashboard" className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2">
+        <Link href="/admin/dashboard" className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2">
           Back to Dashboard
-        </a>
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">

@@ -2,10 +2,10 @@
 
 import { revalidatePath } from 'next/cache';
 import prisma from '@/utils/db';
-import { getServerUser } from '@/lib/auth/server-user';
+import { getUser } from '@/lib/auth/server-user';
 
 export async function createDepartment(formData: FormData) {
-  const user = await getServerUser();
+  const user = await getUser();
   if (!user || user.role !== 'ADMIN') {
     throw new Error('Unauthorized');
   }
@@ -35,7 +35,7 @@ export async function createDepartment(formData: FormData) {
 }
 
 export async function deleteDepartment(formData: FormData) {
-  const user = await getServerUser();
+  const user = await getUser();
   if (!user || user.role !== 'ADMIN') {
     throw new Error('Unauthorized');
   }
@@ -63,7 +63,7 @@ export async function deleteDepartment(formData: FormData) {
 }
 
 export async function createService(formData: FormData) {
-  const user = await getServerUser();
+  const user = await getUser();
   if (!user || user.role !== 'ADMIN') {
     throw new Error('Unauthorized');
   }
@@ -100,7 +100,7 @@ export async function createService(formData: FormData) {
 }
 
 export async function deleteService(formData: FormData) {
-  const user = await getServerUser();
+  const user = await getUser();
   if (!user || user.role !== 'ADMIN') {
     throw new Error('Unauthorized');
   }

@@ -2,10 +2,10 @@
 
 import { revalidatePath } from 'next/cache';
 import prisma from '@/utils/db';
-import { getServerUser } from '@/lib/auth/server-user';
+import { getUser } from '@/lib/auth/server-user';
 
 export async function createAnnouncement(formData: FormData) {
-  const user = await getServerUser();
+  const user = await getUser();
 
   if (!user || user.role !== 'ADMIN') {
     throw new Error('Unauthorized');
@@ -30,7 +30,7 @@ export async function createAnnouncement(formData: FormData) {
 }
 
 export async function deleteAnnouncement(formData: FormData) {
-  const user = await getServerUser();
+  const user = await getUser();
 
   if (!user || user.role !== 'ADMIN') {
     throw new Error('Unauthorized');

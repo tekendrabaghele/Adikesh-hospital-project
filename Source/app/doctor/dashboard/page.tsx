@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { getServerUser } from '@/lib/auth/server-user';
+import { getUser } from '@/lib/auth/server-user';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import prisma from '@/utils/db';
@@ -8,7 +8,7 @@ import { ClientForm } from '@/components/ClientForm';
 import { AppointmentList } from './AppointmentList';
 
 export default async function DoctorDashboardPage() {
-  const user = await getServerUser();
+  const user = await getUser();
 
   if (!user || user.role !== 'DOCTOR') {
     redirect('/login');

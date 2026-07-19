@@ -2,11 +2,11 @@
 
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
-import { getServerUser } from '@/lib/auth/server-user';
+import { getUser } from '@/lib/auth/server-user';
 import prisma from '@/utils/db';
 
 export async function uploadReport(formData: FormData) {
-  const user = await getServerUser();
+  const user = await getUser();
   if (!user || user.role !== 'LAB_TECH') redirect('/login');
 
   const patientMobile = formData.get('patient_mobile');

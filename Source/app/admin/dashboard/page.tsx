@@ -1,55 +1,55 @@
 import { redirect } from 'next/navigation';
-import { getServerUser } from '@/lib/auth/server-user';
+import { getUser } from '@/lib/auth/server-user';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import prisma from '@/utils/db';
 import { CreateStaffForm } from './CreateStaffForm';
 import { ClientForm } from '@/components/ClientForm';
-import { removeStaff } from './actions';
+import { removeStaff } from './actions.server';
 import { EditStaffDialog } from './EditStaffDialog';
+import Link from 'next/link';
 
 export default async function AdminDashboardPage() {
-  const user = await getServerUser();
+  const user = await getUser();
 
   if (!user || user.role !== 'ADMIN') {
     redirect('/login');
   }
-
-  const patientCount = await prisma.user.count({
-    where: { hospital_id: user.hospital_id, role: 'PATIENT' },
-  });
-  const doctorCount = await prisma.user.count({
-    where: { hospital_id: user.hospital_id, role: 'DOCTOR' },
-  });
 
   const startOfDay = new Date();
   startOfDay.setHours(0, 0, 0, 0);
   const endOfDay = new Date();
   endOfDay.setHours(23, 59, 59, 999);
 
-  const appointmentCount = await prisma.appointment.count({
-    where: {
-      hospital_id: user.hospital_id,
-      appointment_date: { gte: startOfDay, lte: endOfDay },
-    },
-  });
-
-  const staff = await prisma.user.findMany({
-    where: {
-      hospital_id: user.hospital_id,
-      role: { in: ['DOCTOR', 'RECEPTIONIST', 'LAB_TECH'] },
-    },
-    orderBy: { created_at: 'desc' },
-  });
-
-  const patients = await prisma.user.findMany({
-    where: {
-      hospital_id: user.hospital_id,
-      role: 'PATIENT',
-    },
-    orderBy: { created_at: 'desc' },
-    take: 50, // Limit to 50 most recent patients to avoid UI clutter
-  });
+  const [patientCount, doctorCount, appointmentCount, staff, patients] = await Promise.all([
+    prisma.user.count({
+      where: { hospital_id: user.hospital_id, role: 'PATIENT' },
+    }),
+    prisma.user.count({
+      where: { hospital_id: user.hospital_id, role: 'DOCTOR' },
+    }),
+    prisma.appointment.count({
+      where: {
+        hospital_id: user.hospital_id,
+        appointment_date: { gte: startOfDay, lte: endOfDay },
+      },
+    }),
+    prisma.user.findMany({
+      where: {
+        hospital_id: user.hospital_id,
+        role: { in: ['DOCTOR', 'RECEPTIONIST', 'LAB_TECH'] },
+      },
+      orderBy: { created_at: 'desc' },
+    }),
+    prisma.user.findMany({
+      where: {
+        hospital_id: user.hospital_id,
+        role: 'PATIENT',
+      },
+      orderBy: { created_at: 'desc' },
+      take: 50, // Limit to 50 most recent patients to avoid UI clutter
+    })
+  ]);
 
   return (
     <div className="container mx-auto p-8 space-y-8">
@@ -148,12 +148,12 @@ export default async function AdminDashboardPage() {
 
       {/* Clinical Data Link */}
       <div className="max-w-4xl mx-auto mt-8 text-center flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="/admin/data" className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-10 px-8 w-full sm:w-auto">
+        <Link href="/admin/data" className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-10 px-8 w-full sm:w-auto">
           Manage Clinical Data
-        </a>
-        <a href="/admin/announcements" className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-10 px-8 w-full sm:w-auto">
+        </Link>
+        <Link href="/admin/announcements" className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-10 px-8 w-full sm:w-auto">
           Manage Announcements
-        </a>
+        </Link>
       </div>
 
       <div className="max-w-4xl mx-auto mt-8">

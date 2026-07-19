@@ -16,23 +16,6 @@ function VerifyLinkHandler() {
   const router = useRouter();
   const hasAttempted = useRef(false);
 
-  useEffect(() => {
-    if (hasAttempted.current) return;
-    hasAttempted.current = true;
-
-    if (isSignInWithEmailLink(auth, window.location.href)) {
-      const storedEmail = window.localStorage.getItem('emailForSignIn');
-      if (!storedEmail) {
-        setNeedsEmail(true);
-        setStatus('Please confirm your email address');
-      } else {
-        processSignIn(storedEmail);
-      }
-    } else {
-      setError('Invalid or expired sign-in link.');
-    }
-  }, []);
-
   const processSignIn = (email: string) => {
     setNeedsEmail(false);
     setStatus('Link verified! Establishing secure session...');
@@ -42,7 +25,7 @@ function VerifyLinkHandler() {
         window.localStorage.removeItem('emailForSignIn');
         const idToken = await result.user.getIdToken();
 
-        const res = await fetch('/api/auth/verify-firebase', {
+        const res = await window.fetch('/api/auth/verify-firebase', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ idToken }),
@@ -61,6 +44,27 @@ function VerifyLinkHandler() {
       });
   };
 
+  useEffect(() => {
+    if (hasAttempted.current) return;
+    hasAttempted.current = true;
+
+    if (isSignInWithEmailLink(auth, window.location.href)) {
+      const storedEmail = window.localStorage.getItem('emailForSignIn');
+      if (!storedEmail) {
+        queueMicrotask(() => {
+          setNeedsEmail(true);
+          setStatus('Please confirm your email address');
+        });
+      } else {
+        queueMicrotask(() => processSignIn(storedEmail));
+      }
+    } else {
+      queueMicrotask(() => {
+        setError('Invalid or expired sign-in link.');
+      });
+    }
+  }, []);
+
   const handleEmailSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (emailInput) {
@@ -78,7 +82,7 @@ function VerifyLinkHandler() {
           {error ? (
             <div className="text-destructive">
               <p>{error}</p>
-              <button onClick={() => router.push('/login')} className="mt-4 text-primary hover:underline">
+              <button type="button" onClick={() => router.push('/login')} className="mt-4 text-primary hover:underline">
                 Return to Login
               </button>
             </div>

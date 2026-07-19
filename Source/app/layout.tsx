@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { ThemeProvider } from '@/components/theme-provider';
+import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Toaster } from 'sonner';
@@ -21,16 +21,10 @@ export default function RootLayout({
         className="min-h-screen flex flex-col font-sans antialiased"
         suppressHydrationWarning
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-        >
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
           <Toaster position="bottom-right" richColors />
-        </ThemeProvider>
       </body>
     </html>
   );

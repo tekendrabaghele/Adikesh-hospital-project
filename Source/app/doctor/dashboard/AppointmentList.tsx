@@ -64,6 +64,7 @@ export function AppointmentList({ appointments }: { appointments: any[] }) {
                   <input type="hidden" name="appointment_id" value={app.id} />
                   {app.status === 'REQUESTED' && (
                     <button
+                      type="submit"
                       name="status"
                       value="CONFIRMED"
                       className="text-xs bg-primary/10 text-primary border border-primary/30 px-3 py-1 rounded hover:bg-primary/20 transition-colors group-disabled:opacity-50"
@@ -72,6 +73,7 @@ export function AppointmentList({ appointments }: { appointments: any[] }) {
                     </button>
                   )}
                   <button
+                    type="submit"
                     name="status"
                     value="COMPLETED"
                     className="text-xs bg-primary/10 text-primary border border-primary/30 px-3 py-1 rounded hover:bg-primary/20 transition-colors group-disabled:opacity-50"
@@ -79,6 +81,7 @@ export function AppointmentList({ appointments }: { appointments: any[] }) {
                     Mark Complete
                   </button>
                   <button
+                    type="submit"
                     name="status"
                     value="CANCELLED"
                     className="text-xs bg-destructive/10 text-destructive border border-destructive/30 px-3 py-1 rounded hover:bg-destructive/20 transition-colors group-disabled:opacity-50"

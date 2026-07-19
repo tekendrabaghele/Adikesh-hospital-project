@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
-import { getServerUser } from "@/lib/auth/server-user";
+import Link from "next/link";
+import { getUser } from "@/lib/auth/server-user";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import prisma from "@/utils/db";
@@ -39,9 +40,9 @@ export default async function BookAppointmentPage(props: { searchParams?: Promis
               <p className="text-muted-foreground">Your appointment has been successfully requested. Our team will confirm it shortly.</p>
               <p className="text-sm">You can view your appointment status and access future reports by registering an account with the email address you just provided.</p>
               <div className="pt-4">
-                <a href="/" className="inline-flex h-10 w-full items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-background hover:bg-accent hover:text-accent-foreground">
+                <Link href="/" className="inline-flex h-10 w-full items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-background hover:bg-accent hover:text-accent-foreground">
                   Return to Home
-                </a>
+                </Link>
               </div>
             </div>
           ) : (

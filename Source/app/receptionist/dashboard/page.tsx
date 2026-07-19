@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { getServerUser } from '@/lib/auth/server-user';
+import { getUser } from '@/lib/auth/server-user';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import prisma from '@/utils/db';
@@ -8,7 +8,7 @@ import { ClientForm } from '@/components/ClientForm';
 import { badge } from '@/lib/ui';
 
 export default async function ReceptionistDashboardPage() {
-  const user = await getServerUser();
+  const user = await getUser();
   if (!user || user.role !== 'RECEPTIONIST') redirect('/login');
 
   // ponytail: today's full queue across all doctors in this hospital
@@ -109,13 +109,13 @@ export default async function ReceptionistDashboardPage() {
                         {appt.status === 'REQUESTED' && (
                           <ClientForm action={confirmAppointment} successMessage="Appointment confirmed" resetOnSuccess={false}>
                             <input type="hidden" name="appointment_id" value={appt.id} />
-                            <button className="text-xs text-primary hover:underline font-medium group-disabled:opacity-50">Confirm</button>
+                            <button type="submit" className="text-xs text-primary hover:underline font-medium group-disabled:opacity-50">Confirm</button>
                           </ClientForm>
                         )}
                         {appt.status !== 'CANCELLED' && appt.status !== 'COMPLETED' && (
                           <ClientForm action={cancelAppointment} successMessage="Appointment cancelled" resetOnSuccess={false}>
                             <input type="hidden" name="appointment_id" value={appt.id} />
-                            <button className="text-xs text-destructive hover:underline group-disabled:opacity-50">Cancel</button>
+                            <button type="submit" className="text-xs text-destructive hover:underline group-disabled:opacity-50">Cancel</button>
                           </ClientForm>
                         )}
                       </div>

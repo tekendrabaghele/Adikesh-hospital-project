@@ -1,14 +1,15 @@
 import { redirect } from 'next/navigation';
-import { getServerUser } from '@/lib/auth/server-user';
+import { getUser } from '@/lib/auth/server-user';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import prisma from '@/utils/db';
 import { ClientForm } from '@/components/ClientForm';
 import { createAnnouncement, deleteAnnouncement } from './actions';
+import Link from 'next/link';
 
 export default async function AdminAnnouncementsPage() {
-  const user = await getServerUser();
+  const user = await getUser();
 
   if (!user || user.role !== 'ADMIN') {
     redirect('/login');
@@ -26,9 +27,9 @@ export default async function AdminAnnouncementsPage() {
           <h1 className="text-3xl font-bold text-primary">Manage Announcements</h1>
           <p className="text-muted-foreground">Post updates and news for the hospital.</p>
         </div>
-        <a href="/admin/dashboard" className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2">
+        <Link href="/admin/dashboard" className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2">
           Back to Dashboard
-        </a>
+        </Link>
       </div>
 
       <Card className="border-primary/20">

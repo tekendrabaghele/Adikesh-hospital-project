@@ -2,11 +2,11 @@
 
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
-import { getServerUser } from '@/lib/auth/server-user';
+import { getUser } from '@/lib/auth/server-user';
 import prisma from '@/utils/db';
 
 export async function updateAppointmentStatus(formData: FormData) {
-  const user = await getServerUser();
+  const user = await getUser();
   if (!user || user.role !== 'DOCTOR') redirect('/login');
 
   const appointmentId = formData.get('appointment_id');
@@ -35,7 +35,7 @@ export async function updateAppointmentStatus(formData: FormData) {
 }
 
 export async function addPatientNote(formData: FormData) {
-  const user = await getServerUser();
+  const user = await getUser();
   if (!user || user.role !== 'DOCTOR') redirect('/login');
 
   const appointmentId = formData.get('appointment_id');

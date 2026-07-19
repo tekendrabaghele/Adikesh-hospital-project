@@ -2,7 +2,7 @@ import { cookies } from 'next/headers';
 import { authAdmin } from '@/lib/firebase/admin';
 import prisma from '@/utils/db';
 
-export async function getServerUser() {
+export async function getUser() {
   const sessionCookie = (await cookies()).get('session')?.value;
   if (!sessionCookie) return null;
 

@@ -61,16 +61,17 @@ export default function ContactPage() {
           <CardContent>
             <form className="space-y-4">
               <div className="space-y-2">
-                <label className="text-sm font-medium">Full Name</label>
-                <Input placeholder="John Doe" />
+                <label htmlFor="contact-name" className="text-sm font-medium">Full Name</label>
+                <Input id="contact-name" placeholder="John Doe" />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium">Email Address</label>
-                <Input type="email" placeholder="john@example.com" />
+                <label htmlFor="contact-email" className="text-sm font-medium">Email Address</label>
+                <Input id="contact-email" type="email" placeholder="john@example.com" />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium">Message</label>
+                <label htmlFor="contact-message" className="text-sm font-medium">Message</label>
                 <textarea 
+                  id="contact-message"
                   className="flex min-h-[120px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
                   placeholder="How can we help you?"
                 />

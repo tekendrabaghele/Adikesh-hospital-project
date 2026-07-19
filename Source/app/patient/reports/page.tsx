@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import { getServerUser } from '@/lib/auth/server-user';
+import { getUser } from '@/lib/auth/server-user';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import prisma from '@/utils/db';
@@ -17,7 +17,7 @@ const REPORT_TYPE_LABELS: Record<string, string> = {
 };
 
 export default async function PatientReportsPage() {
-  const user = await getServerUser();
+  const user = await getUser();
   if (!user || user.role !== 'PATIENT') redirect('/login');
 
   const reports = await prisma.report.findMany({

@@ -1,11 +1,11 @@
 ---
 Document: UI_UX.md
-Version: 2.1.0
+Version: 2.8.0
 Status: Active
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: 2026-07-07
-Last Updated: 2026-07-18
+Last Updated: 2026-07-19
 Review Status: Reviewed
 Next Review Date: To be defined
 ---
@@ -75,7 +75,10 @@ Complete UI/UX blueprint and navigation architecture for the Adikesh Multispecia
 
 ## Navigation Architecture
 
-- **Header**: Contains Logo, Global Search, Language Toggle (EN/HI/MR), Theme Toggle (Light/Dark), and Profile/Login Dropdown.
+- **Header (Yashoda-Style Two-Tier)**: 
+  - **Top Utility Bar**: Dark background containing language toggle, hospital accreditations, and 24/7 Helpline numbers.
+  - **Main Navigation Bar**: Sticky white background containing Logo, Mega-menu dropdowns (About, Specialities), and Book Appointment CTA.
+  - **Hidden Portal Logic**: The public header intentionally omits "Login" or "Register" buttons to preserve a clean marketing aesthetic (Approach A). Staff access the portal via a hidden `/login` route. For authenticated users, "Dashboard" and "Logout" buttons gracefully appear in the Top Utility Bar.
 - **Footer**: Important links, contact details, social media, emergency numbers, and legal policies.
 - **Sidebar Navigation**: Role-specific collapsible menu for authenticated dashboards (Patient, Reception, Doctor, Lab Tech, Admin).
 - **Mobile Navigation**: Hamburger menu for public site; Bottom tab bar or off-canvas menu for dashboards.
@@ -121,8 +124,10 @@ We use `framer-motion` for standardized, reusable animations across the site to 
 ## Accessibility & Support
 
 - **Responsive Design**: Mobile-first approach, fully responsive across smartphones, tablets, and desktops.
-- **Themes**: Full support for Dark Mode and Light Mode.
+- **Themes**: Full support for Dark Mode and Light Mode (via native CSS `@media` queries).
 - **Languages (i18n)**: English (Default), Hindi, Marathi.
+- **Screen Reader Support**: All interactive elements (e.g., buttons, select dropdowns, search forms) include explicit `aria-label` or visible label text for WCAG compliance.
+- **Motion Preferences**: Global CSS respects the OS-level `@media (prefers-reduced-motion: reduce)` rule, which safely disables animations for users with vestibular disorders.
 
 ## Related Documents
 
@@ -146,3 +151,5 @@ We use `framer-motion` for standardized, reusable animations across the site to 
 | 1.1.0 | 2026-07-08 | Tekendra Baghele | Added UI/UX blueprint and screen inventory |
 | 2.0.0 | 2026-07-17 | AIOS | Fixed placeholder date. Updated Patient Login screen from WhatsApp OTP to Firebase Email/Password. |
 | 2.1.0 | 2026-07-18 | AIOS | Added Design Tokens & Centralization rules after completing full UI audit. |
+| 2.8.0 | 2026-07-19 | AIOS | Added Hero Section aesthetic overhaul, interactive search form, and floating badge animations. |
+| 2.9.0 | 2026-07-19 | AIOS | **UI Overhaul & Accessibility Updates:**<br/>- **Hero UI:** Replaced small/pixelated dummy doctor images with a high-resolution, single-focus hero layout, significantly increasing enterprise aesthetics. Standardized primary branding text to "Adikesh Multispeciality Hospital" using the `text-primary` token. Fixed mobile responsive flexbox alignments for buttons and dropdowns.<br/>- **Dynamic Booking Pre-fill:** The "Book Appointment" search CTA now dynamically redirects to `/book?doctor_id=[ID]` to seamlessly pre-fill the selected doctor rather than dumping users on a blank form.<br/>- **Accessibility:** Added `@media (prefers-reduced-motion: reduce)` to globally disable `framer-motion` and CSS transitions for vestibular safety. Audited and injected missing `aria-label` tags and semantic `<label htmlFor>` mappings across all interactive forms (Profile, Contact, Verify, Register) to ensure complete WCAG Screen Reader compliance. |

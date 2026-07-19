@@ -1,13 +1,13 @@
 'use server';
 
 import prisma from '@/utils/db';
-import { getServerUser } from '@/lib/auth/server-user';
+import { getUser } from '@/lib/auth/server-user';
 import { revalidatePath } from 'next/cache';
 import { authAdmin } from '@/lib/firebase/admin';
 
 export async function removeStaff(formData: FormData) {
   try {
-    const admin = await getServerUser();
+    const admin = await getUser();
     if (!admin || admin.role !== 'ADMIN') {
       throw new Error('Unauthorized');
     }
@@ -69,9 +69,11 @@ export async function removeStaff(formData: FormData) {
   }
 }
 
+import { isStaffRole } from '@/lib/security.mjs';
+
 export async function updateStaff(formData: FormData) {
   try {
-    const admin = await getServerUser();
+    const admin = await getUser();
     if (!admin || admin.role !== 'ADMIN') {
       throw new Error('Unauthorized');
     }
@@ -79,11 +81,15 @@ export async function updateStaff(formData: FormData) {
     const staffId = formData.get('staff_id') as string;
     const name = formData.get('name') as string;
     const mobile = formData.get('mobile_number') as string;
-    const role = formData.get('role') as string;
+    const newRole = formData.get('role') as string;
     const password = formData.get('password') as string;
 
-    if (!staffId || !name || !mobile || !role) {
+    if (!staffId || !name || !mobile || !newRole) {
       throw new Error('Missing required fields');
+    }
+
+    if (!isStaffRole(newRole)) {
+      throw new Error('Invalid role specified');
     }
 
     const staff = await prisma.user.findUnique({
@@ -117,7 +123,7 @@ export async function updateStaff(formData: FormData) {
       data: {
         name,
         mobile_number: mobile,
-        role,
+        role: newRole,
       },
     });
 

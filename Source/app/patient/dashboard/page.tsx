@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import { getServerUser } from '@/lib/auth/server-user';
+import { getUser } from '@/lib/auth/server-user';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import prisma from '@/utils/db';
@@ -8,29 +8,30 @@ import { ClientForm } from '@/components/ClientForm';
 import { cancelAppointment } from './actions';
 
 export default async function PatientDashboardPage() {
-  const user = await getServerUser();
+  const user = await getUser();
 
   if (!user || user.role !== 'PATIENT') {
     redirect('/login');
   }
 
   // ponytail: simplest fetch for dashboard data
-  const appointments = await prisma.appointment.findMany({
-    where: {
-      patient_id: user.id,
-      appointment_date: { gte: new Date() },
-      status: { not: 'CANCELLED' },
-    },
-    include: { doctor: true },
-    orderBy: { appointment_date: 'asc' },
-    take: 3,
-  });
-
-  const reports = await prisma.report.findMany({
-    where: { patient_id: user.id, report_type: { not: 'NOTE' } },
-    orderBy: { created_at: 'desc' },
-    take: 3,
-  });
+  const [appointments, reports] = await Promise.all([
+    prisma.appointment.findMany({
+      where: {
+        patient_id: user.id,
+        appointment_date: { gte: new Date() },
+        status: { not: 'CANCELLED' },
+      },
+      include: { doctor: true },
+      orderBy: { appointment_date: 'asc' },
+      take: 3,
+    }),
+    prisma.report.findMany({
+      where: { patient_id: user.id, report_type: { not: 'NOTE' } },
+      orderBy: { created_at: 'desc' },
+      take: 3,
+    })
+  ]);
 
   return (
     <div className="container mx-auto p-8">
@@ -82,7 +83,7 @@ export default async function PatientDashboardPage() {
                         </div>
                         {app.notes && (
                           <div className="mt-1 p-3 bg-secondary/50 rounded-md border border-border">
-                            <span className="block text-xs font-semibold text-primary mb-1">Doctor's Note:</span>
+                            <span className="block text-xs font-semibold text-primary mb-1">Doctor&apos;s Note:</span>
                             <span className="whitespace-pre-wrap">{app.notes}</span>
                           </div>
                         )}

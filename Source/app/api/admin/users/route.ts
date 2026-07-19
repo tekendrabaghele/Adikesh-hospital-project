@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getServerUser } from '@/lib/auth/server-user';
+import { getUser } from '@/lib/auth/server-user';
 import prisma from '@/utils/db';
 import { authAdmin } from '@/lib/firebase/admin';
 import {
@@ -22,7 +22,7 @@ export async function POST(req: Request) {
   let firebaseUid: string | undefined;
 
   try {
-    const admin = await getServerUser();
+    const admin = await getUser();
     if (!admin || admin.role !== 'ADMIN') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 403 });
     }

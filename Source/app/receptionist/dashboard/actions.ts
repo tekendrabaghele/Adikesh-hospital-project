@@ -2,12 +2,12 @@
 
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
-import { getServerUser } from '@/lib/auth/server-user';
+import { getUser } from '@/lib/auth/server-user';
 import { normalizeMobileNumber, normalizeName, parseFutureAppointment } from '@/lib/security.mjs';
 import prisma from '@/utils/db';
 
 export async function createWalkIn(formData: FormData) {
-  const user = await getServerUser();
+  const user = await getUser();
   if (!user || user.role !== 'RECEPTIONIST') redirect('/login');
 
   const name        = normalizeName(formData.get('name'));
@@ -60,7 +60,7 @@ export async function createWalkIn(formData: FormData) {
 }
 
 export async function cancelAppointment(formData: FormData) {
-  const user = await getServerUser();
+  const user = await getUser();
   if (!user || user.role !== 'RECEPTIONIST') redirect('/login');
 
   const appointmentId = formData.get('appointment_id');
@@ -82,7 +82,7 @@ export async function cancelAppointment(formData: FormData) {
 }
 
 export async function confirmAppointment(formData: FormData) {
-  const user = await getServerUser();
+  const user = await getUser();
   if (!user || user.role !== 'RECEPTIONIST') redirect('/login');
 
   const appointmentId = formData.get('appointment_id');

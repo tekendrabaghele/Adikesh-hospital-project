@@ -19,11 +19,9 @@ const { execSync } = require('child_process');
 const PROJECT_ROOT  = path.join(__dirname, '..');
 const AI_HISTORY    = path.join(PROJECT_ROOT, 'ai', 'history');
 
-// Brain dir: where Antigravity IDE stores AI artifacts and subagent recordings
-// ponytail: hardcoded to this machine/user; externalize to .env if multi-dev
+// Brain dir: Corrected to use current environment structure
 const BRAIN_DIR = path.join(
-  'C:', 'Users', 'Tekendra Baghele', '.gemini', 'antigravity-ide',
-  'brain', '81408bae-dd36-47f4-86b8-b8683abb1986'
+  '/Users/tekendrabaghele/.gemini/antigravity-ide/brain/0afd56b1-baf3-442f-8625-739c3b856c79'
 );
 
 // ── Session discovery ─────────────────────────────────────────────────────────
@@ -96,19 +94,30 @@ if (recordings.length) {
   console.log('[ai_sync] No subagent recordings found this turn.');
 }
 
-// ── 3. Brain artifacts (.md files at top level) ───────────────────────────────
+// ── 3. Brain artifacts (.md files and images at top level and in subdirectories)
 // These are the plan, task, walkthrough etc. files the AI writes during the session
 const ARTIFACTS_DIR = path.join(SESSION_DIR, 'artifacts');
 
-if (fs.existsSync(BRAIN_DIR)) {
-  for (const entry of fs.readdirSync(BRAIN_DIR)) {
-    const full = path.join(BRAIN_DIR, entry);
-    if (fs.statSync(full).isFile() && path.extname(entry) === '.md') {
-      const dest = path.join(ARTIFACTS_DIR, entry);
-      try { fs.copyFileSync(full, dest); } catch { /* skip */ }
+function copyArtifacts(dir) {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir)) {
+    if (entry === '.system_generated' || entry === 'scratch') continue;
+    const full = path.join(dir, entry);
+    if (fs.statSync(full).isDirectory()) {
+      copyArtifacts(full);
+    } else {
+      const ext = path.extname(entry).toLowerCase();
+      if (ext === '.md' || ext === '.png' || ext === '.jpg' || ext === '.webp') {
+        const dest = path.join(ARTIFACTS_DIR, entry);
+        try { fs.copyFileSync(full, dest); } catch { /* skip */ }
+      }
     }
   }
-  console.log('[ai_sync] Brain artifacts synced → artifacts/');
+}
+
+if (fs.existsSync(BRAIN_DIR)) {
+  copyArtifacts(BRAIN_DIR);
+  console.log('[ai_sync] Brain artifacts (including scratchpads and images) synced → artifacts/');
 }
 
 console.log('[ai_sync] Traceability sync complete!');

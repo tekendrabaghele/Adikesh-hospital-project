@@ -1,11 +1,11 @@
 ---
 Document: ARCHITECTURE.md
-Version: 2.0.0
+Version: 2.8.0
 Status: Active Development
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: 2026-07-08
-Last Updated: 2026-07-17
+Last Updated: 2026-07-19
   Review Status: Reviewed
 Next Review Date: To be defined
 ---
@@ -21,7 +21,7 @@ The Adikesh Multispeciality Hospital platform is built on a modern, decoupled we
 ### 2.1 Frontend Layer
 - **Framework:** Next.js 14+ (React 18)
 - **Styling:** Tailwind CSS combined with Shadcn UI for a consistent, accessible component library.
-  - **State Management:** Server Components for data fetching. Theme context via `next-themes`. Auth state is server-side only (cookie-based), not stored in client React context.
+  - **State Management:** Server Components for data fetching. Auth state is server-side only (cookie-based), not stored in client React context. Theme is handled purely via native CSS media queries (`@media (prefers-color-scheme: dark)`).
   - **Theme:** Configured with a custom Green/Slate color palette supporting native Light/Dark modes.
 
 ### 2.2 Authentication Layer
@@ -57,6 +57,7 @@ The Adikesh Multispeciality Hospital platform is built on a modern, decoupled we
 3. **Ponytail Cleanup (2026-07-09):** Removed speculative DI repository/service layers, 5 dead API routes, and the `jose`/`bcrypt` dependencies. See `DECISIONS.md` ADR-004.
 4. **Turso Cloud DB (2026-07-17):** Production database migrated from local SQLite to Turso cloud libSQL to support Vercel serverless. See `DECISIONS.md` ADR-005.
 5. **jose Downgrade Override (2026-07-17):** NPM `overrides` added to `package.json` to force `jose@^4.15.5` preventing Turbopack `ERR_REQUIRE_ESM` crash. See `DECISIONS.md` ADR-005.
+6. **Hidden Portal Architecture (2026-07-19):** Adopted "Approach A" for the Yashoda-style Header (`Header.tsx` / `MobileNav.tsx`). Public marketing UI is kept completely free of login buttons. Staff and Admins access the platform via hidden explicitly navigated routes (`/login`), which gracefully inject authenticated controls into the top utility bar. See `DECISIONS.md` ADR-008.
 
 ## 5. Security Architecture
 

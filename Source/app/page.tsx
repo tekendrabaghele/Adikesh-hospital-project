@@ -7,8 +7,11 @@ import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { TextReveal } from '@/components/ui/TextReveal';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
-  Phone,
-  Calendar,
+  CalendarPlus,
+  Stethoscope,
+  MapPin,
+  ClipboardList,
+  MessageCircle,
   HeartPulse,
   Activity,
   Brain,
@@ -17,8 +20,10 @@ import {
   ShieldCheck,
   Clock,
   Users,
+  ChevronDown,
 } from 'lucide-react';
 import { sectionHero, sectionAlt, iconBox, iconBoxSm, cardHover, cardDept, heading2, subtext, imageGradient } from '@/lib/ui';
+import prisma from "@/utils/db";
 
 export const metadata: Metadata = {
   title: 'Adikesh Multispeciality Hospital | Expert Care',
@@ -26,108 +31,156 @@ export const metadata: Metadata = {
     'World-class healthcare services. Book appointments with top specialists at Adikesh Multispeciality Hospital.',
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  // ponytail ultra: grab live data directly in the server component, no API boilerplate
+  const hospital = await prisma.hospital.findFirst();
+  const doctors = hospital ? await prisma.user.findMany({
+    where: { role: "DOCTOR", hospital_id: hospital.id, status: "ACTIVE" },
+    select: { id: true, name: true }
+  }) : [];
+  
+  const departments = hospital ? await prisma.department.findMany({
+    where: { hospital_id: hospital.id },
+    select: { id: true, name: true }
+  }) : [];
+
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className={sectionHero}>
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop')] bg-cover bg-center opacity-5 dark:opacity-10 mix-blend-multiply" />
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent dark:from-primary/5" />
+      <section className="relative overflow-hidden bg-[#F8F9FA] dark:bg-background pt-24 pb-32">
+        {/* Background Rings */}
+        <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[800px] h-[800px] pointer-events-none opacity-20 dark:opacity-5">
+          <div className="absolute inset-0 border-[40px] border-primary/20 rounded-full scale-75" />
+          <div className="absolute inset-0 border-[40px] border-primary/10 rounded-full scale-100" />
+        </div>
 
-        <div className="container relative z-10 px-4 md:px-8 mx-auto text-center">
-          <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-sm text-primary mb-8">
-            <span className="flex h-2 w-2 rounded-full bg-primary mr-2 animate-pulse" />
-            24/7 Emergency Services Available
-          </div>
+        <div className="container relative z-10 px-4 md:px-8 mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            
+            {/* Left Column (Text & Search) */}
+            <div className="flex flex-col items-start text-left">
+              <ScrollReveal delay={0.1}>
+                <div className="inline-flex items-center text-primary font-semibold mb-6">
+                  <Activity className="h-5 w-5 mr-2" />
+                  <span>Adikesh Multispeciality Hospital</span>
+                </div>
+              </ScrollReveal>
 
-          <TextReveal 
-            className="text-5xl md:text-7xl font-extrabold tracking-tight text-foreground mb-6 max-w-4xl mx-auto"
-            segments={[
-              { text: "World-Class Care," },
-              { text: "Right Here.", className: "text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400" }
-            ]} 
-          />
+              <TextReveal 
+                className="text-5xl md:text-7xl font-extrabold tracking-tight text-[#0A0F2C] dark:text-foreground mb-6 leading-tight"
+                segments={[
+                  { text: "Your Health", className: "block mb-2" },
+                  { text: "Our Priority", className: "block" }
+                ]} 
+              />
 
-          <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
-            Experience healthcare excellence with our team of top specialists,
-            state-of-the-art technology, and compassionate care.
-          </p>
+              <ScrollReveal delay={0.2}>
+                <p className="text-lg text-muted-foreground mb-10 max-w-lg">
+                  We provide comprehensive healthcare services with a personal touch,
+                  ensuring you receive the best care possible.
+                </p>
+              </ScrollReveal>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/book">
-              <ShinyButton
-                type="button"
-                size="lg"
-                className="h-14 px-8 text-lg w-full sm:w-auto group"
-              >
-                Book Appointment
-                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-              </ShinyButton>
-            </Link>
-            <Link
-              href="/doctors"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-card text-card-foreground shadow-sm hover:bg-accent hover:text-accent-foreground h-14 px-8 text-lg w-full sm:w-auto"
-            >
-              Find a Doctor
-            </Link>
-            <Link
-              href="/announcements"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-card text-card-foreground shadow-sm hover:bg-accent hover:text-accent-foreground h-14 px-8 text-lg w-full sm:w-auto"
-            >
-              Announcements
-            </Link>
+              {/* Search Bar */}
+              <ScrollReveal delay={0.3} className="w-full">
+                <form action="/book" method="GET" className="flex flex-col md:flex-row items-stretch md:items-center bg-white dark:bg-card rounded-3xl md:rounded-full p-2 md:pr-2 md:pl-4 shadow-xl border border-border/50 max-w-2xl w-full gap-2 md:gap-0">
+                  <div className="flex-1 flex items-center px-4 py-3 md:py-2 border-b md:border-b-0 md:border-r border-border/50 w-full relative">
+                    <select aria-label="Select Department" name="department" className="w-full bg-transparent text-sm text-muted-foreground outline-none cursor-pointer appearance-none z-10 pr-8" defaultValue="">
+                      <option value="" disabled>Select Department</option>
+                      {departments.map(dept => (
+                        <option key={dept.id} value={dept.id}>{dept.name}</option>
+                      ))}
+                    </select>
+                    <ChevronDown className="h-4 w-4 text-muted-foreground absolute right-4 pointer-events-none" />
+                  </div>
+                  <div className="flex-1 flex items-center px-4 py-3 md:py-2 w-full relative">
+                    <select aria-label="Select Doctor" name="doctor" className="w-full bg-transparent text-sm text-muted-foreground outline-none cursor-pointer appearance-none z-10 pr-8" defaultValue="">
+                      <option value="" disabled>Select Doctor</option>
+                      {doctors.map(doc => (
+                        <option key={doc.id} value={doc.id}>Dr. {doc.name}</option>
+                      ))}
+                    </select>
+                    <ChevronDown className="h-4 w-4 text-muted-foreground absolute right-4 pointer-events-none" />
+                  </div>
+                  <button type="submit" className="bg-primary hover:bg-primary/90 text-white px-8 py-3 md:py-4 rounded-2xl md:rounded-full text-sm font-semibold transition-colors w-full md:w-auto mt-2 md:mt-0 whitespace-nowrap">
+                    Find Doctors
+                  </button>
+                </form>
+              </ScrollReveal>
+            </div>
+
+            {/* Right Column (Image & Badges) */}
+            <div className="relative h-[600px] hidden lg:flex items-end justify-center">
+              <ScrollReveal delay={0.4} className="relative z-10 w-full h-full flex justify-center items-end">
+                <img
+                  src="https://www.pngall.com/wp-content/uploads/2018/05/Doctor-PNG-Images.png"
+                  alt="Doctor"
+                  className="object-contain object-bottom h-full scale-[1.35] translate-y-6"
+                />
+              </ScrollReveal>
+
+              {/* Floating Badges */}
+              <div className="absolute top-1/4 left-0 z-20 animate-[bounce_4s_infinite]">
+                <div className="bg-white dark:bg-card px-4 py-2 rounded-full shadow-lg flex items-center space-x-2 border border-border/50">
+                  <div className="bg-primary/10 p-1.5 rounded-full text-primary">
+                    <HeartPulse className="h-4 w-4" />
+                  </div>
+                  <span className="text-sm font-semibold text-[#0A0F2C] dark:text-foreground">Cardiology</span>
+                </div>
+              </div>
+
+              <div className="absolute bottom-1/4 left-10 z-20 animate-[bounce_5s_infinite_reverse]">
+                <div className="bg-white dark:bg-card px-4 py-2 rounded-full shadow-lg flex items-center space-x-2 border border-border/50">
+                  <div className="bg-primary/10 p-1.5 rounded-full text-primary">
+                    <Brain className="h-4 w-4" />
+                  </div>
+                  <span className="text-sm font-semibold text-[#0A0F2C] dark:text-foreground">Neurology</span>
+                </div>
+              </div>
+
+              <div className="absolute bottom-1/3 right-0 z-20 animate-[bounce_6s_infinite]">
+                <div className="bg-white dark:bg-card px-4 py-2 rounded-full shadow-lg flex items-center space-x-2 border border-border/50">
+                  <div className="bg-primary/10 p-1.5 rounded-full text-primary">
+                    <Bone className="h-4 w-4" />
+                  </div>
+                  <span className="text-sm font-semibold text-[#0A0F2C] dark:text-foreground">Orthopedics</span>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
 
-      {/* Quick Actions Bar (Overlapping Hero) */}
-      <section className="relative z-20 -mt-16 container px-4 md:px-8 mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <ScrollReveal delay={0.1}>
-            <Card className="group hover:-translate-y-1 transition-transform duration-300">
-              <CardContent className="p-6 flex items-start space-x-4">
-                <div className={iconBox}>
-                  <Phone className="h-6 w-6" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg">Emergency Contact</h3>
-                  <p className="text-sm text-muted-foreground mt-1">
-                    +91 98765 43210
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-          </ScrollReveal>
-          <ScrollReveal delay={0.2}>
-            <Card className="group hover:-translate-y-1 transition-transform duration-300">
-              <CardContent className="p-6 flex items-start space-x-4">
-                <div className={iconBox}>
-                  <Calendar className="h-6 w-6" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg">Working Hours</h3>
-                  <p className="text-sm text-muted-foreground mt-1">
-                    24/7 Outpatient Dept.
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-          </ScrollReveal>
-          <ScrollReveal delay={0.3}>
-            <Card className="group hover:-translate-y-1 transition-transform duration-300">
-              <CardContent className="p-6 flex items-start space-x-4">
-                <div className={iconBox}>
-                  <Activity className="h-6 w-6" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg">Ambulance Service</h3>
-                  <p className="text-sm text-muted-foreground mt-1">
-                    +91 98765 43211
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-          </ScrollReveal>
+      {/* Quick Links Bar (Overlapping Hero) */}
+      <section className="relative z-20 -mt-20 container px-4 md:px-8 mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          {[
+            { title: "Book Appointment", icon: CalendarPlus, href: "/book" },
+            { title: "Our Specialities", icon: Stethoscope, href: "/departments" },
+            { title: "Our Locations", icon: MapPin, href: "/contact" },
+            { title: "Our Doctors", icon: Users, href: "/doctors" },
+            { title: "View Medical Records", icon: ClipboardList, href: "/patient/reports" },
+            { title: "Free Second Opinion", icon: MessageCircle, href: "/contact" },
+          ].map((link, i) => {
+            const Icon = link.icon;
+            return (
+              <ScrollReveal key={link.title} delay={i * 0.1}>
+                <Link href={link.href} className="block h-full group">
+                  <Card className="h-full border-primary/20 hover:border-primary transition-colors bg-background shadow-md group-hover:-translate-y-1 duration-300">
+                    <CardContent className="p-4 sm:p-6 flex flex-col items-center justify-center text-center space-y-4 h-full">
+                      <div className="h-14 w-14 rounded-2xl bg-primary/5 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                        <Icon className="h-7 w-7" strokeWidth={1.5} />
+                      </div>
+                      <h3 className="font-semibold text-sm sm:text-base text-primary/90 leading-tight">
+                        {link.title}
+                      </h3>
+                    </CardContent>
+                  </Card>
+                </Link>
+              </ScrollReveal>
+            );
+          })}
         </div>
       </section>
 

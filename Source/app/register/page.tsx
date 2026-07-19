@@ -117,8 +117,9 @@ export default function RegisterPage() {
         <CardContent>
           <form onSubmit={handleRegister} className="space-y-4">
             <div className="space-y-2">
-              <label className="text-sm font-medium">Full Name</label>
+              <label htmlFor="reg-name" className="text-sm font-medium">Full Name</label>
               <Input
+                id="reg-name"
                 type="text"
                 placeholder="John Doe"
                 value={formData.name}
@@ -130,8 +131,9 @@ export default function RegisterPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium">Mobile Number</label>
+              <label htmlFor="reg-mobile" className="text-sm font-medium">Mobile Number</label>
               <Input
+                id="reg-mobile"
                 type="tel"
                 placeholder="9876543210"
                 maxLength={10}
@@ -147,8 +149,9 @@ export default function RegisterPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium">Email Address</label>
+              <label htmlFor="reg-email" className="text-sm font-medium">Email Address</label>
               <Input
+                id="reg-email"
                 type="email"
                 placeholder="name@example.com"
                 value={formData.email}
@@ -160,8 +163,9 @@ export default function RegisterPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium">Password</label>
+              <label htmlFor="reg-password" className="text-sm font-medium">Password</label>
               <Input
+                id="reg-password"
                 type="password"
                 placeholder="••••••••"
                 value={formData.password}

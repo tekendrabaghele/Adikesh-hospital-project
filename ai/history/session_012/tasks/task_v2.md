@@ -1,0 +1,8 @@
+- `[x]` Create `HeroCarousel.tsx` component in `components/home/`.
+- `[x]` Implement framer-motion AnimatePresence for slide cross-fades.
+- `[x]` Implement text reveal animations for slide content.
+- `[x]` Add 3 slides with curated high-quality images and copywriting.
+- `[x]` Add manual navigation dots and auto-play logic (using `useEffect`).
+- `[x]` Update `app/page.tsx` to replace static Hero with `<HeroCarousel />`.
+- `[x]` Verify component responsiveness and ensure the Quick Links overlap works flawlessly.
+- `[x]` Run linting and typechecking.

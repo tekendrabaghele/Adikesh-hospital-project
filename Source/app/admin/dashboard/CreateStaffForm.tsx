@@ -9,12 +9,10 @@ import { toast } from "sonner";
 export function CreateStaffForm() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
-    setError("");
 
     const formData = new FormData(e.currentTarget);
     const data = Object.fromEntries(formData.entries());
@@ -53,7 +51,7 @@ export function CreateStaffForm() {
         <p className="text-[10px] text-muted-foreground leading-tight">Must be ≥ 12 chars, include uppercase, lowercase, number, and special character.</p>
       </div>
       
-      <select name="role" required className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
+      <select aria-label="Staff Role" name="role" required className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
         <option value="">Select Role</option>
         <option value="DOCTOR">Doctor</option>
         <option value="RECEPTIONIST">Receptionist</option>

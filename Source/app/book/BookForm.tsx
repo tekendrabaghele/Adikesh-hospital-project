@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { ClientForm } from '@/components/ClientForm';
 import { bookAppointment } from './actions';
 import { getAvailableSlots } from './available-slots';
@@ -21,7 +22,9 @@ export function BookForm({
   useEffect(() => {
     if (doctorId && dateStr) {
       let isMounted = true;
-      setIsLoading(true);
+      queueMicrotask(() => {
+        if (isMounted) setIsLoading(true);
+      });
       getAvailableSlots(doctorId, dateStr)
         .then(available => {
           if (isMounted) {
@@ -36,7 +39,7 @@ export function BookForm({
       
       return () => { isMounted = false; };
     } else {
-      setSlots([]);
+      queueMicrotask(() => setSlots([]));
     }
   }, [doctorId, dateStr]);
 
@@ -118,9 +121,9 @@ export function BookForm({
       <Button type="submit" className="w-full mt-4 group-disabled:opacity-50" disabled={slots.length === 0 && !!dateStr && !!doctorId}>
         Request Appointment
       </Button>
-      <a href="/" className="block text-center text-sm text-muted-foreground mt-2 hover:underline">
+      <Link href="/" className="block text-center text-sm text-muted-foreground mt-2 hover:underline">
         Cancel
-      </a>
+      </Link>
     </ClientForm>
   );
 }

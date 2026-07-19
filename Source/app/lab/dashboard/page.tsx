@@ -1,12 +1,12 @@
 import { redirect } from 'next/navigation';
-import { getServerUser } from '@/lib/auth/server-user';
+import { getUser } from '@/lib/auth/server-user';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import prisma from '@/utils/db';
 import { UploadReportForm } from './UploadReportForm';
 
 export default async function LabDashboardPage() {
-  const user = await getServerUser();
+  const user = await getUser();
 
   if (!user || user.role !== 'LAB_TECH') {
     redirect('/login');

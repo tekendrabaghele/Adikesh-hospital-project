@@ -1,21 +1,24 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { ref, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
+import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { storage } from '@/lib/firebase/config';
 import { uploadReport } from './actions';
 
 export function UploadReportForm() {
-  const [file, setFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!file) {
+    const formData = new FormData(e.currentTarget);
+    const file = formData.get('file') as File;
+    
+    if (!file || file.size === 0) {
       setError('Please select a file to upload.');
       return;
     }
@@ -24,7 +27,7 @@ export function UploadReportForm() {
     setError('');
     setSuccess('');
 
-    const formData = new FormData(e.currentTarget);
+
     const patientMobile = formData.get('patient_mobile') as string;
     const reportType = formData.get('report_type') as string;
 
@@ -37,44 +40,33 @@ export function UploadReportForm() {
     try {
       // 1. Upload file to Firebase Storage
       const fileRef = ref(storage, `reports/${Date.now()}_${file.name}`);
-      const uploadTask = uploadBytesResumable(fileRef, file);
+      
+      // ponytail: use simple promise instead of subscription to avoid memory leaks
+      setProgress(50); // fake indeterminate progress
+      const uploadResult = await uploadBytes(fileRef, file);
+      
+      // 2. Get Download URL
+      const downloadUrl = await getDownloadURL(uploadResult.ref);
 
-      uploadTask.on(
-        'state_changed',
-        (snapshot) => {
-          const progressPercent = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-          setProgress(progressPercent);
-        },
-        (err) => {
-          console.error('Upload failed:', err);
-          setError('Failed to upload file to storage.');
-          setUploading(false);
-        },
-        async () => {
-          // 2. Get Download URL
-          const downloadUrl = await getDownloadURL(uploadTask.snapshot.ref);
+      // 3. Save to Database via Server Action
+      const actionData = new FormData();
+      actionData.append('patient_mobile', patientMobile);
+      actionData.append('report_type', reportType);
+      actionData.append('file_url', downloadUrl);
 
-          // 3. Save to Database via Server Action
-          const actionData = new FormData();
-          actionData.append('patient_mobile', patientMobile);
-          actionData.append('report_type', reportType);
-          actionData.append('file_url', downloadUrl);
-
-          try {
-            await uploadReport(actionData);
-            setSuccess('Report uploaded successfully!');
-            // Reset form (uncontrolled inputs will remain, but we clear file state)
-            setFile(null);
-            setProgress(0);
-            (e.target as HTMLFormElement).reset();
-          } catch (dbErr: any) {
-            setError(dbErr.message || 'Failed to save report to database.');
-          } finally {
-            setUploading(false);
-          }
-        }
-      );
+      try {
+        await uploadReport(actionData);
+        setSuccess('Report uploaded successfully!');
+        // Reset form
+        setProgress(0);
+        (e.target as HTMLFormElement).reset();
+      } catch (dbErr: any) {
+        setError(dbErr.message || 'Failed to save report to database.');
+      } finally {
+        setUploading(false);
+      }
     } catch (err: any) {
+      console.error('Upload failed:', err);
       setError(err.message || 'An unexpected error occurred.');
       setUploading(false);
     }
@@ -124,10 +116,10 @@ export function UploadReportForm() {
         </label>
         <input
           id="file"
+          name="file"
           type="file"
           accept=".pdf,image/*"
           required
-          onChange={(e) => setFile(e.target.files ? e.target.files[0] : null)}
           className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring file:border-0 file:bg-transparent file:text-sm file:font-medium"
         />
       </div>

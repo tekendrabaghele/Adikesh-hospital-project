@@ -2,10 +2,10 @@
 
 import { revalidatePath } from 'next/cache';
 import prisma from '@/utils/db';
-import { getServerUser } from '@/lib/auth/server-user';
+import { getUser } from '@/lib/auth/server-user';
 
 export async function updateProfile(formData: FormData) {
-  const user = await getServerUser();
+  const user = await getUser();
 
   if (!user || user.role !== 'PATIENT') {
     throw new Error('Unauthorized');

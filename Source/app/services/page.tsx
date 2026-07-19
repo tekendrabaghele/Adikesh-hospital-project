@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Activity } from "lucide-react";
 import prisma from "@/utils/db";
 import { Button } from "@/components/ui/button";
+import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: "Services & Pricing | Adikesh Multispeciality Hospital",
@@ -43,9 +44,9 @@ export default async function ServicesPage() {
                 </div>
                 <div className="text-left sm:text-right">
                   <p className="text-2xl font-extrabold text-primary">₹{service.price}</p>
-                  <a href="/book" className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-8 px-3 text-xs mt-2">
+                  <Link href="/book" className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-8 px-3 text-xs mt-2">
                     Book Now
-                  </a>
+                  </Link>
                 </div>
               </CardContent>
             </Card>

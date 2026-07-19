@@ -96,12 +96,14 @@ export default function LoginPage() {
           
           <div className="flex rounded-lg bg-muted p-1 mb-6">
             <button
+              type="button"
               onClick={() => setTab('patient')}
               className={`${tab === 'patient' ? tabActive : tabInactive}`}
             >
               <User className="h-4 w-4" /> Patient
             </button>
             <button
+              type="button"
               onClick={() => setTab('staff')}
               className={`${tab === 'staff' ? tabActive : tabInactive}`}
             >
@@ -150,10 +152,11 @@ export default function LoginPage() {
             <form onSubmit={handleStaffLogin} className="space-y-6">
               <div className="space-y-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Email Address</label>
+                  <label htmlFor="staff-email" className="text-sm font-medium">Email Address</label>
                   <div className="relative">
                     <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                     <Input
+                      id="staff-email"
                       type="email"
                       placeholder="name@example.com"
                       className="pl-9"
@@ -166,7 +169,7 @@ export default function LoginPage() {
                 
                 <div className="space-y-2 animate-in fade-in slide-in-from-top-2 duration-300">
                   <div className="flex items-center justify-between">
-                    <label className="text-sm font-medium">Password</label>
+                    <label htmlFor="staff-password" className="text-sm font-medium">Password</label>
                     <Link
                       href="/reset-password"
                       className="text-xs text-primary hover:underline"
@@ -177,6 +180,7 @@ export default function LoginPage() {
                   <div className="relative">
                     <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                     <Input
+                      id="staff-password"
                       type="password"
                       placeholder="••••••••"
                       className="pl-9"

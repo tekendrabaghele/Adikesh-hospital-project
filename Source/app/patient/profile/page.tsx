@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { getServerUser } from '@/lib/auth/server-user';
+import { getUser } from '@/lib/auth/server-user';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -9,7 +9,7 @@ import { updateProfile } from './actions';
 import Link from 'next/link';
 
 export default async function PatientProfilePage() {
-  const user = await getServerUser();
+  const user = await getUser();
 
   if (!user || user.role !== 'PATIENT') {
     redirect('/login');
@@ -43,16 +43,16 @@ export default async function PatientProfilePage() {
           <ClientForm action={updateProfile} successMessage="Profile updated successfully">
             <div className="space-y-4">
               <div className="space-y-2">
-                <label className="text-sm font-medium">Full Name</label>
-                <Input name="name" defaultValue={profile.name} required />
+                <label htmlFor="profile-name" className="text-sm font-medium">Full Name</label>
+                <Input id="profile-name" name="name" defaultValue={profile.name} required />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium">Mobile Number</label>
-                <Input name="mobile_number" defaultValue={profile.mobile_number} required />
+                <label htmlFor="profile-mobile" className="text-sm font-medium">Mobile Number</label>
+                <Input id="profile-mobile" name="mobile_number" defaultValue={profile.mobile_number} required />
               </div>
               <div className="space-y-2 opacity-60">
-                <label className="text-sm font-medium">Email (Read Only)</label>
-                <Input name="email" value={profile.email || ''} readOnly />
+                <label htmlFor="profile-email" className="text-sm font-medium">Email (Read Only)</label>
+                <Input id="profile-email" name="email" value={profile.email || ''} readOnly />
                 <p className="text-xs text-muted-foreground">Email changes require admin assistance.</p>
               </div>
               <Button type="submit" className="w-full mt-4">Save Changes</Button>
