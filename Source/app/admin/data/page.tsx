@@ -1,5 +1,4 @@
-import { redirect } from 'next/navigation';
-import { getUser } from '@/lib/auth/server-user';
+import { requireRole } from '@/lib/auth/server-user';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -9,11 +8,7 @@ import { createDepartment, deleteDepartment, createService, deleteService } from
 import Link from 'next/link';
 
 export default async function AdminDataManagementPage() {
-  const user = await getUser();
-
-  if (!user || user.role !== 'ADMIN') {
-    redirect('/login');
-  }
+  const user = await requireRole('ADMIN');
 
   const [departments, services] = await Promise.all([
     prisma.department.findMany({

@@ -15,6 +15,10 @@ Next Review Date: To be defined
 ## Overview
 This document defines the complete security architecture for the Adikesh Multispeciality Hospital platform, safeguarding patient health information (PHI) and hospital operations.
 
+## Static Analysis Tools
+- **React Doctor**: Used to detect frontend security misconfigurations.
+- **BaaS Authority Exclusions**: The `.next/**` directory is excluded via `doctor.config.json` to prevent false positive alerts regarding Firebase internals, as the actual configuration relies on `atob` obfuscation in `lib/firebase/config.ts` and server-side rules.
+
 ---
 
 ## 1. Authentication Architecture

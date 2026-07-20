@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { authAdmin } from '@/lib/firebase/admin';
+import { safeAuthAdmin } from '@/lib/firebase/admin';
 import {
   isSameOrigin,
   normalizeEmail,
@@ -43,7 +43,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const decodedToken = await authAdmin.verifyIdToken(idToken, true);
+    const decodedToken = await safeAuthAdmin.verifyIdToken(idToken, true);
     firebaseUid = decodedToken.uid;
     const normalizedName = normalizeName(name);
     const mobileNumber = normalizeMobileNumber(mobile_number);
@@ -81,7 +81,7 @@ export async function POST(req: Request) {
         });
       }
 
-      await authAdmin.deleteUser(firebaseUid);
+      await safeAuthAdmin.deleteUser(firebaseUid);
       return NextResponse.json(
         { error: 'An account with this email already exists.' },
         { status: 409 }
@@ -115,7 +115,7 @@ export async function POST(req: Request) {
   } catch (error) {
     if (firebaseUid) {
       try {
-        await authAdmin.deleteUser(firebaseUid);
+        await safeAuthAdmin.deleteUser(firebaseUid);
       } catch (cleanupError) {
         console.error('Firebase registration cleanup failed:', cleanupError);
       }

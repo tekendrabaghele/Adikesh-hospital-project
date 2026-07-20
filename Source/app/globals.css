@@ -57,36 +57,7 @@
     --radius: 0.5rem;
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      color-scheme: dark;
 
-      --background: #0a0f1e;
-      --foreground: #e2e8f0;
-
-      --primary: #34d399;
-      --primary-foreground: #020617;
-
-      --secondary: #1e293b;
-      --secondary-foreground: #e2e8f0;
-
-      --card: #111827;
-      --card-foreground: #e2e8f0;
-
-      --muted: #1e293b;
-      --muted-foreground: #94a3b8;
-
-      --accent: #064e3b;
-      --accent-foreground: #6ee7b7;
-
-      --destructive: #dc2626;
-      --destructive-foreground: #fef2f2;
-
-      --border: #1e293b;
-      --input: #1e293b;
-      --ring: #34d399;
-    }
-  }
 }
 
 @layer base {
@@ -104,7 +75,7 @@
 @layer utilities {
   /* Only use .glass on elements overlaid on photos/images */
   .glass {
-    @apply bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-white/30 dark:border-slate-700/50;
+    @apply bg-white/90 backdrop-blur-md border border-white/30;
   }
 }
 

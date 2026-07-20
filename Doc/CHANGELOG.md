@@ -18,13 +18,47 @@ All notable changes to this project are documented in this file following [Keep 
 
 ---
 
+## [2.12.0] - 2026-07-20
+### Added
+- **Resilience**: Implemented a zero-dependency, per-isolate Circuit Breaker (`lib/circuit-breaker.ts`).
+- Wrapped Turso/Prisma database connections and Firebase Auth Admin calls in the Circuit Breaker to enforce maximum concurrency limits and fast-fail on degraded network latency.
+
+## [0.9.8] — 2026-07-20
+
+### Refactored
+- **Dashboard Layout Consolidation**: Created `DashboardShell.tsx` to unify the layout UI structure (`<div container> > <Card> > <CardHeader>`). Applied this to:
+  - `Source/app/admin/dashboard/page.tsx`
+  - `Source/app/doctor/dashboard/page.tsx`
+  - `Source/app/lab/dashboard/page.tsx`
+  - `Source/app/patient/dashboard/page.tsx`
+  - `Source/app/receptionist/dashboard/page.tsx`
+- **Authentication Helper Consolidation**: Abstracted the duplicated `getUser()` and role-checking redirects into a single `requireRole(role)` function in `Source/lib/auth/server-user.ts`. This cut repetitive boilerplate from:
+  - `admin/dashboard/page.tsx`
+  - `admin/announcements/page.tsx`
+  - `admin/data/page.tsx`
+  - `doctor/dashboard/page.tsx`
+  - `lab/dashboard/page.tsx`
+  - `patient/dashboard/page.tsx`
+  - `patient/profile/page.tsx`
+  - `patient/reports/page.tsx`
+  - `receptionist/dashboard/page.tsx`
+- **HeroSearchForm UI Duplication Fix**: Consolidated the duplicate `<select>` markup in `Source/components/ui/HeroSearchForm.tsx` by using an array `.map()` to iterate over the `department` and `doctor` options, reducing the component's HTML payload size.
+
+---
+
 ## [0.9.7] — 2026-07-19
+
+### Fixed
+- **React Doctor - BaaS Authority False Positives**: Added `doctor.config.json` to exclude the `.next/**` build directory, resolving 3 false positive security warnings regarding the Firebase BaaS authority map in generated chunks.
+- **React Doctor - Static Values Render Optimization**: Hoisted 6 static variable declarations (`redirectMap`, `navItems`, `directions`, `child`, `variants`, `sizes`) across `Header.tsx`, `ScrollReveal.tsx`, `TextReveal.tsx`, `button.tsx`, and `verify-firebase/route.ts` to module scope. This prevents unnecessary memory allocations and React re-renders, adhering to `prefer-module-scope-static-value`.
+- **React Doctor - Async Defer Guard Optimization**: Restructured `getAvailableSlots` in `available-slots.ts` to place the `await getUser()` call below the synchronous early-return guard for `doctorId` and `dateStr`. This ensures failed requests don't unnecessarily block on database round-trips (`async-defer-await`).
 
 ### Added
 - **Dynamic Hero Search (Ponytail Ultra)**: Replaced the dummy search bar on the Hero Section with a functional, responsive `<form>`. The `HomePage` Server Component now fetches real `Departments` and `Doctors` directly from the Prisma database to populate the dropdowns.
 - **Native Search Redirect**: The Hero search bar now natively submits a GET request to `/book`, which automatically pre-selects the requested doctor in the `BookForm.tsx` via query parameters, entirely bypassing Javascript state management or new API routes.
 
 ### Changed
+- **Theme Standardization**: Disabled system dark mode support to enforce a consistent, default light theme across the application. Removed `@media (prefers-color-scheme: dark)` overrides in `globals.css` and stripped all `dark:` utility classes from the components.
 - **Hero Section Overhaul**: Redesigned the Hero UI to match a premium visual layout. Replaced the generic background with a clean, two-column grid. Added an isolated, high-resolution transparent doctor image on the right, decorated with floating animated medical badges (`animate-[bounce_...]`). Upgraded responsive padding to prevent text-overlapping on the search bar.
 
 ---
@@ -304,3 +338,5 @@ All notable changes to this project are documented in this file following [Keep 
 | 2.7.0 | 2026-07-19 | AIOS | Fixed linting errors and removed next-themes for pure system CSS dark mode |
 | 2.8.0 | 2026-07-19 | AIOS | Implemented Yashoda Header, mega-menus, and Hidden Staff Portal (Approach A) |
 | 2.9.0 | 2026-07-19 | AIOS | Logged React Doctor Pass (Batch 1-3), hero UI updates, and accessibility fixes |
+| 2.10.0 | 2026-07-20 | AIOS | Logged ADR-011 for Unified Role Auth and Dashboard Shell refactoring |
+| 2.11.0 | 2026-07-20 | AIOS | Logged ADR-012 for N+1 database write operations audit and YAGNI decision |

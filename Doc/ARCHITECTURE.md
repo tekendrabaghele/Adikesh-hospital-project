@@ -66,6 +66,7 @@ Refer to [SECURITY.md](./SECURITY.md) for in-depth details on authentication, JW
 ## 6. Deployment Architecture
 
 - **Hosting:** Designed for edge-network deployments (Vercel) or containerized deployment (Docker/Node.js).
+- **Resilience:** All external connections (Turso Database & Firebase Auth) are wrapped in a per-isolate, in-memory **Circuit Breaker** (`lib/circuit-breaker.ts`) to strictly enforce max concurrency limits and hard timeouts, avoiding cascading failure exhaustion during degraded network states.
 - **CI/CD:** Automated testing and deployment pipelines to be configured via GitHub Actions.
 
 ## Related Documents
@@ -83,3 +84,5 @@ Refer to [SECURITY.md](./SECURITY.md) for in-depth details on authentication, JW
 | 1.0.1 | 2026-07-08 | AIOS | Filled detailed architecture documentation |
 | 2.0.0 | 2026-07-09 | AIOS | Pivot to Firebase Email Auth. Removed mock DI layers, dead API routes, jose/bcrypt. Session now uses Firebase native session cookies. |
 | 2.1.0 | 2026-07-17 | AIOS | Added Turso cloud DB, firebase_uid, ADR-005/006 cross-references. |
+| 2.2.0 | 2026-07-20 | AIOS | Documented N+1 database write audit and zero-batch-refactoring validation. |
+| 2.3.0 | 2026-07-20 | AIOS | Added Circuit Breaker pattern wrapping Prisma DB and Firebase Auth Admin. |

@@ -4,6 +4,51 @@ import { Activity, Phone, Search, Globe, ShieldCheck, FileCheck } from 'lucide-r
 import { getUser } from '@/lib/auth/server-user';
 import { MobileNav } from './MobileNav';
 
+const navItems = [
+  {
+    label: 'About',
+    href: '/about',
+    dropdown: [
+      { label: 'Leadership Team', href: '/about/leadership' },
+      { label: 'Awards & Recognition', href: '/about/awards' },
+      { label: 'Achievements', href: '/about/achievements' },
+      { label: 'Gallery', href: '/about/gallery' },
+    ],
+  },
+  {
+    label: 'Specialities',
+    href: '/departments',
+    dropdown: [
+      { label: 'Cardiology', href: '/departments' },
+      { label: 'Neurology', href: '/departments' },
+      { label: 'Orthopedics', href: '/departments' },
+      { label: 'Oncology', href: '/departments' },
+      { label: 'Pediatrics', href: '/departments' },
+      { label: 'Gastroenterology', href: '/departments' },
+    ],
+  },
+  {
+    label: 'Patient Info',
+    href: '#',
+    dropdown: [
+      { label: 'Surgery Care', href: '/services' },
+      { label: 'Diagnostics', href: '/services' },
+      { label: 'Procedure Cost', href: '/services' },
+      { label: 'Health Infographics', href: '/services' },
+    ],
+  },
+  {
+    label: 'Doctors',
+    href: '/doctors',
+    dropdown: null,
+  },
+  {
+    label: 'Contact Us',
+    href: '/contact',
+    dropdown: null,
+  }
+];
+
 export async function Header() {
   const user = await getUser();
 
@@ -28,51 +73,6 @@ export async function Header() {
         return [];
     }
   };
-
-  const navItems = [
-    {
-      label: 'About',
-      href: '/about',
-      dropdown: [
-        { label: 'Leadership Team', href: '/about/leadership' },
-        { label: 'Awards & Recognition', href: '/about/awards' },
-        { label: 'Achievements', href: '/about/achievements' },
-        { label: 'Gallery', href: '/about/gallery' },
-      ],
-    },
-    {
-      label: 'Specialities',
-      href: '/departments',
-      dropdown: [
-        { label: 'Cardiology', href: '/departments' },
-        { label: 'Neurology', href: '/departments' },
-        { label: 'Orthopedics', href: '/departments' },
-        { label: 'Oncology', href: '/departments' },
-        { label: 'Pediatrics', href: '/departments' },
-        { label: 'Gastroenterology', href: '/departments' },
-      ],
-    },
-    {
-      label: 'Patient Info',
-      href: '#',
-      dropdown: [
-        { label: 'Surgery Care', href: '/services' },
-        { label: 'Diagnostics', href: '/services' },
-        { label: 'Procedure Cost', href: '/services' },
-        { label: 'Health Infographics', href: '/services' },
-      ],
-    },
-    {
-      label: 'Doctors',
-      href: '/doctors',
-      dropdown: null,
-    },
-    {
-      label: 'Contact Us',
-      href: '/contact',
-      dropdown: null,
-    }
-  ];
 
   return (
     <header className="w-full z-50 bg-background flex flex-col">

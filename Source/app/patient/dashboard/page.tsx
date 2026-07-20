@@ -1,18 +1,14 @@
-import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import { getUser } from '@/lib/auth/server-user';
+import { requireRole } from '@/lib/auth/server-user';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
+import { DashboardShell } from '@/components/layout/DashboardShell';
 import prisma from '@/utils/db';
 import { ClientForm } from '@/components/ClientForm';
 import { cancelAppointment } from './actions';
 
 export default async function PatientDashboardPage() {
-  const user = await getUser();
-
-  if (!user || user.role !== 'PATIENT') {
-    redirect('/login');
-  }
+  const user = await requireRole('PATIENT');
 
   // ponytail: simplest fetch for dashboard data
   const [appointments, reports] = await Promise.all([
@@ -34,17 +30,10 @@ export default async function PatientDashboardPage() {
   ]);
 
   return (
-    <div className="container mx-auto p-8">
-      <Card className="max-w-4xl mx-auto mt-8">
-        <CardHeader>
-          <CardTitle className="text-3xl text-primary">
-            Welcome, {user.name}
-          </CardTitle>
-          <p className="text-muted-foreground">
-            {user.hospital?.name || 'Adikesh Hospital'} - Patient Portal
-          </p>
-        </CardHeader>
-        <CardContent className="space-y-6">
+    <DashboardShell
+      title={`Welcome, ${user.name}`}
+      subtitle={`${user.hospital?.name || 'Adikesh Hospital'} - Patient Portal`}
+    >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Card className="bg-primary/5 border-primary/20">
               <CardContent className="p-6">
@@ -138,8 +127,6 @@ export default async function PatientDashboardPage() {
               Logout
             </Button>
           </form>
-        </CardContent>
-      </Card>
-    </div>
+    </DashboardShell>
   );
 }

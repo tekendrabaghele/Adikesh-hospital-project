@@ -18,6 +18,21 @@ Testing is scoped to the Ponytail principle: one runnable check per non-trivial 
 
 ---
 
+## Static Analysis
+
+### React Doctor
+We use React Doctor for static analysis to enforce performance, correctness, and security rules across React components and server endpoints.
+
+Run the scanner:
+```bash
+npx react-doctor@latest
+```
+
+**Configuration:**
+The `doctor.config.json` file explicitly ignores the `.next/**` build directory to prevent false positive security warnings (e.g., BaaS authority map) triggered by SDK internals bundled into chunks.
+
+---
+
 ## Unit Tests
 
 ### Test File: `Source/test/security.test.mjs`
@@ -93,6 +108,32 @@ To test Vercel production variables locally:
 ```bash
 npx vercel env pull .env.vercel --environment=production
 ```
+
+---
+
+## Infrastructure & Network Testing
+
+### API & Payload Compression
+**Test Objective**: Verify payload compression (`gzip` / `br`) is active and avoid double-compression issues.
+**Methodology (Manual Test):**
+1. Spin up the Next.js production server locally (`npm run build && npm run start`).
+2. Run standard diagnostic HTTP probes against endpoints:
+   ```bash
+   curl -v -H "Accept-Encoding: gzip, deflate, br" http://localhost:3000/
+   curl -v -H "Accept-Encoding: gzip, deflate, br" http://localhost:3000/api/admin/users
+   ```
+**Findings**:
+- **Pages**: Returns `< Content-Encoding: gzip` correctly due to `next.config.ts` default `compress: true`.
+- **API Routes**: Return raw chunked payloads natively in local Node servers, confirming no app-level double-compression. 
+- **Resolution**: Because the app targets Vercel Edge Serverless, Vercel dynamically handles Brotli (`br`) and Gzip on the Edge proxy layer automatically without application-level dependencies, preserving CPU and strictly following Ponytail/YAGNI principles.
+
+### Database Bulk Writes Audit
+**Test Objective**: Detect and refactor N+1 write operations (individual `INSERT` or `UPDATE` iterations) into single batched transaction blocks to minimize database round trips and locking.
+**Methodology (Manual Code Audit):**
+- Performed exhaustive scanning via RegEx and `grep` targeting potential iterative loops (`for`, `forEach`, `Promise.all`, `map`) enveloping Prisma `.create()` or `.update()` mutations.
+**Findings**:
+- **Audit results**: Zero instances of un-batched bulk operations. The only feature operating across multiple entities simultaneously is the initialization script (`seed-admin.ts`), which properly leverages Prisma’s native, optimized `updateMany()` batched operation out-of-the-box.
+- **Resolution**: Due to strict adherence to YAGNI (You Aren't Gonna Need It) principles, no architectural transaction chunking or refactoring was applied, as the application strictly processes single-object, discrete workflows.
 
 ---
 

@@ -1,7 +1,7 @@
-import { redirect } from 'next/navigation';
-import { getUser } from '@/lib/auth/server-user';
+import { requireRole } from '@/lib/auth/server-user';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { DashboardShell } from '@/components/layout/DashboardShell';
 import prisma from '@/utils/db';
 import { CreateStaffForm } from './CreateStaffForm';
 import { ClientForm } from '@/components/ClientForm';
@@ -10,11 +10,7 @@ import { EditStaffDialog } from './EditStaffDialog';
 import Link from 'next/link';
 
 export default async function AdminDashboardPage() {
-  const user = await getUser();
-
-  if (!user || user.role !== 'ADMIN') {
-    redirect('/login');
-  }
+  const user = await requireRole('ADMIN');
 
   const startOfDay = new Date();
   startOfDay.setHours(0, 0, 0, 0);
@@ -52,15 +48,10 @@ export default async function AdminDashboardPage() {
   ]);
 
   return (
-    <div className="container mx-auto p-8 space-y-8">
-      <Card className="max-w-4xl mx-auto mt-8">
-        <CardHeader>
-          <CardTitle className="text-3xl text-primary">
-            System Administration
-          </CardTitle>
-          <p className="text-muted-foreground">Welcome, {user.name}</p>
-        </CardHeader>
-        <CardContent className="space-y-6">
+    <DashboardShell
+      title="System Administration"
+      subtitle={`Welcome, ${user.name}`}
+    >
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Card className="bg-primary/5 border-primary/20">
               <CardContent className="p-6">
@@ -92,10 +83,7 @@ export default async function AdminDashboardPage() {
               Logout
             </Button>
           </form>
-        </CardContent>
-      </Card>
-
-      <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <Card className="">
           <CardHeader>
             <CardTitle>Staff Members</CardTitle>
@@ -193,6 +181,6 @@ export default async function AdminDashboardPage() {
           </CardContent>
         </Card>
       </div>
-    </div>
+    </DashboardShell>
   );
 }

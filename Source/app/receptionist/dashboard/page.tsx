@@ -1,15 +1,14 @@
-import { redirect } from 'next/navigation';
-import { getUser } from '@/lib/auth/server-user';
+import { requireRole } from '@/lib/auth/server-user';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
+import { DashboardShell } from '@/components/layout/DashboardShell';
 import prisma from '@/utils/db';
 import { createWalkIn, cancelAppointment, confirmAppointment } from './actions';
 import { ClientForm } from '@/components/ClientForm';
 import { badge } from '@/lib/ui';
 
 export default async function ReceptionistDashboardPage() {
-  const user = await getUser();
-  if (!user || user.role !== 'RECEPTIONIST') redirect('/login');
+  const user = await requireRole('RECEPTIONIST');
 
   // ponytail: today's full queue across all doctors in this hospital
   const start = new Date(); start.setHours(0, 0, 0, 0);
@@ -30,15 +29,11 @@ export default async function ReceptionistDashboardPage() {
 
 
   return (
-    <div className="container mx-auto p-8 space-y-8">
-      <Card className="max-w-5xl mx-auto mt-8">
-        <CardHeader>
-          <CardTitle className="text-3xl text-primary">Reception Portal</CardTitle>
-          <p className="text-muted-foreground">
-            {user.name} — {user.hospital?.name || 'Adikesh Hospital'}
-          </p>
-        </CardHeader>
-        <CardContent className="space-y-8">
+    <DashboardShell
+      className="max-w-5xl"
+      title="Reception Portal"
+      subtitle={`${user.name} — ${user.hospital?.name || 'Adikesh Hospital'}`}
+    >
 
           {/* Walk-in Booking */}
           <Card className="bg-primary/5 border-primary/20">
@@ -129,8 +124,6 @@ export default async function ReceptionistDashboardPage() {
           <form action="/api/auth/logout" method="POST">
             <Button variant="destructive" type="submit">Logout</Button>
           </form>
-        </CardContent>
-      </Card>
-    </div>
+    </DashboardShell>
   );
 }

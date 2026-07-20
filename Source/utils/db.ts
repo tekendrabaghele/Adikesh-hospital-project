@@ -1,5 +1,6 @@
 import { PrismaClient } from '@prisma/client';
 import { PrismaLibSql } from '@prisma/adapter-libsql';
+import { CircuitBreaker } from '@/lib/circuit-breaker';
 
 const databaseUrl = process.env.DATABASE_URL;
 
@@ -12,8 +13,25 @@ const adapter = new PrismaLibSql({
   authToken: process.env.DATABASE_AUTH_TOKEN,
 });
 
+const dbBreaker = new CircuitBreaker('Turso-DB', {
+  failureThreshold: 5,
+  requestTimeoutMs: 8000, 
+  maxConcurrent: 50,
+});
+
 const prismaClientSingleton = () => {
-  return new PrismaClient({ adapter });
+  const baseClient = new PrismaClient({ adapter });
+  
+  // Wrap all queries in the circuit breaker
+  return baseClient.$extends({
+    query: {
+      $allModels: {
+        async $allOperations({ operation, model, args, query }) {
+          return dbBreaker.execute(() => query(args));
+        },
+      },
+    },
+  });
 };
 
 const globalForPrisma = globalThis as unknown as {

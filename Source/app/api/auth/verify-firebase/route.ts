@@ -4,6 +4,15 @@ import { cookies } from 'next/headers';
 import { isSameOrigin, requestKey, takeRateLimit } from '@/lib/security.mjs';
 import prisma from '@/utils/db';
 
+const redirectMap: Record<string, string> = {
+  ADMIN: '/admin/dashboard',
+  DOCTOR: '/doctor/dashboard',
+  RECEPTIONIST: '/receptionist/dashboard',
+  LAB_TECH: '/lab/dashboard',
+  PATIENT: '/patient/dashboard',
+};
+
+
 export async function POST(req: Request) {
   const rateLimit = takeRateLimit(`session:${requestKey(req)}`, {
     limit: 10,
@@ -97,13 +106,7 @@ export async function POST(req: Request) {
       maxAge: expiresIn / 1000,
     });
 
-    const redirectMap: Record<string, string> = {
-      ADMIN: '/admin/dashboard',
-      DOCTOR: '/doctor/dashboard',
-      RECEPTIONIST: '/receptionist/dashboard',
-      LAB_TECH: '/lab/dashboard',
-      PATIENT: '/patient/dashboard',
-    };
+
     const redirect = redirectMap[user.role] ?? '/dashboard';
 
     return NextResponse.json({ success: true, redirect });

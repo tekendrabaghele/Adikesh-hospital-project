@@ -1,5 +1,4 @@
-import { redirect } from 'next/navigation';
-import { getUser } from '@/lib/auth/server-user';
+import { requireRole } from '@/lib/auth/server-user';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -9,11 +8,7 @@ import { createAnnouncement, deleteAnnouncement } from './actions';
 import Link from 'next/link';
 
 export default async function AdminAnnouncementsPage() {
-  const user = await getUser();
-
-  if (!user || user.role !== 'ADMIN') {
-    redirect('/login');
-  }
+  const user = await requireRole('ADMIN');
 
   const announcements = await prisma.announcement.findMany({
     where: { hospital_id: user.hospital_id },

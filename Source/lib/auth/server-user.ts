@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers';
-import { authAdmin } from '@/lib/firebase/admin';
+import { redirect } from 'next/navigation';
+import { safeAuthAdmin } from '@/lib/firebase/admin';
 import prisma from '@/utils/db';
 
 export async function getUser() {
@@ -7,7 +8,7 @@ export async function getUser() {
   if (!sessionCookie) return null;
 
   try {
-    const decodedToken = await authAdmin.verifySessionCookie(
+    const decodedToken = await safeAuthAdmin.verifySessionCookie(
       sessionCookie,
       true
     );
@@ -20,4 +21,19 @@ export async function getUser() {
     // Session cookie is invalid or expired
     return null;
   }
+}
+
+export async function requireRole(allowedRoles: string | string[]) {
+  const user = await getUser();
+  
+  if (!user) {
+    redirect('/login');
+  }
+
+  const roles = Array.isArray(allowedRoles) ? allowedRoles : [allowedRoles];
+  if (!roles.includes(user.role)) {
+    redirect('/login'); // or '/unauthorized'
+  }
+
+  return user;
 }

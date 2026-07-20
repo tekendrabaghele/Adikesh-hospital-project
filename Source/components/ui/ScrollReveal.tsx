@@ -11,16 +11,16 @@ interface ScrollRevealProps {
   direction?: "up" | "down" | "left" | "right";
 }
 
+const directions = {
+  up: { y: 40, x: 0 },
+  down: { y: -40, x: 0 },
+  left: { x: 40, y: 0 },
+  right: { x: -40, y: 0 },
+};
+
 export function ScrollReveal({ children, className, delay = 0, direction = "up" }: ScrollRevealProps) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  const directions = {
-    up: { y: 40, x: 0 },
-    down: { y: -40, x: 0 },
-    left: { x: 40, y: 0 },
-    right: { x: -40, y: 0 },
-  };
 
   return (
     <motion.div

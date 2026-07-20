@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { ShinyButton } from '@/components/ui/ShinyButton';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { TextReveal } from '@/components/ui/TextReveal';
+import { HeroSearchForm } from '@/components/ui/HeroSearchForm';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   CalendarPlus,
@@ -47,9 +48,9 @@ export default async function HomePage() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-[#F8F9FA] dark:bg-background pt-24 pb-32">
-        {/* Background Rings */}
-        <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[800px] h-[800px] pointer-events-none opacity-20 dark:opacity-5">
+      <section className="relative overflow-hidden bg-[#F8F9FA] pt-24 pb-32">
+        {/* Abstract Background Element */}
+        <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[800px] h-[800px] pointer-events-none opacity-20">
           <div className="absolute inset-0 border-[40px] border-primary/20 rounded-full scale-75" />
           <div className="absolute inset-0 border-[40px] border-primary/10 rounded-full scale-100" />
         </div>
@@ -67,7 +68,7 @@ export default async function HomePage() {
               </ScrollReveal>
 
               <TextReveal 
-                className="text-5xl md:text-7xl font-extrabold tracking-tight text-[#0A0F2C] dark:text-foreground mb-6 leading-tight"
+                className="text-5xl md:text-7xl font-extrabold tracking-tight text-[#0A0F2C] mb-6 leading-tight"
                 segments={[
                   { text: "Your Health", className: "block mb-2" },
                   { text: "Our Priority", className: "block" }
@@ -83,29 +84,7 @@ export default async function HomePage() {
 
               {/* Search Bar */}
               <ScrollReveal delay={0.3} className="w-full">
-                <form action="/book" method="GET" className="flex flex-col md:flex-row items-stretch md:items-center bg-white dark:bg-card rounded-3xl md:rounded-full p-2 md:pr-2 md:pl-4 shadow-xl border border-border/50 max-w-2xl w-full gap-2 md:gap-0">
-                  <div className="flex-1 flex items-center px-4 py-3 md:py-2 border-b md:border-b-0 md:border-r border-border/50 w-full relative">
-                    <select aria-label="Select Department" name="department" className="w-full bg-transparent text-sm text-muted-foreground outline-none cursor-pointer appearance-none z-10 pr-8" defaultValue="">
-                      <option value="" disabled>Select Department</option>
-                      {departments.map(dept => (
-                        <option key={dept.id} value={dept.id}>{dept.name}</option>
-                      ))}
-                    </select>
-                    <ChevronDown className="h-4 w-4 text-muted-foreground absolute right-4 pointer-events-none" />
-                  </div>
-                  <div className="flex-1 flex items-center px-4 py-3 md:py-2 w-full relative">
-                    <select aria-label="Select Doctor" name="doctor" className="w-full bg-transparent text-sm text-muted-foreground outline-none cursor-pointer appearance-none z-10 pr-8" defaultValue="">
-                      <option value="" disabled>Select Doctor</option>
-                      {doctors.map(doc => (
-                        <option key={doc.id} value={doc.id}>Dr. {doc.name}</option>
-                      ))}
-                    </select>
-                    <ChevronDown className="h-4 w-4 text-muted-foreground absolute right-4 pointer-events-none" />
-                  </div>
-                  <button type="submit" className="bg-primary hover:bg-primary/90 text-white px-8 py-3 md:py-4 rounded-2xl md:rounded-full text-sm font-semibold transition-colors w-full md:w-auto mt-2 md:mt-0 whitespace-nowrap">
-                    Find Doctors
-                  </button>
-                </form>
+                <HeroSearchForm departments={departments} doctors={doctors} />
               </ScrollReveal>
             </div>
 
@@ -121,29 +100,29 @@ export default async function HomePage() {
 
               {/* Floating Badges */}
               <div className="absolute top-1/4 left-0 z-20 animate-[bounce_4s_infinite]">
-                <div className="bg-white dark:bg-card px-4 py-2 rounded-full shadow-lg flex items-center space-x-2 border border-border/50">
+                <div className="bg-white px-4 py-2 rounded-full shadow-lg flex items-center space-x-2 border border-border/50">
                   <div className="bg-primary/10 p-1.5 rounded-full text-primary">
                     <HeartPulse className="h-4 w-4" />
                   </div>
-                  <span className="text-sm font-semibold text-[#0A0F2C] dark:text-foreground">Cardiology</span>
+                  <span className="text-sm font-semibold text-[#0A0F2C]">Cardiology</span>
                 </div>
               </div>
 
               <div className="absolute bottom-1/4 left-10 z-20 animate-[bounce_5s_infinite_reverse]">
-                <div className="bg-white dark:bg-card px-4 py-2 rounded-full shadow-lg flex items-center space-x-2 border border-border/50">
+                <div className="bg-white px-4 py-2 rounded-full shadow-lg flex items-center space-x-2 border border-border/50">
                   <div className="bg-primary/10 p-1.5 rounded-full text-primary">
                     <Brain className="h-4 w-4" />
                   </div>
-                  <span className="text-sm font-semibold text-[#0A0F2C] dark:text-foreground">Neurology</span>
+                  <span className="text-sm font-semibold text-[#0A0F2C]">Neurology</span>
                 </div>
               </div>
 
               <div className="absolute bottom-1/3 right-0 z-20 animate-[bounce_6s_infinite]">
-                <div className="bg-white dark:bg-card px-4 py-2 rounded-full shadow-lg flex items-center space-x-2 border border-border/50">
+                <div className="bg-white px-4 py-2 rounded-full shadow-lg flex items-center space-x-2 border border-border/50">
                   <div className="bg-primary/10 p-1.5 rounded-full text-primary">
                     <Bone className="h-4 w-4" />
                   </div>
-                  <span className="text-sm font-semibold text-[#0A0F2C] dark:text-foreground">Orthopedics</span>
+                  <span className="text-sm font-semibold text-[#0A0F2C]">Orthopedics</span>
                 </div>
               </div>
             </div>

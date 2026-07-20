@@ -6,10 +6,10 @@ import { parseFutureAppointment } from '@/lib/security.mjs';
 import { getUser } from '@/lib/auth/server-user';
 
 export async function getAvailableSlots(doctorId: string, dateStr: string) {
+  if (!doctorId || !dateStr) return [];
+
   // We check auth just to satisfy the linter's auth gate requirement, even though this is public
   const user = await getUser();
-  
-  if (!doctorId || !dateStr) return [];
 
   // Parse to ensure the date is valid and future
   // We use an arbitrary time like 12:00 to check if the day itself is valid/future

@@ -1,16 +1,12 @@
-import { redirect } from 'next/navigation';
-import { getUser } from '@/lib/auth/server-user';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { requireRole } from '@/lib/auth/server-user';
+import { Card, CardContent } from '@/components/ui/card';
+import { DashboardShell } from '@/components/layout/DashboardShell';
 import { Button } from '@/components/ui/button';
 import prisma from '@/utils/db';
 import { UploadReportForm } from './UploadReportForm';
 
 export default async function LabDashboardPage() {
-  const user = await getUser();
-
-  if (!user || user.role !== 'LAB_TECH') {
-    redirect('/login');
-  }
+  const user = await requireRole('LAB_TECH');
 
   const recentReports = await prisma.report.findMany({
     where: { hospital_id: user.hospital_id, uploaded_by: user.id },
@@ -20,17 +16,10 @@ export default async function LabDashboardPage() {
   });
 
   return (
-    <div className="container mx-auto p-8 space-y-8">
-      <Card className="max-w-4xl mx-auto mt-8">
-        <CardHeader>
-          <CardTitle className="text-3xl text-primary">
-            Lab Technician Dashboard
-          </CardTitle>
-          <p className="text-muted-foreground">
-            Welcome, {user.name} — {user.hospital?.name || 'Adikesh Hospital'}
-          </p>
-        </CardHeader>
-        <CardContent className="space-y-8">
+    <DashboardShell
+      title="Lab Technician Dashboard"
+      subtitle={`Welcome, ${user.name} — ${user.hospital?.name || 'Adikesh Hospital'}`}
+    >
 
           {/* Upload Report Form */}
           <Card className="bg-primary/5 border-primary/20">
@@ -80,8 +69,6 @@ export default async function LabDashboardPage() {
               Logout
             </Button>
           </form>
-        </CardContent>
-      </Card>
-    </div>
+    </DashboardShell>
   );
 }

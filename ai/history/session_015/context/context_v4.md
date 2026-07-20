@@ -1,0 +1,11 @@
+# Current Context (v4)
+- **Status:** Circuit Breaker implementation fully deployed and verified.
+- **Recent Actions:**
+  - Implemented `lib/circuit-breaker.ts`.
+  - Wrapped Prisma singleton queries with the breaker via `prisma.$extends`.
+  - Wrapped Firebase Admin SDK operations via `safeAuthAdmin`.
+  - Wrote `test-circuit.ts` verifying fast-failing and concurrency limits, then cleaned it up.
+  - Successfully built Next.js to verify types.
+  - Documented architecture changes in `ARCHITECTURE.md` and `CHANGELOG.md`.
+- **Active Files:** None actively being edited.
+- **Next Steps:** Awaiting user instruction.

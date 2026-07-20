@@ -3,7 +3,7 @@
 import prisma from '@/utils/db';
 import { getUser } from '@/lib/auth/server-user';
 import { revalidatePath } from 'next/cache';
-import { authAdmin } from '@/lib/firebase/admin';
+import { safeAuthAdmin } from '@/lib/firebase/admin';
 
 export async function removeStaff(formData: FormData) {
   try {
@@ -37,7 +37,7 @@ export async function removeStaff(formData: FormData) {
     // Delete from Firebase Auth
     if (staff.firebase_uid) {
       try {
-        await authAdmin.deleteUser(staff.firebase_uid);
+        await safeAuthAdmin.deleteUser(staff.firebase_uid);
       } catch (authError: any) {
         if (authError.code !== 'auth/user-not-found') {
           console.error('Failed to delete user from Firebase Auth:', authError);
@@ -110,7 +110,7 @@ export async function updateStaff(formData: FormData) {
         updateData.password = password;
       }
       try {
-        await authAdmin.updateUser(staff.firebase_uid, updateData);
+        await safeAuthAdmin.updateUser(staff.firebase_uid, updateData);
       } catch (authError) {
         console.error('Firebase update failed:', authError);
         throw new Error('Failed to update credentials in authentication system');

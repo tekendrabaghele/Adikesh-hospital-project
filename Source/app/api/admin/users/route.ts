@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getUser } from '@/lib/auth/server-user';
 import prisma from '@/utils/db';
-import { authAdmin } from '@/lib/firebase/admin';
+import { safeAuthAdmin } from '@/lib/firebase/admin';
 import {
   isSameOrigin,
   isStaffRole,
@@ -48,7 +48,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Invalid role selected.' }, { status: 400 });
     }
 
-    const firebaseUser = await authAdmin.createUser({
+    const firebaseUser = await safeAuthAdmin.createUser({
       email: normalizedEmail,
       password,
       displayName: normalizedName,
@@ -71,7 +71,7 @@ export async function POST(req: Request) {
   } catch (error: any) {
     if (firebaseUid) {
       try {
-        await authAdmin.deleteUser(firebaseUid);
+        await safeAuthAdmin.deleteUser(firebaseUid);
       } catch (cleanupError) {
         console.error('Firebase staff cleanup failed:', cleanupError);
       }

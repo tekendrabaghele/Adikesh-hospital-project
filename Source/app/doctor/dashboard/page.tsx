@@ -1,18 +1,14 @@
-import { redirect } from 'next/navigation';
-import { getUser } from '@/lib/auth/server-user';
+import { requireRole } from '@/lib/auth/server-user';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
+import { DashboardShell } from '@/components/layout/DashboardShell';
 import prisma from '@/utils/db';
 import { updateAppointmentStatus, addPatientNote } from './actions';
 import { ClientForm } from '@/components/ClientForm';
 import { AppointmentList } from './AppointmentList';
 
 export default async function DoctorDashboardPage() {
-  const user = await getUser();
-
-  if (!user || user.role !== 'DOCTOR') {
-    redirect('/login');
-  }
+  const user = await requireRole('DOCTOR');
 
   // ponytail: minimum logic for "today". Uses DB timezone.
   const startOfDay = new Date();
@@ -38,17 +34,10 @@ export default async function DoctorDashboardPage() {
   });
 
   return (
-    <div className="container mx-auto p-8 space-y-8">
-      <Card className="max-w-4xl mx-auto mt-8">
-        <CardHeader>
-          <CardTitle className="text-3xl text-primary">
-            Dr. {user.name}
-          </CardTitle>
-          <p className="text-muted-foreground">
-            Doctor Portal - {user.hospital?.name || 'Adikesh Hospital'}
-          </p>
-        </CardHeader>
-        <CardContent className="space-y-6">
+    <DashboardShell
+      title={`Dr. ${user.name}`}
+      subtitle={`Doctor Portal - ${user.hospital?.name || 'Adikesh Hospital'}`}
+    >
           <Card className="bg-primary/5 border-primary/20">
             <CardContent className="p-6">
               <h3 className="font-semibold text-lg mb-4">
@@ -63,8 +52,6 @@ export default async function DoctorDashboardPage() {
               Logout
             </Button>
           </form>
-        </CardContent>
-      </Card>
-    </div>
+    </DashboardShell>
   );
 }

@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { getUser } from '@/lib/auth/server-user';
+import { requireRole } from '@/lib/auth/server-user';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -9,11 +9,7 @@ import { updateProfile } from './actions';
 import Link from 'next/link';
 
 export default async function PatientProfilePage() {
-  const user = await getUser();
-
-  if (!user || user.role !== 'PATIENT') {
-    redirect('/login');
-  }
+  const user = await requireRole('PATIENT');
 
   const profile = await prisma.user.findUnique({
     where: { id: user.id },
