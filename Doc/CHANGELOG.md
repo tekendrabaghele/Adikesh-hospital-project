@@ -18,6 +18,17 @@ All notable changes to this project are documented in this file following [Keep 
 
 ---
 
+## [2.13.0] - 2026-07-21
+### Added
+- **Production Deployment**: Pushed the consolidated Next.js application to Vercel production hosting (`source-o2n727vjj-tekbug1.vercel.app`).
+- **Resilience Enhancements**: Enabled per-isolate Circuit Breakers for Turso/Prisma and Firebase Admin in production to prevent cascading failures under heavy load.
+- **Admin Patient Management**: Deployed the Admin Dashboard Patient Management List feature, providing full visibility and CRUD for patient records.
+
+### Fixed
+- **Unique Constraint Errors**: Resolved SQLite driver adapter uppercase constraint error message handling for better UX during staff creation.
+- **UI Tweaks**: Addressed hero text alignment and button text wrapping issues across multiple components.
+- **Traceability Fix**: Corrected a hardcoded artifact mapping in `scripts/ai_sync.js` to ensure clean, accurate subagent recording captures for future AI sessions.
+
 ## [2.12.0] - 2026-07-20
 ### Added
 - **Resilience**: Implemented a zero-dependency, per-isolate Circuit Breaker (`lib/circuit-breaker.ts`).
