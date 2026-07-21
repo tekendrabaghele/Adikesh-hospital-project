@@ -6,15 +6,38 @@ import prisma from '@/utils/db';
 import { updateAppointmentStatus, addPatientNote } from './actions';
 import { ClientForm } from '@/components/ClientForm';
 import { AppointmentList } from './AppointmentList';
+import { DateRangeFilter } from '@/components/DateRangeFilter';
 
-export default async function DoctorDashboardPage() {
+export default async function DoctorDashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ from?: string; to?: string }>;
+}) {
   const user = await requireRole('DOCTOR');
+  const { from, to } = await searchParams;
 
-  // ponytail: minimum logic for "today". Uses DB timezone.
-  const startOfDay = new Date();
+  // Determine date range for filtering
+  let startOfDay = new Date();
   startOfDay.setHours(0, 0, 0, 0);
-  const endOfDay = new Date();
+  
+  let endOfDay = new Date();
   endOfDay.setHours(23, 59, 59, 999);
+
+  if (from) {
+    const fromDate = new Date(from);
+    if (!isNaN(fromDate.getTime())) {
+      startOfDay = fromDate;
+      startOfDay.setHours(0, 0, 0, 0);
+    }
+  }
+
+  if (to) {
+    const toDate = new Date(to);
+    if (!isNaN(toDate.getTime())) {
+      endOfDay = toDate;
+      endOfDay.setHours(23, 59, 59, 999);
+    }
+  }
 
   const appointments = await prisma.appointment.findMany({
     where: {
@@ -38,10 +61,14 @@ export default async function DoctorDashboardPage() {
       title={`Dr. ${user.name}`}
       subtitle={`Doctor Portal - ${user.hospital?.name || 'Adikesh Hospital'}`}
     >
+          <div className="mb-6">
+            <DateRangeFilter />
+          </div>
+
           <Card className="bg-primary/5 border-primary/20">
             <CardContent className="p-6">
               <h3 className="font-semibold text-lg mb-4">
-                Today&apos;s Patients
+                {from || to ? 'Filtered Patients' : "Today's Patients"}
               </h3>
               <AppointmentList appointments={appointments} />
             </CardContent>

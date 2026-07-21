@@ -1,0 +1,5 @@
+- [x] Update `ClientForm.tsx` (if needed) for error propagation
+- [x] Doctor Dashboard: Implement Optimistic UI in `AppointmentList.tsx`
+- [x] Receptionist Dashboard: Extract `ReceptionistQueue.tsx` and implement Optimistic UI
+- [x] Patient Dashboard: Extract `PatientAppointments.tsx` and implement Optimistic UI
+- [x] Manual Verification and testing

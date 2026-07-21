@@ -133,3 +133,76 @@ export async function updateStaff(formData: FormData) {
   }
 }
 
+export async function updatePatient(formData: FormData) {
+  try {
+    const admin = await getUser();
+    if (!admin || admin.role !== 'ADMIN') {
+      throw new Error('Unauthorized');
+    }
+
+    const patientId = formData.get('patient_id') as string;
+    const name = formData.get('name') as string;
+    const mobile = formData.get('mobile_number') as string;
+
+    if (!patientId || !name || !mobile) {
+      throw new Error('Missing required fields');
+    }
+
+    const patient = await prisma.user.findUnique({
+      where: { id: patientId },
+    });
+
+    if (!patient || patient.hospital_id !== admin.hospital_id || patient.role !== 'PATIENT') {
+      throw new Error('Unauthorized or invalid patient');
+    }
+
+    // Update Firebase Auth if they exist there
+    if (patient.firebase_uid) {
+      try {
+        await safeAuthAdmin.updateUser(patient.firebase_uid, { displayName: name });
+      } catch (authError) {
+        console.error('Firebase update failed:', authError);
+      }
+    }
+
+    // Update Database
+    await prisma.user.update({
+      where: { id: patientId },
+      data: {
+        name,
+        mobile_number: mobile,
+      },
+    });
+
+    revalidatePath('/admin/dashboard');
+  } catch (error: any) {
+    throw new Error(error.message || 'Failed to update patient details');
+  }
+}
+
+export async function searchPatientsAction(query: string) {
+  try {
+    const admin = await getUser();
+    if (!admin || admin.role !== 'ADMIN') return [];
+
+    if (!query || query.trim().length === 0) return [];
+
+    const patients = await prisma.user.findMany({
+      where: {
+        hospital_id: admin.hospital_id,
+        role: 'PATIENT',
+        OR: [
+          { name: { contains: query } },
+          { mobile_number: { contains: query } },
+        ]
+      },
+      take: 20,
+    });
+
+    return patients;
+  } catch (error) {
+    console.error('Failed to search patients:', error);
+    return [];
+  }
+}
+

@@ -69,6 +69,7 @@ npx ts-node --esm scripts/seed-admin.ts
 ```bash
 cd Source && npm run build
 # Expect: ✓ Compiled successfully — 0 errors
+# Expect: SSG pages (○) generated for /, /doctors, /departments, /services, /announcements
 ```
 
 ### 5. Unit Tests
@@ -147,3 +148,4 @@ Database rollback: Turso supports point-in-time restore. Use `turso db restore <
 |---------|------|---------|---------| 
 | 1.0.0 | 2026-07-08 | Tekendra Baghele | Initial Draft |
 | 2.0.0 | 2026-07-17 | AIOS | Filled full deployment guide: Vercel, Turso, env vars, CI/CD, rollback. |
+| 2.1.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Added SSG expected output to Build Verification checklist. |

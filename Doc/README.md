@@ -88,3 +88,4 @@ All core documentation is maintained in the `Doc/` directory as the single sourc
 |---------|------|--------|---------|
 | 1.0.0 | 2026-07-07 | Tekendra Baghele | Initial Draft |
 | 2.0.0 | 2026-07-17 | AIOS | Filled all placeholder sections with real project state. |
+| 2.1.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Dashboard polish, SSG generation, and Global search. |

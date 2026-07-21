@@ -130,6 +130,27 @@ This file records every significant architectural or technology decision made du
 - **Decision:** Confirmed there are zero instances of this anti-pattern in the codebase. All existing database writes are for discrete, single-object lifecycles. Bulk-update logic (like `seed-admin.ts`) already leverages Prisma's native `updateMany` batching. No refactoring or transaction chunking was implemented.
 - **Rationale:** Under the "Ponytail / YAGNI" methodology, we do not implement architectural abstractions (like chunked transaction wrappers) for bulk-imports until a bulk-import feature actually exists.
 
+## ADR-013 — Optimistic UI for High-Frequency Dashboard Actions
+- **Date:** 2026-07-21
+- **Status:** Accepted
+- **Context:** Key dashboard interactions (like changing appointment status, canceling appointments, or confirming walk-ins) were blocked by server responses before updating the UI, leading to sluggish user experience.
+- **Decision:** Extract list views in `Doctor`, `Receptionist`, and `Patient` dashboards into Client Components and leverage React 19's `useOptimistic` hook paired with server actions.
+- **Rationale:** Optimistic UI provides instant visual feedback, making the application feel premium and highly responsive. By integrating tightly with React's transition system via `ClientForm`, failures gracefully roll back the optimistic state without complex manual state management or extra roundtrips.
+
+## ADR-014 — SSG Caching and Client-Side Hydration for Public Pages
+- **Date:** 2026-07-21
+- **Status:** Accepted
+- **Context:** The public landing pages (`/`, `/doctors`, etc.) were being dynamically rendered on every request because the root `Header` read a session cookie (`cookies()`) to check for an authenticated user.
+- **Decision:** Extracted the authentication check into a Client Component (`AuthNav.tsx`) that hydrates after the page loads. Added `export const revalidate = 3600` and `unstable_cache` with locale-aware keys to the public pages.
+- **Rationale:** Moving the auth check out of the server rendering path allows Next.js to fully statically generate (SSG) the public pages, drastically reducing server load and improving Time-To-First-Byte (TTFB) while still providing personalized UI through client-side hydration.
+
+## ADR-015 — Unified Global Search API and Modal
+- **Date:** 2026-07-21
+- **Status:** Accepted
+- **Context:** We needed a way for patients to rapidly discover Doctors, Departments, and Services from anywhere on the site, mimicking top-tier enterprise hospital UX (like Yashoda Hospitals).
+- **Decision:** Implemented a `/api/search` route that uses `fuse.js` to perform fuzzy matching across `User` (DOCTOR), `Department`, and `Service` models. The entire catalog is cached on the server via `unstable_cache` (revalidated hourly). Created a `GlobalSearch` client component overlay that debounces input and queries this API in real-time, matching queries as short as 1 character.
+- **Rationale:** Relying on strict database exact-match queries (`LIKE` or `contains`) leads to poor UX when users misspell words or omit hyphens (e.g., "xray" vs "x-ray"). By pulling the entire catalog into memory via `unstable_cache`, `fuse.js` can perform lightning-fast fuzzy matching without incurring a database hit on every keystroke.
+
 ## Related Documents
 
 - [README.md](./README.md)
@@ -148,3 +169,6 @@ This file records every significant architectural or technology decision made du
 | 2.4.0 | 2026-07-19 | AIOS | Added ADR-009 and ADR-010 for React Doctor optimizations and false-positive mitigations |
 | 2.5.0 | 2026-07-20 | AIOS | Added ADR-011 for Unified Role Auth and Dashboard Shell refactoring |
 | 2.6.0 | 2026-07-20 | AIOS | Added ADR-012 documenting N+1 database writes audit |
+| 2.7.0 | 2026-07-21 | AIOS | Added ADR-013 documenting Optimistic UI implementation |
+| 2.8.0 | 2026-07-21 | AIOS | Added ADR-014 documenting SSG Caching and Client-Side Hydration |
+| 2.9.0 | 2026-07-21 | AIOS | Added ADR-015 documenting Unified Global Search |

@@ -149,3 +149,4 @@ npx vercel env pull .env.vercel --environment=production
 |---------|------|---------|---------| 
 | 1.0.0 | 2026-07-08 | Tekendra Baghele | Initial Draft |
 | 2.0.0 | 2026-07-17 | AIOS | Filled full testing strategy. 3 passing unit tests. Integration test matrix for all roles. |
+| 2.1.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Dashboard polish and SSG generation. |

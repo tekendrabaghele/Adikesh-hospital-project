@@ -4,18 +4,27 @@ import { Activity } from "lucide-react";
 import prisma from "@/utils/db";
 import { Button } from "@/components/ui/button";
 import Link from 'next/link';
+import { unstable_cache } from "next/cache";
 
 export const metadata: Metadata = {
   title: "Services & Pricing | Adikesh Multispeciality Hospital",
   description: "Comprehensive medical services and transparent pricing.",
 };
 
-export const revalidate = 60;
+export const revalidate = 3600;
+
+const getCachedServices = unstable_cache(
+  async () => {
+    return prisma.service.findMany({
+      orderBy: { name: 'asc' },
+    });
+  },
+  ['services-page', 'en'],
+  { revalidate: 3600 }
+);
 
 export default async function ServicesPage() {
-  const services = await prisma.service.findMany({
-    orderBy: { name: 'asc' },
-  });
+  const services = await getCachedServices();
 
   return (
     <div className="container mx-auto px-4 py-24">

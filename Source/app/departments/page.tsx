@@ -2,18 +2,27 @@ import { Metadata } from "next";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Stethoscope } from "lucide-react";
 import prisma from "@/utils/db";
+import { unstable_cache } from "next/cache";
 
 export const metadata: Metadata = {
   title: "Departments | Adikesh Multispeciality Hospital",
   description: "Explore our centers of excellence.",
 };
 
-export const revalidate = 60; // Revalidate every minute
+export const revalidate = 3600; // Revalidate every hour
+
+const getCachedDepartments = unstable_cache(
+  async () => {
+    return prisma.department.findMany({
+      orderBy: { name: 'asc' },
+    });
+  },
+  ['departments-page', 'en'],
+  { revalidate: 3600 }
+);
 
 export default async function DepartmentsPage() {
-  const departments = await prisma.department.findMany({
-    orderBy: { name: 'asc' },
-  });
+  const departments = await getCachedDepartments();
 
   return (
     <div className="container mx-auto px-4 py-24">

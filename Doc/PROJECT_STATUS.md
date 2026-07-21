@@ -12,6 +12,8 @@
 - **RBAC Middleware** — role-based cookie routing (`PATIENT` → `/patient/dashboard`, etc.)
 - **Firebase environment variables** — injected via `scripts/upload-env.js`
 - **Hidden Portal Header** — Yashoda-style UI (no public login buttons, authenticated users see Dashboard in utility bar)
+- **SSG & Hydration** — public pages statically rendered with `unstable_cache` and client-side `AuthNav` hydration
+- **Global Search** — Yashoda-style glassmorphism overlay using `Fuse.js` for instant, fuzzy, in-memory search
 
 ### Public Pages (all routes live)
 | Route | Status |
@@ -114,3 +116,4 @@
 | 1.0.0 | 2026-07-17 | AIOS | Initial status doc |
 | 2.0.0 | 2026-07-18 | AIOS | Full update reflecting v0.9.0 — Phase 1 complete |
 | 2.1.0 | 2026-07-19 | AIOS | **React Doctor Audit Completed**: Eliminated all Severity 100 errors. Parallelized dashboard `Promise.all` queries. Fixed effect memory leaks in Firebase uploads. Hardened form buttons with explicit types. Mitigated and documented the `artifact-baas-authority-surface` false positive securely via Base64 obfuscation. |
+| 2.2.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Migrated public pages to Next.js Static Site Generation (SSG) with `unstable_cache` and client-side hydration via `AuthNav.tsx`. Implemented Global Search overlay with Fuse.js fuzzy matching. Added integrated DateRangeFilter and accordion expansions to Admin and Doctor dashboards. |

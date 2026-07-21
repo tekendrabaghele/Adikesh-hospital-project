@@ -53,6 +53,7 @@ The database design ensures scalability by implementing a multi-tenant architect
 - **Foreign Keys**: Enforced on `hospital_id` across all transactional tables.
 - **Indexes**: Composite indexes on `(hospital_id, id)` and `(hospital_id, mobile_number)` to optimize tenant-specific queries.
 - **Soft Deletes**: Use `deleted_at` timestamps instead of hard deletions for auditing purposes.
+- **Caching**: Heavy read queries on the public marketing catalog (e.g., Doctors, Departments, Services) are wrapped in Next.js `unstable_cache`. This completely mitigates N+1 reads and shields the Turso cloud database from public search traffic.
 
 ## Migrations
 
@@ -86,3 +87,4 @@ To be defined
 | 1.0.0 | 2026-07-07 | Tekendra Baghele | Initial Draft |
 | 1.1.0 | 2026-07-08 | Tekendra Baghele | Added entity planning for Adikesh Multispeciality Hospital |
 | 2.0.0 | 2026-07-17 | AIOS | Added firebase_uid to Users, documented Turso cloud DB + Prisma db push migration strategy |
+| 2.1.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Added note about SSG caching strategy to protect DB from search traffic load. |

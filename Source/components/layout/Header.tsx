@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Activity, Phone, Search, Globe, ShieldCheck, FileCheck } from 'lucide-react';
-import { getUser } from '@/lib/auth/server-user';
+import { AuthNav } from './AuthNav';
 import { MobileNav } from './MobileNav';
+import { GlobalSearch } from './GlobalSearch';
 
 const navItems = [
   {
@@ -50,30 +51,6 @@ const navItems = [
 ];
 
 export async function Header() {
-  const user = await getUser();
-
-  const getRoleLinks = () => {
-    if (!user) return [];
-    switch (user.role) {
-      case 'PATIENT':
-        return [
-          { href: '/patient/dashboard', label: 'Dashboard' },
-          { href: '/book', label: 'Book Appointment' },
-          { href: '/patient/reports', label: 'My Reports' },
-        ];
-      case 'DOCTOR':
-        return [{ href: '/doctor/dashboard', label: 'Dashboard' }];
-      case 'RECEPTIONIST':
-        return [{ href: '/receptionist/dashboard', label: 'Dashboard' }];
-      case 'LAB_TECH':
-        return [{ href: '/lab/dashboard', label: 'Dashboard' }];
-      case 'ADMIN':
-        return [{ href: '/admin/dashboard', label: 'Dashboard' }];
-      default:
-        return [];
-    }
-  };
-
   return (
     <header className="w-full z-50 bg-background flex flex-col">
       {/* Top Utility Bar */}
@@ -113,19 +90,8 @@ export async function Header() {
               </a>
             </div>
             
-            {/* Approach A: Authenticated Users escape hatch */}
-            {user && (
-              <div className="flex items-center space-x-3 pl-4 border-l border-white/20">
-                <Link href={getRoleLinks()[0]?.href || '/'} className="text-primary hover:text-white transition">
-                  Dashboard
-                </Link>
-                <form action="/api/auth/logout" method="POST" className="m-0">
-                  <button type="submit" className="text-destructive hover:text-red-400 transition">
-                    Logout
-                  </button>
-                </form>
-              </div>
-            )}
+            {/* Approach A: Authenticated Users escape hatch (Hydrated Client Side) */}
+            <AuthNav />
           </div>
         </div>
       </div>
@@ -190,9 +156,7 @@ export async function Header() {
 
           {/* Right Action Icons & Mobile Toggle */}
           <div className="flex items-center space-x-2 md:space-x-4">
-            <button type="button" aria-label="Search" className="p-2 text-foreground/70 hover:text-primary transition bg-accent/50 rounded-full hover:bg-accent">
-              <Search className="w-5 h-5" />
-            </button>
+            <GlobalSearch />
             
             <Link
               href="/book"

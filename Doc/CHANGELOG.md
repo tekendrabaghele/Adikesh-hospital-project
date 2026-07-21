@@ -18,6 +18,24 @@ All notable changes to this project are documented in this file following [Keep 
 
 ---
 
+## [2.15.0] - 2026-07-21
+### Added
+- **Global Header Search**: Implemented a full-screen, real-time search overlay in the header. The search queries Doctors, Specialities (Departments), and Services simultaneously using a debounced API (`/api/search`). Matches the Yashoda Hospitals user experience.
+- **Fuzzy Search Integration**: Replaced exact-match Prisma queries with in-memory `fuse.js` fuzzy search. The entire hospital catalog is cached using `unstable_cache`, allowing instant, zero-database-hit searches that tolerate typos (e.g., "xray" matches "x-ray") and respond to single-character inputs.
+- **Full Route Cache (Static Rendering)**: Converted all high-traffic public pages (`/`, `/doctors`, `/departments`, `/services`, `/announcements`) from dynamic to static (SSG). 
+- **Client-Side Auth Hydration**: Extracted the dynamic `cookies()` auth check from the root `<Header />` into a new `<AuthNav />` client component. The header now instantly loads from the Next.js cache and hydrates the dashboard escape hatch gracefully on the client.
+- **Incremental Static Regeneration**: Wrapped live Prisma database calls (such as doctors and announcements) in `unstable_cache` with locale-aware cache keys (`['doctors-page', 'en']`) and enabled `export const revalidate = 3600` for background 1-hour regeneration.
+
+## [2.14.0] - 2026-07-21
+### Added
+- **Optimistic UI Updates**: Replaced blocking form submissions with React 19's `useOptimistic` hook for high-frequency dashboard actions.
+  - **Doctor Dashboard**: Changing appointment status and adding patient notes now instantly update the UI.
+  - **Receptionist Dashboard**: Extracted queue into `ReceptionistQueue` client component; walk-in confirmations and cancellations are now instantly visible.
+  - **Patient Dashboard**: Extracted upcoming appointments into `PatientAppointments` client component; canceling an appointment instantly removes it from the UI.
+  - **ClientForm Enhancement**: Added a `disableOnSubmit` prop to `<ClientForm>` (default true). For optimistic forms, setting this to `false` prevents the UI from greying out and feeling unresponsive during background network transitions.
+
+---
+
 ## [2.13.0] - 2026-07-21
 ### Added
 - **Production Deployment**: Pushed the consolidated Next.js application to Vercel production hosting (`source-o2n727vjj-tekbug1.vercel.app`).
@@ -351,3 +369,7 @@ All notable changes to this project are documented in this file following [Keep 
 | 2.9.0 | 2026-07-19 | AIOS | Logged React Doctor Pass (Batch 1-3), hero UI updates, and accessibility fixes |
 | 2.10.0 | 2026-07-20 | AIOS | Logged ADR-011 for Unified Role Auth and Dashboard Shell refactoring |
 | 2.11.0 | 2026-07-20 | AIOS | Logged ADR-012 for N+1 database write operations audit and YAGNI decision |
+| 2.12.0 | 2026-07-20 | AIOS | Implemented Circuit Breaker for Turso and Firebase |
+| 2.13.0 | 2026-07-21 | AIOS | Pushed production deployment to Vercel and fixed constraint errors |
+| 2.14.0 | 2026-07-21 | AIOS | Implemented Optimistic UI updates using useOptimistic hook across dashboards |
+| 2.15.0 | 2026-07-21 | AIOS | Implemented SSG Caching with Client-Side Hydration for public routes |

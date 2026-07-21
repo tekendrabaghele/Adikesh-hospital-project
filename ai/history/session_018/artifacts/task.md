@@ -1,0 +1,11 @@
+- `[ ]` 1. Create `DateRangeFilter.tsx` shared client component
+- `[ ]` 2. Update `doctor/dashboard/page.tsx` to handle `?from` & `?to` search parameters and pass them to `DateRangeFilter`.
+- `[ ]` 3. Refactor `AppointmentList.tsx` (Doctor):
+    - Add `mobile_number`.
+    - Create a unified "Expand Details" pane with Chevron icon.
+- `[ ]` 4. Update `admin/dashboard/page.tsx` to handle `?from` & `?to` for filtering Patients and Appointments.
+- `[ ]` 5. Create `AdminPatientList.tsx` (Admin):
+    - Implement same "Expand Details" pane.
+    - Include Edit Contact Info form and Remove button.
+- `[ ]` 6. Verify Dashboard layouts.
+- `[ ]` 7. Create `walkthrough.md`.

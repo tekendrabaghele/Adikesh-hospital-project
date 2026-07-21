@@ -23,8 +23,30 @@ import {
   Users,
   ChevronDown,
 } from 'lucide-react';
-import { sectionHero, sectionAlt, iconBox, iconBoxSm, cardHover, cardDept, heading2, subtext, imageGradient } from '@/lib/ui';
+import { iconBoxSm, sectionAlt } from '@/lib/ui';
 import prisma from "@/utils/db";
+import { unstable_cache } from 'next/cache';
+
+export const revalidate = 3600;
+
+const getCachedHospitalData = unstable_cache(
+  async () => {
+    const hospital = await prisma.hospital.findFirst();
+    const doctors = hospital ? await prisma.user.findMany({
+      where: { role: "DOCTOR", hospital_id: hospital.id, status: "ACTIVE" },
+      select: { id: true, name: true }
+    }) : [];
+    
+    const departments = hospital ? await prisma.department.findMany({
+      where: { hospital_id: hospital.id },
+      select: { id: true, name: true }
+    }) : [];
+    
+    return { hospital, doctors, departments };
+  },
+  ['home-data', 'en'],
+  { revalidate: 3600 }
+);
 
 export const metadata: Metadata = {
   title: 'Adikesh Multispeciality Hospital | Expert Care',
@@ -33,17 +55,7 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  // ponytail ultra: grab live data directly in the server component, no API boilerplate
-  const hospital = await prisma.hospital.findFirst();
-  const doctors = hospital ? await prisma.user.findMany({
-    where: { role: "DOCTOR", hospital_id: hospital.id, status: "ACTIVE" },
-    select: { id: true, name: true }
-  }) : [];
-  
-  const departments = hospital ? await prisma.department.findMany({
-    where: { hospital_id: hospital.id },
-    select: { id: true, name: true }
-  }) : [];
+  const { doctors, departments } = await getCachedHospitalData();
 
   return (
     <div className="flex flex-col min-h-screen">

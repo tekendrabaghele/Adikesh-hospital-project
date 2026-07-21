@@ -1,0 +1,12 @@
+- `[x]` Create `/api/auth/me/route.ts`
+- `[x]` Create `AuthNav.tsx` client component
+- `[x]` Update `Header.tsx` to remove server-side auth checking and mount `AuthNav`
+- `[x]` Add `revalidate` and `unstable_cache` to public pages:
+  - `[x]` `app/page.tsx`
+  - `[x]` `app/doctors/page.tsx`
+  - `[x]` `app/announcements/page.tsx`
+  - `[x]` `app/departments/page.tsx`
+  - `[x]` `app/services/page.tsx`
+- `[x]` Build and verify Next.js outputs `○` (Static) for public pages
+- `[x]` Update Documentation (CHANGELOG.md, DECISIONS.md)
+- `[x]` Create Walkthrough artifact

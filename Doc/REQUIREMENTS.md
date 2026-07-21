@@ -40,8 +40,8 @@ This document details the functional and non-functional requirements for the Adi
 ## 3. Non-Functional Requirements
 
 ### 3.1 Performance
-- **NFR-1:** The website and patient portal shall load in under 2 seconds on a standard 4G connection.
-- **NFR-2:** API responses must be returned within 200ms.
+- **NFR-1:** The website and patient portal shall load in under 2 seconds on a standard 4G connection. Public marketing pages (`/`, `/doctors`) must be Statically Site Generated (SSG) to ensure instant initial load.
+- **NFR-2:** API responses must be returned within 200ms. High-frequency public reads (like Search) should bypass the database and operate in-memory where possible.
 
 ### 3.2 Scalability
 - **NFR-3:** The platform must support up to 1,000 concurrent users (patients/staff).
@@ -78,3 +78,4 @@ This document details the functional and non-functional requirements for the Adi
 | 1.0.2 | 2026-07-15 | AIOS | Updated NFR-7/8 to Firebase auth |
 | 1.1.0 | 2026-07-17 | AIOS | FR-1 updated: WhatsApp OTP replaced by Firebase Email/Password (ADR-003) |
 | 1.1.1 | 2026-07-18 | AIOS | FR-1 updated: Magic Links replaced by Google OAuth for Patients (ADR-007) |
+| 1.1.2 | 2026-07-21 | AIOS | **Session 018 Updates**: Updated NFR-1 and NFR-2 to enforce SSG and in-memory caching for public performance. |

@@ -153,3 +153,4 @@ The platform is divided into a public-facing website for general hospital inform
 | 1.0.0 | 2026-07-08 | Tekendra Baghele | Initial Draft |
 | 1.0.1 | 2026-07-08 | AIOS | Filled project overview details |
 | 2.0.0 | 2026-07-17 | AIOS | Updated auth method, tech stack, production URL to reflect current live state |
+| 2.1.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Global Search overlay (Fuse.js), SSG caching with client hydration, and Admin/Doctor Dashboard UX enhancements (DateRangeFilter, accordion details). |

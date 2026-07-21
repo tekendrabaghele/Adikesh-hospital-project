@@ -92,13 +92,13 @@ Complete UI/UX blueprint and navigation architecture for the Adikesh Multispecia
 - **Modals**: Used for quick actions (e.g., booking confirmation, uploading reports, quick view).
 - **Alerts**: In-page contextual messages for important information.
 - **Toasts**: Non-blocking notifications for success/error feedback (e.g., "Report Uploaded").
-- **Search**: Global search in header and context-specific search within tables.
+- **Search**: Global search in header triggers a full-screen, Yashoda-style glassmorphism overlay using `Fuse.js` for instant, fuzzy categorised results (Doctors, Specialities, Procedures). Context-specific search within tables.
 
 ## Design Tokens & Centralization
 
 To ensure perfect Light/Dark mode transitions and maintain a consistent aesthetic, all colors and common container classes are centralized in `lib/ui.ts`. 
 - **Colors**: Never use hardcoded colors (e.g., `text-green-500`, `bg-slate-50`). Always use theme-aware tokens: `primary`, `secondary`, `destructive`, `muted`, `accent`, `background`, `foreground`, `card`, `border`.
-- **Glass Effect**: The `glass` class (`backdrop-blur`) is strictly reserved for elements that overlay rich photography (e.g., hero banners). It must never be used on standard cards or forms, which use solid `bg-card` to prevent muddy contrast issues in varying themes.
+- **Glass Effect**: The `glass` class (`backdrop-blur`) is strictly reserved for elements that overlay rich photography (e.g., hero banners) or the **Global Search Overlay**. It must never be used on standard cards or forms, which use solid `bg-card` to prevent muddy contrast issues in varying themes.
 
 ## Animations & Interactions
 
@@ -113,10 +113,16 @@ We use `framer-motion` for standardized, reusable animations across the site to 
 - **`<ShinyButton>`**: A wrapper around the standard `<Button>` that adds an animated sweeping gradient shine on hover.
   - **Props**: Inherits standard ButtonProps.
   - **Usage**: Reserved for the most important primary CTAs (e.g., "Book Appointment") to draw the user's eye.
+- **Dashboard Accordions**: Lists of entities (Patients, Appointments) utilize smooth slide-down accordion panes to reveal dense details inline, avoiding jarring page navigations.
+- **Unified Filtering**: Dashboard controls consolidate complex tools into single visual entities (e.g., merging the Fast Search bar with a toggleable Date Range Filter dropdown) to maximize screen real estate and reduce cognitive load.
+
+- **Optimistic UI Updates**: 
+  - High-frequency dashboard interactions (such as changing an appointment status, canceling an appointment, or checking in a walk-in) must never show a blocking loading state that prevents immediate visual feedback.
+  - Instead, use React's `useOptimistic` hook paired with server actions to instantly update the UI (e.g., immediately swapping a status badge) while the request resolves in the background. Forms triggering these actions must pass `disableOnSubmit={false}` to `<ClientForm>` so the UI does not aggressively dim or disable itself during the optimistic phase.
 
 ## System States
 
-- **Empty States**: Friendly graphics and actionable text when a table or list has no data (e.g., "No appointments today").
+- **Empty States**: Friendly graphics and actionable text when a table or list has no data (e.g., "No appointments today", "Search for a patient").
 - **Loading States**: Skeleton screens and spinners during data fetching.
 - **Error Pages**: Custom 404 (Not Found), 403 (Forbidden), and 500 (Server Error) pages matching the hospital branding.
 - **Success Screens**: Full-page or modal confirmations after critical actions like booking an appointment or registering a patient.
@@ -153,3 +159,5 @@ We use `framer-motion` for standardized, reusable animations across the site to 
 | 2.1.0 | 2026-07-18 | AIOS | Added Design Tokens & Centralization rules after completing full UI audit. |
 | 2.8.0 | 2026-07-19 | AIOS | Added Hero Section aesthetic overhaul, interactive search form, and floating badge animations. |
 | 2.9.0 | 2026-07-19 | AIOS | **UI Overhaul & Accessibility Updates:**<br/>- **Hero UI:** Replaced small/pixelated dummy doctor images with a high-resolution, single-focus hero layout, significantly increasing enterprise aesthetics. Standardized primary branding text to "Adikesh Multispeciality Hospital" using the `text-primary` token. Fixed mobile responsive flexbox alignments for buttons and dropdowns.<br/>- **Dynamic Booking Pre-fill:** The "Book Appointment" search CTA now dynamically redirects to `/book?doctor_id=[ID]` to seamlessly pre-fill the selected doctor rather than dumping users on a blank form.<br/>- **Accessibility:** Added `@media (prefers-reduced-motion: reduce)` to globally disable `framer-motion` and CSS transitions for vestibular safety. Audited and injected missing `aria-label` tags and semantic `<label htmlFor>` mappings across all interactive forms (Profile, Contact, Verify, Register) to ensure complete WCAG Screen Reader compliance. |
+| 2.10.0 | 2026-07-21 | AIOS | Added **Optimistic UI Updates** interaction guidelines enforcing `useOptimistic` for high-frequency dashboard mutations. |
+| 2.11.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Added Global Search overlay specs (glassmorphism + Fuse.js fuzzy matching). Added guidelines for unified dashboard filtering (toggleable dropdown DateRangeFilter) and accordion patient/appointment details panes. |

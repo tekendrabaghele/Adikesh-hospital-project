@@ -160,7 +160,7 @@ This document serves as the comprehensive feature specification for the Adikesh 
 
 | Feature Name | Description | User Roles | Priority | Dependencies | Future Expansion Notes |
 |---|---|---|---|---|---|
-| **Global Search** | Header search bar to find patients, doctors, or reports quickly. | Authenticated | Must Have | Database Indexes | AI-powered semantic search. |
+| **Global Search** | Header search bar to find patients, doctors, or reports quickly. Instant, fuzzy matching via Fuse.js. | Authenticated | Must Have | DB Indexes, Fuse.js | AI-powered semantic search. |
 
 ---
 
@@ -168,7 +168,7 @@ This document serves as the comprehensive feature specification for the Adikesh 
 
 | Feature Name | Description | User Roles | Priority | Dependencies | Future Expansion Notes |
 |---|---|---|---|---|---|
-| **Data Grid Filtering** | Ability to filter tables by date, status, department, etc. | Authenticated | Must Have | UI Components | Save custom filter presets per user. |
+| **Data Grid Filtering** | Ability to filter tables by date, status, department, etc. Toggleable dropdown integration with Fast Search (Unified header). | Authenticated | Must Have | UI Components | Save custom filter presets per user. |
 
 ---
 
@@ -250,3 +250,4 @@ This document serves as the comprehensive feature specification for the Adikesh 
 |---------|------|--------|---------|
 | 1.0.0 | 2026-07-08 | Tekendra Baghele | Initial Draft |
 | 2.0.0 | 2026-07-17 | AIOS | Fixed placeholder dates. Updated Auth feature to reflect Firebase Email/Password (ADR-003). Added implementation status column. |
+| 2.1.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Updated Global Search to include Fuse.js fuzzy matching. Updated Filters to describe the new Unified Header integration. |

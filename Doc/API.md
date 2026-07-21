@@ -31,10 +31,14 @@ The API will be built using Next.js Route Handlers. It follows RESTful principle
 - `GET /api/v1/hospitals/:id/doctors` - List doctors and their profiles.
 - `GET /api/v1/hospitals/:id/announcements` - Fetch latest announcements.
 
+### Public Endpoints (No Auth Required) — ✅ Implemented
+- `GET /api/search` — Performs an in-memory fuzzy search via Fuse.js over a server-cached catalog of Doctors, Departments, and Services.
+
 ### Authentication Endpoints — ✅ Implemented
 - `POST /api/auth/register` — Creates a Prisma user record after Firebase registration. Body: `{ firebase_uid, email, name, mobile_number, role, hospital_id }`.
 - `POST /api/auth/verify-firebase` — Verifies Firebase ID token, creates session cookie, sets `role` cookie. Body: `{ idToken, email }`.
 - `POST /api/auth/logout` — Clears the `session` and `role` cookies.
+- `GET /api/auth/me` — Fetches current session/user state for safe client-side hydration of static pages.
 
 ### Admin Endpoints — ✅ Implemented
 - `GET /api/admin/users` — List all users (requires ADMIN role).
@@ -74,3 +78,4 @@ The API will be built using Next.js Route Handlers. It follows RESTful principle
 | 1.1.0 | 2026-07-08 | AIOS | Added API planning for Adikesh Multispeciality Hospital |
 | 2.0.0 | 2026-07-09 | AIOS | Replaced stale OTP/JWT auth endpoints with current Firebase routes |
 | 2.1.0 | 2026-07-17 | AIOS | Added Admin endpoints. Marked implemented vs planned endpoints. Updated Last Updated. |
+| 2.2.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Added `/api/search` and `/api/auth/me`. |

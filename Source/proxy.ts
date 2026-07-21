@@ -18,6 +18,7 @@ const publicAuthRoutes = new Set([
   '/api/auth/register',
   '/api/auth/verify-firebase',
   '/api/test-compression',
+  '/api/search',
 ]);
 const dashboardByRole: Record<string, string> = {
   ADMIN: '/admin/dashboard',

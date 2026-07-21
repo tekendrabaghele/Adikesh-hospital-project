@@ -1,16 +1,27 @@
 import { Metadata } from "next";
 import prisma from "@/utils/db";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { unstable_cache } from "next/cache";
 
 export const metadata: Metadata = {
   title: "Announcements | Adikesh Multispeciality Hospital",
   description: "Latest news, health camps, and announcements from Adikesh Hospital.",
 };
 
+export const revalidate = 3600;
+
+const getCachedAnnouncements = unstable_cache(
+  async () => {
+    return prisma.announcement.findMany({
+      orderBy: { published_date: 'desc' },
+    });
+  },
+  ['announcements-page', 'en'],
+  { revalidate: 3600 }
+);
+
 export default async function AnnouncementsPage() {
-  const announcements = await prisma.announcement.findMany({
-    orderBy: { published_date: 'desc' },
-  });
+  const announcements = await getCachedAnnouncements();
 
   return (
     <div className="container mx-auto px-4 py-24 max-w-4xl">

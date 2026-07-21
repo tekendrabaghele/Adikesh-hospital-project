@@ -1,19 +1,29 @@
 import { Metadata } from "next";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-
 import prisma from "@/utils/db";
+import { unstable_cache } from "next/cache";
 
 export const metadata: Metadata = {
   title: "Our Doctors | Adikesh Multispeciality Hospital",
   description: "Find and book appointments with top specialists.",
 };
 
+export const revalidate = 3600;
+
+const getCachedDoctors = unstable_cache(
+  async () => {
+    return prisma.user.findMany({
+      where: { role: 'DOCTOR', status: 'ACTIVE' },
+      select: { id: true, name: true, created_at: true },
+    });
+  },
+  ['doctors-page', 'en'],
+  { revalidate: 3600 }
+);
+
 export default async function DoctorsPage() {
-  const doctors = await prisma.user.findMany({
-    where: { role: 'DOCTOR', status: 'ACTIVE' },
-    select: { id: true, name: true, created_at: true },
-  });
+  const doctors = await getCachedDoctors();
 
   return (
     <div className="container mx-auto px-4 py-24">

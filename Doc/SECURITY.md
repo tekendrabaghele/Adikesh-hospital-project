@@ -367,3 +367,4 @@ This document defines the complete security architecture for the Adikesh Multisp
 | 1.0.0 | 2026-07-17 | Tekendra Baghele | Initial Draft |
 | 2.0.0 | 2026-07-17 | AIOS | Updated Sections 4,5,7 to reflect Firebase Email/Password auth (ADR-003/004). Removed stale bcrypt/jose/OTP references. |
 | 2.1.0 | 2026-07-19 | AIOS | Added Section 40 detailing React Doctor integration and BaaS artifact false positive mitigation. |
+| 2.2.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Dashboard polish and Global Search. |

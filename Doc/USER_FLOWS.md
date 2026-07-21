@@ -25,9 +25,9 @@ This document outlines the step-by-step user workflows for the Adikesh Multispec
   1. Visitor lands on the Home Page.
   2. Browses through Services, Doctors, and Facilities.
   3. Navigates to the 'Contact' or 'Book Appointment' page.
-- **Alternative Flow**: Visitor uses global search to find a specific doctor.
+- **Alternative Flow**: Visitor uses global search to find a specific doctor or service instantly. Global Search uses a glassmorphism overlay and Fuse.js for rapid in-memory fuzzy matching.
 - **Exception Flow**: Page load fails (displays 500 Error Page).
-- **Security Notes**: Rate limiting on search endpoints.
+- **Security Notes**: Search catalog is cached via `unstable_cache` preventing database DoS.
 - **Future Expansion**: AI chatbot assistance on the Home Page.
 
 ---
@@ -381,3 +381,4 @@ This document outlines the step-by-step user workflows for the Adikesh Multispec
 | 1.0.0 | 2026-07-08 | Tekendra Baghele | Initial Draft |
 | 1.0.1 | 2026-07-15 | AIOS | Added Staff Creation Workflow |
 | 2.0.0 | 2026-07-17 | AIOS | Flow 3 rewritten: WhatsApp OTP → Firebase Email/Password. Flow 11 updated for Firebase session cookie. Flow 17 updated for cookie-based logout. |
+| 2.1.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Updated Flow 1 to include the new Global Search functionality. |

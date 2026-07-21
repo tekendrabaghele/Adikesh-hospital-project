@@ -58,6 +58,8 @@ The Adikesh Multispeciality Hospital platform is built on a modern, decoupled we
 4. **Turso Cloud DB (2026-07-17):** Production database migrated from local SQLite to Turso cloud libSQL to support Vercel serverless. See `DECISIONS.md` ADR-005.
 5. **jose Downgrade Override (2026-07-17):** NPM `overrides` added to `package.json` to force `jose@^4.15.5` preventing Turbopack `ERR_REQUIRE_ESM` crash. See `DECISIONS.md` ADR-005.
 6. **Hidden Portal Architecture (2026-07-19):** Adopted "Approach A" for the Yashoda-style Header (`Header.tsx` / `MobileNav.tsx`). Public marketing UI is kept completely free of login buttons. Staff and Admins access the platform via hidden explicitly navigated routes (`/login`), which gracefully inject authenticated controls into the top utility bar. See `DECISIONS.md` ADR-008.
+7. **SSG Caching & Hydration (2026-07-21):** Public marketing pages (`/`, `/doctors`, etc) are fully generated at build-time. Auth checks in the header are deferred to a client-side component (`AuthNav.tsx`) to prevent de-optimizing the entire page to dynamic rendering. Data is cached using `unstable_cache`. See `DECISIONS.md` ADR-014.
+8. **In-Memory Fuzzy Search (2026-07-21):** The Global Search overlay (`/api/search`) caches the entire searchable catalog (Doctors, Departments, Services) via `unstable_cache` and performs rapid fuzzy string matching using `Fuse.js` entirely in memory, eliminating Turso database load during heavy public search traffic. See `DECISIONS.md` ADR-015.
 
 ## 5. Security Architecture
 
@@ -86,3 +88,4 @@ Refer to [SECURITY.md](./SECURITY.md) for in-depth details on authentication, JW
 | 2.1.0 | 2026-07-17 | AIOS | Added Turso cloud DB, firebase_uid, ADR-005/006 cross-references. |
 | 2.2.0 | 2026-07-20 | AIOS | Documented N+1 database write audit and zero-batch-refactoring validation. |
 | 2.3.0 | 2026-07-20 | AIOS | Added Circuit Breaker pattern wrapping Prisma DB and Firebase Auth Admin. |
+| 2.4.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Added SSG Caching & Hydration (ADR-014) and In-Memory Fuzzy Search (ADR-015) to Architectural Decisions. |

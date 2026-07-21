@@ -3,9 +3,9 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { DashboardShell } from '@/components/layout/DashboardShell';
 import prisma from '@/utils/db';
-import { createWalkIn, cancelAppointment, confirmAppointment } from './actions';
+import { createWalkIn } from './actions';
 import { ClientForm } from '@/components/ClientForm';
-import { badge } from '@/lib/ui';
+import { ReceptionistQueue } from './ReceptionistQueue';
 
 export default async function ReceptionistDashboardPage() {
   const user = await requireRole('RECEPTIONIST');
@@ -86,37 +86,7 @@ export default async function ReceptionistDashboardPage() {
               {queue.length === 0 ? (
                 <p className="text-sm text-muted-foreground">No appointments scheduled today.</p>
               ) : (
-                <ul className="space-y-3">
-                  {queue.map((appt: any) => (
-                    <li key={appt.id} className="flex flex-wrap justify-between items-center gap-3 border-b border-border pb-3">
-                      <div>
-                        <p className="font-medium">{appt.patient.name}
-                          <span className="text-xs text-muted-foreground ml-2">{appt.patient.mobile_number}</span>
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          Dr. {appt.doctor.name} — {new Date(appt.appointment_date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className={`${badge[appt.status] ?? 'text-xs font-medium px-2.5 py-0.5 rounded-full border border-border text-muted-foreground'}`}>
-                          {appt.status}
-                        </span>
-                        {appt.status === 'REQUESTED' && (
-                          <ClientForm action={confirmAppointment} successMessage="Appointment confirmed" resetOnSuccess={false}>
-                            <input type="hidden" name="appointment_id" value={appt.id} />
-                            <button type="submit" className="text-xs text-primary hover:underline font-medium group-disabled:opacity-50">Confirm</button>
-                          </ClientForm>
-                        )}
-                        {appt.status !== 'CANCELLED' && appt.status !== 'COMPLETED' && (
-                          <ClientForm action={cancelAppointment} successMessage="Appointment cancelled" resetOnSuccess={false}>
-                            <input type="hidden" name="appointment_id" value={appt.id} />
-                            <button type="submit" className="text-xs text-destructive hover:underline group-disabled:opacity-50">Cancel</button>
-                          </ClientForm>
-                        )}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
+                <ReceptionistQueue initialQueue={queue} />
               )}
             </CardContent>
           </Card>

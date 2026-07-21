@@ -5,24 +5,35 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import prisma from "@/utils/db";
 import { BookForm } from "./BookForm";
+import { unstable_cache } from "next/cache";
+
+const getCachedHospitalAndDoctors = unstable_cache(
+  async () => {
+    // ponytail: get the default hospital
+    const hospital = await prisma.hospital.findFirst();
+    
+    // ponytail: get all doctors for this hospital
+    const doctors = hospital ? await prisma.user.findMany({
+      where: { 
+        role: "DOCTOR",
+        hospital_id: hospital.id,
+        status: "ACTIVE"
+      },
+      select: { id: true, name: true }
+    }) : [];
+    
+    return { hospital, doctors };
+  },
+  ['booking-form-doctors'],
+  { revalidate: 3600 }
+);
 
 export default async function BookAppointmentPage(props: { searchParams?: Promise<{ success?: string, doctor?: string }> }) {
   const searchParams = await props.searchParams;
   const isSuccess = searchParams?.success === '1';
   const defaultDoctorId = searchParams?.doctor || '';
 
-  // ponytail: get the default hospital
-  const hospital = await prisma.hospital.findFirst();
-  
-  // ponytail: get all doctors for this hospital
-  const doctors = hospital ? await prisma.user.findMany({
-    where: { 
-      role: "DOCTOR",
-      hospital_id: hospital.id,
-      status: "ACTIVE"
-    },
-    select: { id: true, name: true }
-  }) : [];
+  const { doctors } = await getCachedHospitalAndDoctors();
 
   return (
     <div className="container mx-auto p-8">

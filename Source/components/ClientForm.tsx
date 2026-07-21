@@ -8,9 +8,10 @@ interface ClientFormProps extends React.FormHTMLAttributes<HTMLFormElement> {
   successMessage?: string;
   resetOnSuccess?: boolean;
   onSuccess?: () => void;
+  disableOnSubmit?: boolean;
 }
 
-export function ClientForm({ action, children, successMessage, resetOnSuccess = true, onSuccess, ...props }: ClientFormProps) {
+export function ClientForm({ action, children, successMessage, resetOnSuccess = true, onSuccess, disableOnSubmit = true, ...props }: ClientFormProps) {
   const ref = useRef<HTMLFormElement>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -39,7 +40,7 @@ export function ClientForm({ action, children, successMessage, resetOnSuccess = 
 
   return (
     <form ref={ref} onSubmit={handleSubmit} {...props}>
-      <fieldset disabled={isPending} className="contents group">
+      <fieldset disabled={disableOnSubmit ? isPending : false} className="contents group">
         {children}
       </fieldset>
     </form>

@@ -1,16 +1,32 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useOptimistic } from 'react';
 import { ClientForm } from '@/components/ClientForm';
 import { updateAppointmentStatus, addPatientNote } from './actions';
 import { Input } from '@/components/ui/input';
 import { textarea } from '@/lib/ui';
+import { Phone, ChevronDown, ChevronUp } from 'lucide-react';
 
 export function AppointmentList({ appointments }: { appointments: any[] }) {
   const [search, setSearch] = useState('');
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
-  // ponytail: client-side filter is fine here, avoid server roundtrips
-  const filtered = appointments.filter((app) =>
+  const [optimisticAppointments, addOptimisticAppointment] = useOptimistic(
+    appointments,
+    (state, update: { id: string; status?: string; note?: string }) => {
+      return state.map((app) =>
+        app.id === update.id
+          ? {
+              ...app,
+              status: update.status !== undefined ? update.status : app.status,
+              notes: update.note !== undefined ? update.note : app.notes,
+            }
+          : app
+      );
+    }
+  );
+
+  const filtered = optimisticAppointments.filter((app) =>
     app.patient.name.toLowerCase().includes(search.toLowerCase())
   );
 
@@ -29,124 +45,176 @@ export function AppointmentList({ appointments }: { appointments: any[] }) {
       {filtered.length === 0 ? (
         <p className="text-sm text-muted-foreground mb-4">
           {appointments.length === 0
-            ? 'You have no patients scheduled today.'
+            ? 'No patients found for this date range.'
             : 'No matching patients found.'}
         </p>
       ) : (
         <ul className="space-y-4">
-          {filtered.map((app: any) => (
-            <li
-              key={app.id}
-              className="border border-border rounded-lg p-4 space-y-3"
-            >
-              <div className="flex justify-between items-center">
-                <div>
-                  <p className="font-medium">{app.patient.name}</p>
-                  <p className="text-xs text-muted-foreground" suppressHydrationWarning>
-                    {new Date(app.appointment_date).toLocaleTimeString([], {
-                      hour: '2-digit',
-                      minute: '2-digit',
-                    })}
-                  </p>
-                </div>
-                <span className="text-primary text-xs border border-primary px-2 rounded-full flex items-center">
-                  {app.status}
-                </span>
-              </div>
-
-              {app.status !== 'COMPLETED' && app.status !== 'CANCELLED' && (
-                <ClientForm
-                  action={updateAppointmentStatus}
-                  successMessage="Status updated"
-                  resetOnSuccess={false}
-                  className="flex gap-2 flex-wrap"
+          {filtered.map((app: any) => {
+            const isExpanded = expandedId === app.id;
+            return (
+              <li
+                key={app.id}
+                className="border border-border rounded-xl bg-card overflow-hidden transition-all"
+              >
+                {/* Header Row */}
+                <div 
+                  className="p-4 flex flex-wrap items-center justify-between gap-4 cursor-pointer hover:bg-accent/50 transition-colors"
+                  onClick={() => setExpandedId(isExpanded ? null : app.id)}
                 >
-                  <input type="hidden" name="appointment_id" value={app.id} />
-                  {app.status === 'REQUESTED' && (
-                    <button
-                      type="submit"
-                      name="status"
-                      value="CONFIRMED"
-                      className="text-xs bg-primary/10 text-primary border border-primary/30 px-3 py-1 rounded hover:bg-primary/20 transition-colors group-disabled:opacity-50"
-                    >
-                      Confirm
+                  <div className="flex-1 min-w-[200px]">
+                    <p className="font-semibold text-lg">{app.patient.name}</p>
+                    <div className="flex items-center gap-4 text-xs text-muted-foreground mt-1">
+                      <span suppressHydrationWarning className="bg-accent px-2 py-0.5 rounded">
+                        {new Date(app.appointment_date).toLocaleTimeString([], {
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })}
+                      </span>
+                      {app.patient.mobile_number && (
+                        <span className="flex items-center gap-1">
+                          <Phone className="w-3 h-3" />
+                          {app.patient.mobile_number}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center gap-4">
+                    <span className={`text-xs px-3 py-1 rounded-full font-medium ${
+                      app.status === 'COMPLETED' ? 'bg-primary/10 text-primary border border-primary/20' : 
+                      app.status === 'CANCELLED' ? 'bg-destructive/10 text-destructive border border-destructive/20' : 
+                      'bg-accent text-foreground border border-border'
+                    }`}>
+                      {app.status}
+                    </span>
+                    <button className="text-muted-foreground hover:text-primary transition-colors p-1">
+                      {isExpanded ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
                     </button>
-                  )}
-                  <button
-                    type="submit"
-                    name="status"
-                    value="COMPLETED"
-                    className="text-xs bg-primary/10 text-primary border border-primary/30 px-3 py-1 rounded hover:bg-primary/20 transition-colors group-disabled:opacity-50"
-                  >
-                    Mark Complete
-                  </button>
-                  <button
-                    type="submit"
-                    name="status"
-                    value="CANCELLED"
-                    className="text-xs bg-destructive/10 text-destructive border border-destructive/30 px-3 py-1 rounded hover:bg-destructive/20 transition-colors group-disabled:opacity-50"
-                  >
-                    Cancel
-                  </button>
-                </ClientForm>
-              )}
+                  </div>
+                </div>
 
-              <details className="text-sm">
-                <summary className="cursor-pointer text-muted-foreground hover:text-foreground transition-colors">
-                  {app.notes ? `Edit Note for ${app.patient.name}` : `Add Note for ${app.patient.name}`}
-                </summary>
-                <ClientForm
-                  action={addPatientNote}
-                  successMessage="Note saved successfully"
-                  className="mt-2 space-y-2"
-                >
-                  <input type="hidden" name="appointment_id" value={app.id} />
-                  <textarea
-                    name="note"
-                    rows={3}
-                    required
-                    defaultValue={app.notes || ''}
-                    placeholder="Clinical notes, prescription, observations..."
-                    className={textarea}
-                  />
-                  <button
-                    type="submit"
-                    className="text-xs bg-primary text-primary-foreground px-3 py-1 rounded hover:opacity-90 transition-opacity group-disabled:opacity-50"
-                  >
-                    Save Note
-                  </button>
-                </ClientForm>
-              </details>
-
-              <details className="text-sm">
-                <summary className="cursor-pointer text-muted-foreground hover:text-foreground transition-colors">
-                  View Lab Reports ({app.patient.patient_reports?.filter((r: any) => r.report_type !== 'NOTE').length || 0})
-                </summary>
-                {app.patient.patient_reports?.filter((r: any) => r.report_type !== 'NOTE').length === 0 ? (
-                  <p className="mt-2 text-xs text-muted-foreground">
-                    No lab reports available.
-                  </p>
-                ) : (
-                  <ul className="mt-2 space-y-2 pl-2 border-l border-border">
-                    {app.patient.patient_reports?.filter((r: any) => r.report_type !== 'NOTE').map((rep: any) => (
-                      <li key={rep.id} className="text-xs">
-                        <span className="font-medium">{rep.report_type}</span> —{' '}
-                        {new Date(rep.created_at).toLocaleDateString()}
-                        <a
-                          href={rep.file_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="ml-2 text-primary hover:underline"
+                {/* Expanded Details Pane */}
+                {isExpanded && (
+                  <div className="p-4 border-t border-border bg-accent/20 animate-in slide-in-from-top-2 duration-200">
+                    
+                    {/* Action Buttons */}
+                    {app.status !== 'COMPLETED' && app.status !== 'CANCELLED' && (
+                      <div className="mb-6">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">Quick Actions</p>
+                        <ClientForm
+                          action={async (formData) => {
+                            const id = formData.get('appointment_id') as string;
+                            const status = formData.get('status') as string;
+                            addOptimisticAppointment({ id, status });
+                            await updateAppointmentStatus(formData);
+                          }}
+                          successMessage="Status updated"
+                          resetOnSuccess={false}
+                          disableOnSubmit={false}
+                          className="flex gap-2 flex-wrap"
                         >
-                          View File ↗
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+                          <input type="hidden" name="appointment_id" value={app.id} />
+                          {app.status === 'REQUESTED' && (
+                            <button
+                              type="submit"
+                              name="status"
+                              value="CONFIRMED"
+                              className="text-sm bg-primary text-primary-foreground px-4 py-2 rounded-md hover:bg-primary/90 transition-colors shadow-sm"
+                            >
+                              Confirm Appointment
+                            </button>
+                          )}
+                          <button
+                            type="submit"
+                            name="status"
+                            value="COMPLETED"
+                            className="text-sm bg-primary/10 text-primary border border-primary/30 px-4 py-2 rounded-md hover:bg-primary/20 transition-colors"
+                          >
+                            Mark Complete
+                          </button>
+                          <button
+                            type="submit"
+                            name="status"
+                            value="CANCELLED"
+                            className="text-sm bg-destructive/10 text-destructive border border-destructive/30 px-4 py-2 rounded-md hover:bg-destructive/20 transition-colors"
+                          >
+                            Cancel
+                          </button>
+                        </ClientForm>
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {/* Clinical Notes */}
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">Clinical Notes</p>
+                        <ClientForm
+                          action={async (formData) => {
+                            const id = formData.get('appointment_id') as string;
+                            const note = formData.get('note') as string;
+                            addOptimisticAppointment({ id, note });
+                            await addPatientNote(formData);
+                          }}
+                          successMessage="Note saved successfully"
+                          disableOnSubmit={false}
+                          className="space-y-3"
+                        >
+                          <input type="hidden" name="appointment_id" value={app.id} />
+                          <textarea
+                            name="note"
+                            rows={4}
+                            required
+                            defaultValue={app.notes || ''}
+                            placeholder="Clinical notes, prescription, observations..."
+                            className={textarea}
+                          />
+                          <button
+                            type="submit"
+                            className="text-sm bg-secondary text-secondary-foreground border border-border px-4 py-2 rounded-md hover:bg-secondary/80 transition-colors shadow-sm"
+                          >
+                            Save Note
+                          </button>
+                        </ClientForm>
+                      </div>
+
+                      {/* Lab Reports */}
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                          Lab Reports ({app.patient.patient_reports?.filter((r: any) => r.report_type !== 'NOTE').length || 0})
+                        </p>
+                        {app.patient.patient_reports?.filter((r: any) => r.report_type !== 'NOTE').length === 0 ? (
+                          <div className="border border-dashed border-border rounded-lg p-6 flex items-center justify-center text-sm text-muted-foreground bg-background">
+                            No lab reports available for this patient.
+                          </div>
+                        ) : (
+                          <ul className="space-y-2">
+                            {app.patient.patient_reports?.filter((r: any) => r.report_type !== 'NOTE').map((rep: any) => (
+                              <li key={rep.id} className="text-sm bg-background border border-border rounded-md p-3 flex justify-between items-center shadow-sm">
+                                <div>
+                                  <span className="font-semibold block">{rep.report_type}</span>
+                                  <span className="text-xs text-muted-foreground">{new Date(rep.created_at).toLocaleDateString()}</span>
+                                </div>
+                                <a
+                                  href={rep.file_url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="text-xs bg-primary/10 text-primary px-3 py-1.5 rounded hover:bg-primary/20 transition-colors font-medium"
+                                >
+                                  View File ↗
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    </div>
+                    
+                  </div>
                 )}
-              </details>
-            </li>
-          ))}
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>

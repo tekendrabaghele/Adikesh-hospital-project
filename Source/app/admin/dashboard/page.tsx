@@ -8,18 +8,45 @@ import { ClientForm } from '@/components/ClientForm';
 import { removeStaff } from './actions.server';
 import { EditStaffDialog } from './EditStaffDialog';
 import Link from 'next/link';
+import { DateRangeFilter } from '@/components/DateRangeFilter';
+import { AdminPatientList } from './AdminPatientList';
 
-export default async function AdminDashboardPage() {
+export default async function AdminDashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ from?: string; to?: string }>;
+}) {
   const user = await requireRole('ADMIN');
+  const { from, to } = await searchParams;
 
-  const startOfDay = new Date();
+  let startOfDay = new Date();
   startOfDay.setHours(0, 0, 0, 0);
-  const endOfDay = new Date();
+  let endOfDay = new Date();
   endOfDay.setHours(23, 59, 59, 999);
 
-  const [patientCount, doctorCount, appointmentCount, staff, patients] = await Promise.all([
+  if (from) {
+    const fromDate = new Date(from);
+    if (!isNaN(fromDate.getTime())) {
+      startOfDay = fromDate;
+      startOfDay.setHours(0, 0, 0, 0);
+    }
+  }
+
+  if (to) {
+    const toDate = new Date(to);
+    if (!isNaN(toDate.getTime())) {
+      endOfDay = toDate;
+      endOfDay.setHours(23, 59, 59, 999);
+    }
+  }
+
+  const [patientCount, doctorCount, appointmentCount, staff] = await Promise.all([
     prisma.user.count({
-      where: { hospital_id: user.hospital_id, role: 'PATIENT' },
+      where: { 
+        hospital_id: user.hospital_id, 
+        role: 'PATIENT',
+        created_at: { gte: startOfDay, lte: endOfDay }
+      },
     }),
     prisma.user.count({
       where: { hospital_id: user.hospital_id, role: 'DOCTOR' },
@@ -36,55 +63,60 @@ export default async function AdminDashboardPage() {
         role: { in: ['DOCTOR', 'RECEPTIONIST', 'LAB_TECH'] },
       },
       orderBy: { created_at: 'desc' },
-    }),
-    prisma.user.findMany({
+    })
+  ]);
+
+  let dateFilteredPatients: any[] = [];
+  if (from || to) {
+    dateFilteredPatients = await prisma.user.findMany({
       where: {
         hospital_id: user.hospital_id,
         role: 'PATIENT',
+        created_at: { gte: startOfDay, lte: endOfDay }
       },
       orderBy: { created_at: 'desc' },
-      take: 50, // Limit to 50 most recent patients to avoid UI clutter
-    })
-  ]);
+      take: 100,
+    });
+  }
 
   return (
     <DashboardShell
       title="System Administration"
       subtitle={`Welcome, ${user.name}`}
     >
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <Card className="bg-primary/5 border-primary/20">
-              <CardContent className="p-6">
-                <h3 className="font-semibold text-lg">Total Patients</h3>
-                <p className="text-3xl font-bold text-primary mt-2">
-                  {patientCount}
-                </p>
-              </CardContent>
-            </Card>
-            <Card className="bg-primary/5 border-primary/20">
-              <CardContent className="p-6">
-                <h3 className="font-semibold text-lg">Total Doctors</h3>
-                <p className="text-3xl font-bold text-primary mt-2">
-                  {doctorCount}
-                </p>
-              </CardContent>
-            </Card>
-            <Card className="bg-primary/5 border-primary/20">
-              <CardContent className="p-6">
-                <h3 className="font-semibold text-lg">Today&apos;s Appointments</h3>
-                {/* ponytail: revenue requires billing module (Phase 2), using real appointment count instead */}
-                <p className="text-3xl font-bold text-primary mt-2">{appointmentCount}</p>
-              </CardContent>
-            </Card>
-          </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <Card className="bg-primary/5 border-primary/20">
+          <CardContent className="p-6">
+            <h3 className="font-semibold text-lg">New Patients (Filtered)</h3>
+            <p className="text-3xl font-bold text-primary mt-2">
+              {patientCount}
+            </p>
+          </CardContent>
+        </Card>
+        <Card className="bg-primary/5 border-primary/20">
+          <CardContent className="p-6">
+            <h3 className="font-semibold text-lg">Total Doctors</h3>
+            <p className="text-3xl font-bold text-primary mt-2">
+              {doctorCount}
+            </p>
+          </CardContent>
+        </Card>
+        <Card className="bg-primary/5 border-primary/20">
+          <CardContent className="p-6">
+            <h3 className="font-semibold text-lg">Appointments (Filtered)</h3>
+            <p className="text-3xl font-bold text-primary mt-2">{appointmentCount}</p>
+          </CardContent>
+        </Card>
+      </div>
 
-          <form action="/api/auth/logout" method="POST">
-            <Button variant="destructive" type="submit">
-              Logout
-            </Button>
-          </form>
+      <form action="/api/auth/logout" method="POST" className="my-4">
+        <Button variant="destructive" type="submit">
+          Logout
+        </Button>
+      </form>
+      
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <Card className="">
+        <Card>
           <CardHeader>
             <CardTitle>Staff Members</CardTitle>
           </CardHeader>
@@ -124,7 +156,7 @@ export default async function AdminDashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="">
+        <Card>
           <CardHeader>
             <CardTitle>Create Staff</CardTitle>
           </CardHeader>
@@ -144,40 +176,13 @@ export default async function AdminDashboardPage() {
         </Link>
       </div>
 
-      <div className="max-w-4xl mx-auto mt-8">
-        <Card className="">
+      <div className="max-w-6xl mx-auto mt-8">
+        <Card>
           <CardHeader>
-            <CardTitle>Recent Patients</CardTitle>
+            <CardTitle>Patients Overview</CardTitle>
           </CardHeader>
           <CardContent>
-            {patients.length === 0 ? (
-              <p className="text-muted-foreground text-sm">
-                No patients found.
-              </p>
-            ) : (
-              <ul className="space-y-4">
-                {patients.map((p: any) => (
-                  <li
-                    key={p.id}
-                    className="flex justify-between items-center border-b pb-2"
-                  >
-                    <div>
-                      <p className="font-medium">{p.name}</p>
-                      <p className="text-xs text-muted-foreground">{p.email}</p>
-                    </div>
-                    <div className="flex items-center gap-4">
-                      <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full font-semibold">
-                        {p.mobile_number}
-                      </span>
-                      <ClientForm action={removeStaff} successMessage="Patient removed successfully!" className="flex items-center">
-                        <input type="hidden" name="staff_id" value={p.id} />
-                        <button type="submit" className="text-xs text-destructive hover:underline px-2 group-disabled:opacity-50">Remove</button>
-                      </ClientForm>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <AdminPatientList patients={dateFilteredPatients} />
           </CardContent>
         </Card>
       </div>
