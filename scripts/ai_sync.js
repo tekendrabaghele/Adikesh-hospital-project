@@ -19,10 +19,17 @@ const { execSync } = require('child_process');
 const PROJECT_ROOT  = path.join(__dirname, '..');
 const AI_HISTORY    = path.join(PROJECT_ROOT, 'ai', 'history');
 
-// Brain dir: Corrected to use current environment structure
-const BRAIN_DIR = path.join(
-  '/Users/tekendrabaghele/.gemini/antigravity-ide/brain/0afd56b1-baf3-442f-8625-739c3b856c79'
-);
+// Brain dir: Corrected to dynamically find the latest brain directory
+const BRAIN_BASE = '/Users/tekendrabaghele/.gemini/antigravity-ide/brain';
+let BRAIN_DIR = null;
+if (fs.existsSync(BRAIN_BASE)) {
+  const dirs = fs.readdirSync(BRAIN_BASE)
+    .filter(d => fs.statSync(path.join(BRAIN_BASE, d)).isDirectory())
+    .sort((a, b) => fs.statSync(path.join(BRAIN_BASE, b)).mtimeMs - fs.statSync(path.join(BRAIN_BASE, a)).mtimeMs);
+  if (dirs.length > 0) {
+    BRAIN_DIR = path.join(BRAIN_BASE, dirs[0]);
+  }
+}
 
 // ── Session discovery ─────────────────────────────────────────────────────────
 if (!fs.existsSync(AI_HISTORY)) {
@@ -64,7 +71,7 @@ try {
 const RECORDING_EXTS = new Set(['.webp', '.mp4', '.png', '.jpg']);
 
 function collectRecordings(dir, out = []) {
-  if (!fs.existsSync(dir)) return out;
+  if (!dir || !fs.existsSync(dir)) return out;
   for (const entry of fs.readdirSync(dir)) {
     const full = path.join(dir, entry);
     if (fs.statSync(full).isDirectory()) {
@@ -115,7 +122,7 @@ function copyArtifacts(dir) {
   }
 }
 
-if (fs.existsSync(BRAIN_DIR)) {
+if (BRAIN_DIR && fs.existsSync(BRAIN_DIR)) {
   copyArtifacts(BRAIN_DIR);
   console.log('[ai_sync] Brain artifacts (including scratchpads and images) synced → artifacts/');
 }
