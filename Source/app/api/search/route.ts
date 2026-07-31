@@ -9,7 +9,13 @@ const getSearchCatalog = unstable_cache(
     const [doctors, departments, services] = await Promise.all([
       prisma.user.findMany({
         where: { role: 'DOCTOR', status: 'ACTIVE' },
-        select: { id: true, name: true }
+        select: { 
+          id: true, 
+          name: true,
+          doctor_profile: {
+            select: { speciality: true, expertise: true, designation: true, image_url: true }
+          }
+        }
       }),
       prisma.department.findMany({
         select: { id: true, name: true, description: true }
@@ -44,7 +50,10 @@ export async function GET(request: Request) {
     };
 
     // Perform fuzzy search
-    const fuseDoctors = new Fuse(doctors, { ...options, keys: ['name'] });
+    const fuseDoctors = new Fuse(doctors, { 
+      ...options, 
+      keys: ['name', 'doctor_profile.speciality', 'doctor_profile.expertise'] 
+    });
     const fuseDepartments = new Fuse(departments, options);
     const fuseServices = new Fuse(services, options);
 

@@ -1,11 +1,14 @@
 'use client';
 
-import { useOptimistic } from 'react';
+import { useOptimistic, useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { ClientForm } from '@/components/ClientForm';
 import { cancelAppointment } from './actions';
 
 export function PatientAppointments({ initialAppointments }: { initialAppointments: any[] }) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
   const [optimisticAppointments, addOptimisticUpdate] = useOptimistic(
     initialAppointments,
     (state, idToCancel: string) => {
@@ -33,8 +36,14 @@ export function PatientAppointments({ initialAppointments }: { initialAppointmen
           <div className="flex justify-between items-start gap-2">
             <div>
               Dr. {app.doctor.name} -{' '}
-              {new Date(app.appointment_date).toLocaleDateString()}{' '}
-              {new Date(app.appointment_date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+              {mounted ? (
+                <>
+                  {new Date(app.appointment_date).toLocaleDateString()}{' '}
+                  {new Date(app.appointment_date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                </>
+              ) : (
+                <span className="opacity-0">00/00/0000 00:00 AM</span>
+              )}
               <span className="block mt-1 text-xs text-muted-foreground font-semibold">
                 Status: {app.status}
               </span>

@@ -1,11 +1,11 @@
 ---
 Document: USER_FLOWS.md
-Version: 2.8.0
+Version: 3.2.0
 Status: Draft
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: Today
-Last Updated: Today
+Last Updated: 2026-07-30
 Review Status: Pending
 Next Review Date: To be defined
 ---
@@ -68,9 +68,9 @@ This document outlines the step-by-step user workflows for the Adikesh Multispec
 
 ## 4. Appointment Booking
 - **Actor**: Patient or Receptionist
-- **Preconditions**: User is logged in (if Patient).
+- **Preconditions**: Patient must be logged in. Unauthenticated users are redirected to login.
 - **Main Flow**:
-  1. Select Department.
+  1. Navigate to `/book`. (If not logged in, redirects to `/login` and back).
   2. Select Doctor.
   3. View available dates and time slots.
   4. Select a time slot.
@@ -341,7 +341,7 @@ This document outlines the step-by-step user workflows for the Adikesh Multispec
 
 ---
 
-## 22. Staff Creation Workflow
+## 22. Staff Creation & Doctor Profile Management Workflow
 - **Actor**: Administrator
 - **Preconditions**: Logged in as Admin.
 - **Main Flow**:
@@ -351,7 +351,13 @@ This document outlines the step-by-step user workflows for the Adikesh Multispec
   4. Backend creates the Firebase Auth identity via Admin SDK.
   5. Backend provisions the user record in Prisma with the selected role (`DOCTOR`, `RECEPTIONIST`, `LAB_TECH`).
   6. Admin Dashboard refreshes to show the newly created staff member in the list.
-- **Alternative Flow**: N/A.
+- **Alternative Flow (Doctor Portfolio)**:
+  1. Admin navigates to `/admin/doctors` to enrich the doctor's public profile.
+  2. Admin enters shorthand text for Qualifications (e.g. `mbbs md gen`).
+  3. Admin saves the profile. The UI updates optimistically.
+  4. A background task (`processDoctorProfileInBackground`) triggers a Groq LLM prompt.
+  5. The LLM cleans up the shorthand to professional casing (e.g. `MBBS, MD (General)`).
+  6. The background task updates the database and silently purges the Next.js cache.
 - **Exception Flow**: Missing fields or duplicate email/mobile (Displays error toast/message).
 - **Security Notes**: Endpoint `/api/admin/users` strictly requires `ADMIN` role. Must use Firebase Admin SDK to prevent overwriting the Admin's own client session during creation.
 - **Future Expansion**: Auto-generate strong passwords and email them to the new staff member.
@@ -382,3 +388,6 @@ This document outlines the step-by-step user workflows for the Adikesh Multispec
 | 1.0.1 | 2026-07-15 | AIOS | Added Staff Creation Workflow |
 | 2.0.0 | 2026-07-17 | AIOS | Flow 3 rewritten: WhatsApp OTP → Firebase Email/Password. Flow 11 updated for Firebase session cookie. Flow 17 updated for cookie-based logout. |
 | 2.1.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Updated Flow 1 to include the new Global Search functionality. |
+| 3.0.0 | 2026-07-22 | AIOS | **Session 019 Updates**: Added Admin Patient Drilldown, UI Polish, and Doctor Management Flow (Groq AI). |
+| 3.1.0 | 2026-07-29 | AIOS | **Session 020-022 Updates**: ADR-017 (no external UI frameworks), Lab Dashboard two-tab redesign, Storj DCS upload UI. |
+| 3.2.0 | 2026-07-30 | AIOS | **Session 023 Updates**: Animated Logo, `app/loading.tsx` suspense boundary, staff/patient login separation, auth page redesigns with `AnimatedPatientIllustration`. |

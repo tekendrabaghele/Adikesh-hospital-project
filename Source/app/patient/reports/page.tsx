@@ -69,7 +69,7 @@ export default async function PatientReportsPage() {
                     </p>
                   </div>
                   <a
-                    href={rep.file_url}
+                    href={`/api/reports/${rep.id}/download`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-sm text-primary hover:underline font-medium"

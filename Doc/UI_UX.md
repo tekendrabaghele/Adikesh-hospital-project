@@ -1,11 +1,11 @@
 ---
 Document: UI_UX.md
-Version: 2.8.0
+Version: 2.9.0
 Status: Active
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: 2026-07-07
-Last Updated: 2026-07-19
+Last Updated: 2026-07-21
 Review Status: Reviewed
 Next Review Date: To be defined
 ---
@@ -34,7 +34,7 @@ Complete UI/UX blueprint and navigation architecture for the Adikesh Multispecia
 ### Authenticated Portals
 
 #### Patient
-- **Login**: Firebase Email/Password sign-in screen with "Forgot Password?" link (triggers Firebase `sendPasswordResetEmail()`).
+- **Login**: Redesigned two-column Patient Portal (`/login`) featuring Google/Facebook social OAuth and Firebase Email/Password sign-in, with "Forgot Password?" functionality.
 - **Dashboard**: Overview of upcoming appointments and recent reports.
 - **Profile**: Personal details and medical history.
 - **My Appointments**: Past and upcoming appointments with rescheduling options.
@@ -78,7 +78,7 @@ Complete UI/UX blueprint and navigation architecture for the Adikesh Multispecia
 - **Header (Yashoda-Style Two-Tier)**: 
   - **Top Utility Bar**: Dark background containing language toggle, hospital accreditations, and 24/7 Helpline numbers.
   - **Main Navigation Bar**: Sticky white background containing Logo, Mega-menu dropdowns (About, Specialities), and Book Appointment CTA.
-  - **Hidden Portal Logic**: The public header intentionally omits "Login" or "Register" buttons to preserve a clean marketing aesthetic (Approach A). Staff access the portal via a hidden `/login` route. For authenticated users, "Dashboard" and "Logout" buttons gracefully appear in the Top Utility Bar.
+  - **Hidden Portal Logic**: The public header intentionally omits "Login" or "Register" buttons to preserve a clean marketing aesthetic (Approach A). Patients access the portal via `/login`, whereas Staff access the portal via a dedicated hidden `/staff/login` route. For authenticated users, "Dashboard" and "Logout" buttons gracefully appear in the Top Utility Bar.
 - **Footer**: Important links, contact details, social media, emergency numbers, and legal policies.
 - **Sidebar Navigation**: Role-specific collapsible menu for authenticated dashboards (Patient, Reception, Doctor, Lab Tech, Admin).
 - **Mobile Navigation**: Hamburger menu for public site; Bottom tab bar or off-canvas menu for dashboards.
@@ -96,9 +96,10 @@ Complete UI/UX blueprint and navigation architecture for the Adikesh Multispecia
 
 ## Design Tokens & Centralization
 
-To ensure perfect Light/Dark mode transitions and maintain a consistent aesthetic, all colors and common container classes are centralized in `lib/ui.ts`. 
+To ensure perfect Light/Dark mode transitions and maintain a consistent aesthetic, all colors and common container classes are centralized in `lib/ui.ts` and `globals.css`. 
 - **Colors**: Never use hardcoded colors (e.g., `text-green-500`, `bg-slate-50`). Always use theme-aware tokens: `primary`, `secondary`, `destructive`, `muted`, `accent`, `background`, `foreground`, `card`, `border`.
 - **Glass Effect**: The `glass` class (`backdrop-blur`) is strictly reserved for elements that overlay rich photography (e.g., hero banners) or the **Global Search Overlay**. It must never be used on standard cards or forms, which use solid `bg-card` to prevent muddy contrast issues in varying themes.
+- **External UI Frameworks & SVGs**: Do not mix external design tokens (e.g., custom background colors, non-system SVGs) into the existing Shadcn architecture. External frameworks often conflict with internal CSS variables, leading to a fragmented, inconsistent "mixed" user interface. Always utilize internal Lucide React icons and existing UI library components.
 
 ## Animations & Interactions
 
@@ -119,11 +120,13 @@ We use `framer-motion` for standardized, reusable animations across the site to 
 - **Optimistic UI Updates**: 
   - High-frequency dashboard interactions (such as changing an appointment status, canceling an appointment, or checking in a walk-in) must never show a blocking loading state that prevents immediate visual feedback.
   - Instead, use React's `useOptimistic` hook paired with server actions to instantly update the UI (e.g., immediately swapping a status badge) while the request resolves in the background. Forms triggering these actions must pass `disableOnSubmit={false}` to `<ClientForm>` so the UI does not aggressively dim or disable itself during the optimistic phase.
+- **Zero-Latency Saves (Background Workers)**:
+  - Complex administrative actions (like saving a Doctor Profile that requires AI semantic processing) must return instantly to the UI. Do not block the request while the AI processes data. Use `Promise.resolve().then(...)` to run the formatting job and cache-invalidation entirely in the background.
 
 ## System States
 
 - **Empty States**: Friendly graphics and actionable text when a table or list has no data (e.g., "No appointments today", "Search for a patient").
-- **Loading States**: Skeleton screens and spinners during data fetching.
+- **Loading States**: Skeleton screens during initial data fetching, and a Global Suspense Loading overlay (`app/loading.tsx`) featuring the centralized, continuously animated `<Logo />` to elegantly mask heavy page transitions.
 - **Error Pages**: Custom 404 (Not Found), 403 (Forbidden), and 500 (Server Error) pages matching the hospital branding.
 - **Success Screens**: Full-page or modal confirmations after critical actions like booking an appointment or registering a patient.
 
@@ -158,6 +161,10 @@ We use `framer-motion` for standardized, reusable animations across the site to 
 | 2.0.0 | 2026-07-17 | AIOS | Fixed placeholder date. Updated Patient Login screen from WhatsApp OTP to Firebase Email/Password. |
 | 2.1.0 | 2026-07-18 | AIOS | Added Design Tokens & Centralization rules after completing full UI audit. |
 | 2.8.0 | 2026-07-19 | AIOS | Added Hero Section aesthetic overhaul, interactive search form, and floating badge animations. |
-| 2.9.0 | 2026-07-19 | AIOS | **UI Overhaul & Accessibility Updates:**<br/>- **Hero UI:** Replaced small/pixelated dummy doctor images with a high-resolution, single-focus hero layout, significantly increasing enterprise aesthetics. Standardized primary branding text to "Adikesh Multispeciality Hospital" using the `text-primary` token. Fixed mobile responsive flexbox alignments for buttons and dropdowns.<br/>- **Dynamic Booking Pre-fill:** The "Book Appointment" search CTA now dynamically redirects to `/book?doctor_id=[ID]` to seamlessly pre-fill the selected doctor rather than dumping users on a blank form.<br/>- **Accessibility:** Added `@media (prefers-reduced-motion: reduce)` to globally disable `framer-motion` and CSS transitions for vestibular safety. Audited and injected missing `aria-label` tags and semantic `<label htmlFor>` mappings across all interactive forms (Profile, Contact, Verify, Register) to ensure complete WCAG Screen Reader compliance. |
-| 2.10.0 | 2026-07-21 | AIOS | Added **Optimistic UI Updates** interaction guidelines enforcing `useOptimistic` for high-frequency dashboard mutations. |
-| 2.11.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Added Global Search overlay specs (glassmorphism + Fuse.js fuzzy matching). Added guidelines for unified dashboard filtering (toggleable dropdown DateRangeFilter) and accordion patient/appointment details panes. |
+| 2.9.0 | 2026-07-19 | AIOS | Hero UI overhaul, dynamic booking pre-fill, accessibility audit (WCAG screen reader compliance). |
+| 2.10.0 | 2026-07-21 | AIOS | Added Optimistic UI Updates interaction guidelines enforcing `useOptimistic`. |
+| 2.11.0 | 2026-07-21 | AIOS | **Session 018**: Global Search overlay specs, dashboard filtering, accordion details. |
+| 3.0.0 | 2026-07-22 | AIOS | **Session 019**: Admin Patient Drilldown, Doctor Management multi-tab forms, public profiles, zero-latency save constraints. |
+| 3.1.0 | 2026-07-29 | AIOS | **Session 020-022**: ADR-017 (no external UI frameworks), Lab Dashboard two-tab redesign, Storj DCS upload UI. |
+| 3.2.0 | 2026-07-30 | AIOS | **Session 023**: Animated Logo, `app/loading.tsx` suspense boundary, staff/patient login separation, auth page redesigns with `AnimatedPatientIllustration`. |
+

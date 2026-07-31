@@ -12,6 +12,7 @@ const publicRoutes = new Set([
   '/register',
   '/reset-password',
   '/services',
+  '/staff/login',
 ]);
 const publicAuthRoutes = new Set([
   '/api/auth/logout',
@@ -30,18 +31,28 @@ const dashboardByRole: Record<string, string> = {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const hasSession = !!request.cookies.get('session')?.value;
 
+  // 1. Redirect logged-in users away from auth pages
+  if (hasSession && (pathname === '/login' || pathname === '/register')) {
+    const dashboard = dashboardByRole[request.cookies.get('role')?.value ?? ''] ?? '/login';
+    return NextResponse.redirect(new URL(dashboard, request.url));
+  }
+
+  // 2. Allow access to public routes
   if (publicRoutes.has(pathname) || publicAuthRoutes.has(pathname)) {
     return NextResponse.next();
   }
 
-  if (!request.cookies.get('session')?.value) {
+  // 3. Protect all other routes (requires session)
+  if (!hasSession) {
     return NextResponse.redirect(new URL('/login', request.url));
   }
 
+  // 4. Handle generic /dashboard redirect
   if (pathname === '/dashboard') {
-    const dashboard = dashboardByRole[request.cookies.get('role')?.value ?? ''];
-    return NextResponse.redirect(new URL(dashboard ?? '/login', request.url));
+    const dashboard = dashboardByRole[request.cookies.get('role')?.value ?? ''] ?? '/login';
+    return NextResponse.redirect(new URL(dashboard, request.url));
   }
 
   return NextResponse.next();

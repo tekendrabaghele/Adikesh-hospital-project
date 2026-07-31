@@ -102,3 +102,18 @@ CREATE UNIQUE INDEX "Appointment_doctor_id_appointment_date_key" ON "Appointment
 -- CreateIndex
 CREATE UNIQUE INDEX "OtpCode_mobile_key" ON "OtpCode"("mobile");
 
+-- CreateTable
+CREATE TABLE "LabTestProfile" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "hospital_id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "code" TEXT,
+    "category" TEXT NOT NULL,
+    "essential_features" TEXT,
+    "price" REAL,
+    "turnaround_time" TEXT,
+    "is_active" BOOLEAN NOT NULL DEFAULT true,
+    "created_at" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "LabTestProfile_hospital_id_fkey" FOREIGN KEY ("hospital_id") REFERENCES "Hospital" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
+

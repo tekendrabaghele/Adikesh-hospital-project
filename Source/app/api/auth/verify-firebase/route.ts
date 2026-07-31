@@ -49,27 +49,44 @@ export async function POST(req: Request) {
       where: { firebase_uid: uid },
     });
 
-    // ponytail: auto-link patient accounts when they use magic link
-    if (!user && decodedToken.email) {
-      const existingUser = await prisma.user.findUnique({
-        where: { email: decodedToken.email },
-      });
+    // auto-link accounts when they login for the first time (e.g. Doctors created by Admin)
+    if (!user) {
+      const searchEmail = decodedToken.email;
+      const searchPhone = decodedToken.phone_number;
+
+      let existingUser = null;
       
-      if (existingUser && existingUser.role === 'PATIENT') {
+      if (searchEmail) {
+        existingUser = await prisma.user.findUnique({ where: { email: searchEmail } });
+      }
+      
+      if (!existingUser && searchPhone) {
+        existingUser = await prisma.user.findFirst({ 
+          where: { 
+            OR: [
+              { mobile_number: searchPhone },
+              { mobile_number: searchPhone.replace('+91', '') },
+              { mobile_number: searchPhone.replace('+', '') }
+            ]
+          } 
+        });
+      }
+
+      if (existingUser) {
         user = await prisma.user.update({
           where: { id: existingUser.id },
           data: { firebase_uid: uid },
         });
-      } else if (!existingUser) {
+      } else if (searchEmail) {
         // ponytail: auto-create patient on first magic link login
         const hospital = await prisma.hospital.findFirst();
         if (hospital) {
           user = await prisma.user.create({
             data: {
               firebase_uid: uid,
-              email: decodedToken.email,
-              name: decodedToken.email.split('@')[0] || 'New Patient',
-              mobile_number: '0000000000',
+              email: searchEmail,
+              name: null,
+              mobile_number: null,
               role: 'PATIENT',
               status: 'ACTIVE',
               hospital_id: hospital.id,

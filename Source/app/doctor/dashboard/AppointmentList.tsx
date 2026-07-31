@@ -196,7 +196,7 @@ export function AppointmentList({ appointments }: { appointments: any[] }) {
                                   <span className="text-xs text-muted-foreground">{new Date(rep.created_at).toLocaleDateString()}</span>
                                 </div>
                                 <a
-                                  href={rep.file_url}
+                                  href={`/api/reports/${rep.id}/download`}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="text-xs bg-primary/10 text-primary px-3 py-1.5 rounded hover:bg-primary/20 transition-colors font-medium"

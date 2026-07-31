@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import prisma from '@/utils/db';
 import { getUser } from '@/lib/auth/server-user';
+import { formatName, formatSentence } from '@/utils/formatters';
 
 export async function createDepartment(formData: FormData) {
   const user = await getUser();
@@ -21,13 +22,14 @@ export async function createDepartment(formData: FormData) {
     await prisma.department.create({
       data: {
         hospital_id: user.hospital_id,
-        name,
-        description: description || null,
+        name: formatName(name),
+        description: formatSentence(description) || null,
       },
     });
 
     revalidatePath('/admin/data');
     revalidatePath('/departments');
+    revalidatePath('/', 'layout');
   } catch (error: any) {
     console.error('Error creating department:', error);
     throw new Error(error.message || 'Failed to create department');
@@ -50,12 +52,13 @@ export async function deleteDepartment(formData: FormData) {
     await prisma.department.delete({
       where: {
         id,
-        hospital_id: user.hospital_id, // Ensure they own it
+        hospital_id: user.hospital_id,
       },
     });
 
     revalidatePath('/admin/data');
     revalidatePath('/departments');
+    revalidatePath('/', 'layout');
   } catch (error: any) {
     console.error('Error deleting department:', error);
     throw new Error(error.message || 'Failed to delete department');
@@ -85,8 +88,8 @@ export async function createService(formData: FormData) {
     await prisma.service.create({
       data: {
         hospital_id: user.hospital_id,
-        name,
-        description: description || null,
+        name: formatName(name),
+        description: formatSentence(description) || null,
         price,
       },
     });

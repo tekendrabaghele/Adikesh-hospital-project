@@ -1,11 +1,11 @@
 ---
 Document: TESTING.md
-Version: 2.8.0
+Version: 3.2.0
 Status: Active
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: 2026-07-08
-Last Updated: 2026-07-19
+Last Updated: 2026-07-30
 Review Status: Reviewed
 Next Review Date: To be defined
 ---
@@ -135,6 +135,16 @@ npx vercel env pull .env.vercel --environment=production
 - **Audit results**: Zero instances of un-batched bulk operations. The only feature operating across multiple entities simultaneously is the initialization script (`seed-admin.ts`), which properly leverages Prisma’s native, optimized `updateMany()` batched operation out-of-the-box.
 - **Resolution**: Due to strict adherence to YAGNI (You Aren't Gonna Need It) principles, no architectural transaction chunking or refactoring was applied, as the application strictly processes single-object, discrete workflows.
 
+### AI Integration Testing
+**Test Objective**: Verify that the Groq LLM (Llama-3) is responding correctly and interpreting the prompt instructions for semantic formatting.
+**Methodology (Manual Test):**
+1. Run the local tester script:
+   ```bash
+   node Source/test_groq.js
+   ```
+2. Check the output for correct capitalization and parenthesis usage (e.g. converting `mbbs ms ent` to `MBBS MS (ENT)`).
+3. If this fails, check `.env.local` for the `GROQ_API_KEY` and verify model availability.
+
 ---
 
 ## Related Documents
@@ -150,3 +160,6 @@ npx vercel env pull .env.vercel --environment=production
 | 1.0.0 | 2026-07-08 | Tekendra Baghele | Initial Draft |
 | 2.0.0 | 2026-07-17 | AIOS | Filled full testing strategy. 3 passing unit tests. Integration test matrix for all roles. |
 | 2.1.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Dashboard polish and SSG generation. |
+| 3.0.0 | 2026-07-22 | AIOS | **Session 019 Updates**: Added Admin Patient Drilldown, UI Polish, and Groq manual test script. |
+| 3.1.0 | 2026-07-29 | AIOS | **Session 020-022 Updates**: ADR-017 (no external UI frameworks), Lab Dashboard two-tab redesign, Storj DCS upload UI. |
+| 3.2.0 | 2026-07-30 | AIOS | **Session 023 Updates**: Animated Logo, `app/loading.tsx` suspense boundary, staff/patient login separation, auth page redesigns with `AnimatedPatientIllustration`. |

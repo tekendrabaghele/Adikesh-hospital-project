@@ -68,7 +68,7 @@ try {
 
 // ── 2. Subagent recordings ────────────────────────────────────────────────────
 // Only copy .webp / .mp4 / .png — skip all internal model step files
-const RECORDING_EXTS = new Set(['.webp', '.mp4', '.png', '.jpg']);
+const RECORDING_EXTS = new Set(['.webp', '.mp4']);
 
 function collectRecordings(dir, out = []) {
   if (!dir || !fs.existsSync(dir)) return out;

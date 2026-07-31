@@ -5,7 +5,15 @@ import { Search, X, User, Activity, Stethoscope, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 
 interface SearchResults {
-  doctors: { id: string; name: string }[];
+  doctors: { 
+    id: string; 
+    name: string;
+    doctor_profile?: {
+      speciality?: string;
+      designation?: string;
+      image_url?: string;
+    }
+  }[];
   departments: { id: string; name: string }[];
   services: { id: string; name: string; price: number }[];
 }
@@ -25,8 +33,10 @@ export function GlobalSearch() {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = 'unset';
-      setQuery('');
-      setResults({ doctors: [], departments: [], services: [] });
+      setTimeout(() => {
+        setQuery('');
+        setResults({ doctors: [], departments: [], services: [] });
+      }, 0);
     }
     return () => {
       document.body.style.overflow = 'unset';
@@ -45,13 +55,15 @@ export function GlobalSearch() {
   // Debounced Search
   useEffect(() => {
     if (query.trim().length < 1) {
-      setResults({ doctors: [], departments: [], services: [] });
-      setIsSearching(false);
+      setTimeout(() => {
+        setResults({ doctors: [], departments: [], services: [] });
+        setIsSearching(false);
+      }, 0);
       return;
     }
 
-    setIsSearching(true);
     const delayDebounceFn = setTimeout(async () => {
+      setIsSearching(true);
       try {
         const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
         const data = await res.json();
@@ -123,12 +135,23 @@ export function GlobalSearch() {
                         {results.doctors.map((doc) => (
                           <li key={doc.id}>
                             <Link 
-                              href={`/book?doctor=${doc.id}`}
+                              href={`/doctors/${doc.id}`}
                               onClick={() => setIsOpen(false)}
-                              className="block p-4 rounded-xl bg-background/40 backdrop-blur-md border border-border/50 hover:bg-primary hover:text-primary-foreground hover:shadow-lg transition-all group"
+                              className="flex items-center gap-4 p-4 rounded-xl bg-background/40 backdrop-blur-md border border-border/50 hover:bg-primary hover:text-primary-foreground hover:shadow-lg transition-all group"
                             >
-                              <div className="font-semibold text-lg group-hover:translate-x-2 transition-transform">Dr. {doc.name}</div>
-                              <div className="text-sm opacity-70 mt-1">Book Appointment &rarr;</div>
+                              {doc.doctor_profile?.image_url ? (
+                                <img src={doc.doctor_profile.image_url} alt={doc.name} className="w-12 h-12 rounded-full object-cover shadow-sm group-hover:border-2 group-hover:border-primary-foreground/50 transition-all" />
+                              ) : (
+                                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold group-hover:text-primary-foreground group-hover:bg-primary-foreground/20">
+                                  {doc.name.substring(0,2).toUpperCase()}
+                                </div>
+                              )}
+                              <div>
+                                <div className="font-semibold text-lg group-hover:translate-x-1 transition-transform">Dr. {doc.name}</div>
+                                <div className="text-sm opacity-80 mt-0.5">
+                                  {doc.doctor_profile?.designation || doc.doctor_profile?.speciality || 'Specialist'}
+                                </div>
+                              </div>
                             </Link>
                           </li>
                         ))}

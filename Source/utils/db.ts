@@ -1,5 +1,6 @@
 import { PrismaClient } from '@prisma/client';
 import { PrismaLibSql } from '@prisma/adapter-libsql';
+
 import { CircuitBreaker } from '@/lib/circuit-breaker';
 
 const databaseUrl = process.env.DATABASE_URL;

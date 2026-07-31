@@ -1,11 +1,11 @@
 ---
 Document: DATABASE.md
-Version: 2.8.0
+Version: 3.2.0
 Status: Active
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: 2026-07-07
-Last Updated: 2026-07-19
+Last Updated: 2026-07-30
 Review Status: Reviewed
 Next Review Date: To be defined
 ---
@@ -28,7 +28,11 @@ The database design ensures scalability by implementing a multi-tenant architect
    - `id`, `firebase_uid`, `hospital_id`, `name`, `mobile_number`, `email`, `role`, `status`
    - Unified table for Patients, Doctors, Admin, Receptionists, and Lab Techs. `role` defines permissions. `firebase_uid` links to Firebase Auth identity (added session_003).
 
-3. **Departments**
+3. **DoctorProfiles**
+   - `id`, `user_id`, `specialty`, `qualifications`, `experience_years`, `bio`, `rich_portfolio_data` (JSON)
+   - 1-to-1 extension of `Users` table specifically for storing the rich portfolio details (awards, publications, education) used in the Yashoda-style doctor profiles.
+
+4. **Departments**
    - `id`, `hospital_id`, `name`, `description`
    - e.g., Cardiology, Neurology.
 
@@ -47,6 +51,10 @@ The database design ensures scalability by implementing a multi-tenant architect
 7. **Announcements**
    - `id`, `hospital_id`, `title`, `content`, `published_date`
    - Public notices displayed on the website.
+
+8. **LabTestProfiles**
+   - `id`, `hospital_id`, `name`, `code`, `category`, `essential_features`, `price`, `turnaround_time`, `is_active`
+   - Catalog of lab test types offered by the hospital/lab, managed by Lab Technicians and Owners.
 
 ## Schema Design Strategy
 
@@ -88,3 +96,7 @@ To be defined
 | 1.1.0 | 2026-07-08 | Tekendra Baghele | Added entity planning for Adikesh Multispeciality Hospital |
 | 2.0.0 | 2026-07-17 | AIOS | Added firebase_uid to Users, documented Turso cloud DB + Prisma db push migration strategy |
 | 2.1.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Added note about SSG caching strategy to protect DB from search traffic load. |
+| 2.9.0 | 2026-07-21 | AIOS | **Session 019 Updates**: Added Admin Patient Drilldown, UI Polish (HideOnAdmin), and comprehensive Doctor Management (Rich Portfolio). |
+| 3.0.0 | 2026-07-26 | AIOS | **Session 021 Updates**: Added LabTestProfiles entity for lab test catalog management and exact patient selection support in report uploads. |
+| 3.1.0 | 2026-07-29 | AIOS | **Session 020-022 Updates**: ADR-017 (no external UI frameworks), Lab Dashboard two-tab redesign, Storj DCS upload UI. |
+| 3.2.0 | 2026-07-30 | AIOS | **Session 023 Updates**: Animated Logo, `app/loading.tsx` suspense boundary, staff/patient login separation, auth page redesigns with `AnimatedPatientIllustration`. |

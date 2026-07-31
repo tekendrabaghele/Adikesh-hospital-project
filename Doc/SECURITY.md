@@ -1,11 +1,11 @@
 ---
 Document: SECURITY.md
-Version: 2.8.0
+Version: 3.2.0
 Status: Active
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: 2026-07-17
-Last Updated: 2026-07-19
+Last Updated: 2026-07-30
 Review Status: Reviewed
 Next Review Date: To be defined
 ---
@@ -343,6 +343,13 @@ This document defines the complete security architecture for the Adikesh Multisp
   - **The False Positive**: The scanner still throws a warning because the official NPM `firebase` Client SDK *itself* hardcodes strings like `apiKey` internally within its library code. We have validated and documented this as a false positive. Because our application architecture leverages a secure, server-side Postgres/LibSQL database to store PHI—rather than using a public Firebase Firestore BaaS—there are absolutely zero sensitive collections or authority maps leaked to the client.
 - **Future Improvements**: Add rigorous GitHub Actions CI/CD gates to automatically block any Pull Requests that introduce new `react-doctor` severity 100 flags.
 
+## 41. Third-Party AI Integrations (Groq)
+- **Purpose**: To provide intelligent text formatting for medical data without compromising system latency or security.
+- **Design Decisions**: All AI processing is performed server-side via Next.js Server Actions. Keys are never exposed to the client.
+- **Security Risks**: Exposing `GROQ_API_KEY` to the client. Leaking sensitive PHI to external LLM providers.
+- **Mitigation Strategy**: The `GROQ_API_KEY` is strictly a server-side environment variable. AI formatting is only used for non-PHI data (like Doctor specializations and qualifications). No patient names, contact info, or medical reports are ever sent to Groq.
+- **Future Improvements**: Transition to self-hosted, on-premise local LLMs for processing actual PHI if required in Phase 3.
+
 ---
 
 ## Related Documents
@@ -368,3 +375,6 @@ This document defines the complete security architecture for the Adikesh Multisp
 | 2.0.0 | 2026-07-17 | AIOS | Updated Sections 4,5,7 to reflect Firebase Email/Password auth (ADR-003/004). Removed stale bcrypt/jose/OTP references. |
 | 2.1.0 | 2026-07-19 | AIOS | Added Section 40 detailing React Doctor integration and BaaS artifact false positive mitigation. |
 | 2.2.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Dashboard polish and Global Search. |
+| 3.0.0 | 2026-07-22 | AIOS | **Session 019 Updates**: Added Admin Patient Drilldown, UI Polish, and Section 41 (AI Third-Party Integrations). |
+| 3.1.0 | 2026-07-29 | AIOS | **Session 020-022 Updates**: ADR-017 (no external UI frameworks), Lab Dashboard two-tab redesign, Storj DCS upload UI. |
+| 3.2.0 | 2026-07-30 | AIOS | **Session 023 Updates**: Animated Logo, `app/loading.tsx` suspense boundary, staff/patient login separation, auth page redesigns with `AnimatedPatientIllustration`. |

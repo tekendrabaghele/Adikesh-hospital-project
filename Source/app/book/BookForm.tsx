@@ -9,10 +9,16 @@ import { Button } from '@/components/ui/button';
 
 export function BookForm({ 
   doctors, 
-  defaultDoctorId = '' 
+  defaultDoctorId = '',
+  initialName = '',
+  initialEmail = '',
+  initialMobile = ''
 }: { 
   doctors: { id: string; name: string }[];
   defaultDoctorId?: string;
+  initialName?: string;
+  initialEmail?: string;
+  initialMobile?: string;
 }) {
   const [doctorId, setDoctorId] = useState(defaultDoctorId);
   const [dateStr, setDateStr] = useState('');
@@ -50,20 +56,20 @@ export function BookForm({
     <ClientForm action={bookAppointment} successMessage="Requesting appointment..." className="space-y-4">
       <div className="space-y-2">
         <label htmlFor="name" className="text-sm font-medium">Full Name</label>
-        <input id="name" name="name" required placeholder="John Doe"
-          className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring" />
+        <input id="name" name="name" required readOnly defaultValue={initialName}
+          className="flex h-10 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring cursor-not-allowed" />
       </div>
 
       <div className="space-y-2">
         <label htmlFor="email" className="text-sm font-medium">Email Address</label>
-        <input id="email" name="email" type="email" required placeholder="john@example.com"
-          className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring" />
+        <input id="email" name="email" type="email" required readOnly defaultValue={initialEmail}
+          className="flex h-10 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring cursor-not-allowed" />
       </div>
 
       <div className="space-y-2">
         <label htmlFor="mobile" className="text-sm font-medium">Mobile Number (10 digits)</label>
-        <input id="mobile" name="mobile" type="tel" pattern="\d{10}" required placeholder="9876543210"
-          className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring" />
+        <input id="mobile" name="mobile" type="tel" pattern="\d{10}" required readOnly defaultValue={initialMobile}
+          className="flex h-10 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring cursor-not-allowed" />
       </div>
       
       <div className="space-y-2">

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ShinyButton } from '@/components/ui/ShinyButton';
+import { buttonVariants } from '@/components/ui/button';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { TextReveal } from '@/components/ui/TextReveal';
 import { HeroSearchForm } from '@/components/ui/HeroSearchForm';
@@ -96,7 +96,7 @@ export default async function HomePage() {
 
               {/* Search Bar */}
               <ScrollReveal delay={0.3} className="w-full">
-                <HeroSearchForm departments={departments} doctors={doctors} />
+                <HeroSearchForm departments={departments} doctors={doctors.map(d => ({ ...d, name: d.name || 'Unnamed Doctor' }))} />
               </ScrollReveal>
             </div>
 
@@ -111,32 +111,38 @@ export default async function HomePage() {
               </ScrollReveal>
 
               {/* Floating Badges */}
-              <div className="absolute top-1/4 left-0 z-20 animate-[bounce_4s_infinite]">
-                <div className="bg-white px-4 py-2 rounded-full shadow-lg flex items-center space-x-2 border border-border/50">
-                  <div className="bg-primary/10 p-1.5 rounded-full text-primary">
-                    <HeartPulse className="h-4 w-4" />
+              {departments[0] && (
+                <div className="absolute top-1/4 left-0 z-20 animate-[bounce_4s_infinite]">
+                  <div className="bg-white px-4 py-2 rounded-full shadow-lg flex items-center space-x-2 border border-border/50">
+                    <div className="bg-primary/10 p-1.5 rounded-full text-primary">
+                      <HeartPulse className="h-4 w-4" />
+                    </div>
+                    <span className="text-sm font-semibold text-[#0A0F2C]">{departments[0].name}</span>
                   </div>
-                  <span className="text-sm font-semibold text-[#0A0F2C]">Cardiology</span>
                 </div>
-              </div>
+              )}
 
-              <div className="absolute bottom-1/4 left-10 z-20 animate-[bounce_5s_infinite_reverse]">
-                <div className="bg-white px-4 py-2 rounded-full shadow-lg flex items-center space-x-2 border border-border/50">
-                  <div className="bg-primary/10 p-1.5 rounded-full text-primary">
-                    <Brain className="h-4 w-4" />
+              {departments[1] && (
+                <div className="absolute bottom-1/4 left-10 z-20 animate-[bounce_5s_infinite_reverse]">
+                  <div className="bg-white px-4 py-2 rounded-full shadow-lg flex items-center space-x-2 border border-border/50">
+                    <div className="bg-primary/10 p-1.5 rounded-full text-primary">
+                      <Brain className="h-4 w-4" />
+                    </div>
+                    <span className="text-sm font-semibold text-[#0A0F2C]">{departments[1].name}</span>
                   </div>
-                  <span className="text-sm font-semibold text-[#0A0F2C]">Neurology</span>
                 </div>
-              </div>
+              )}
 
-              <div className="absolute bottom-1/3 right-0 z-20 animate-[bounce_6s_infinite]">
-                <div className="bg-white px-4 py-2 rounded-full shadow-lg flex items-center space-x-2 border border-border/50">
-                  <div className="bg-primary/10 p-1.5 rounded-full text-primary">
-                    <Bone className="h-4 w-4" />
+              {departments[2] && (
+                <div className="absolute bottom-1/3 right-0 z-20 animate-[bounce_6s_infinite]">
+                  <div className="bg-white px-4 py-2 rounded-full shadow-lg flex items-center space-x-2 border border-border/50">
+                    <div className="bg-primary/10 p-1.5 rounded-full text-primary">
+                      <Bone className="h-4 w-4" />
+                    </div>
+                    <span className="text-sm font-semibold text-[#0A0F2C]">{departments[2].name}</span>
                   </div>
-                  <span className="text-sm font-semibold text-[#0A0F2C]">Orthopedics</span>
                 </div>
-              </div>
+              )}
             </div>
 
           </div>
@@ -189,71 +195,31 @@ export default async function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Dept 1 */}
-            <ScrollReveal delay={0.1}>
-              <Link href="/departments/cardiology" className="block group">
-              <Card className="h-full border-border/50 hover:border-primary/50 transition-colors bg-gradient-to-br from-background to-muted/50">
-                <CardHeader>
-                  <div className="h-12 w-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                    <HeartPulse className="h-6 w-6" />
-                  </div>
-                  <CardTitle>Cardiology</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground">
-                    Advanced heart care, diagnostics, and surgical interventions
-                    by leading cardiologists.
-                  </p>
-                </CardContent>
-              </Card>
-              </Link>
-            </ScrollReveal>
-
-            {/* Dept 2 */}
-            <ScrollReveal delay={0.2}>
-              <Link href="/departments/neurology" className="block group">
-              <Card className="h-full border-border/50 hover:border-primary/50 transition-colors bg-gradient-to-br from-background to-muted/50">
-                <CardHeader>
-                  <div className="h-12 w-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                    <Brain className="h-6 w-6" />
-                  </div>
-                  <CardTitle>Neurology</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground">
-                    Comprehensive treatment for brain, spine, and nervous system
-                    disorders.
-                  </p>
-                </CardContent>
-              </Card>
-              </Link>
-            </ScrollReveal>
-
-            {/* Dept 3 */}
-            <ScrollReveal delay={0.3}>
-              <Link href="/departments/orthopedics" className="block group">
-              <Card className="h-full border-border/50 hover:border-primary/50 transition-colors bg-gradient-to-br from-background to-muted/50">
-                <CardHeader>
-                  <div className="h-12 w-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                    <Bone className="h-6 w-6" />
-                  </div>
-                  <CardTitle>Orthopedics</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground">
-                    Expert care for joint replacements, sports injuries, and
-                    complex trauma.
-                  </p>
-                </CardContent>
-              </Card>
-              </Link>
-            </ScrollReveal>
+            {departments.slice(0, 3).map((dept, index) => (
+              <ScrollReveal delay={0.1 * (index + 1)} key={dept.id}>
+                <Link href="/departments" className="block group">
+                <Card className="h-full border-border/50 hover:border-primary/50 transition-colors bg-gradient-to-br from-background to-muted/50">
+                  <CardHeader>
+                    <div className="h-12 w-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                      <Stethoscope className="h-6 w-6" />
+                    </div>
+                    <CardTitle>{dept.name}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground">
+                      Advanced care and diagnostics by leading specialists in {dept.name}.
+                    </p>
+                  </CardContent>
+                </Card>
+                </Link>
+              </ScrollReveal>
+            ))}
           </div>
 
           <div className="mt-12 text-center">
             <Link
               href="/departments"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-10 px-8"
+              className={buttonVariants({ variant: "outline", className: "h-10 px-8" })}
             >
               View All Departments
             </Link>

@@ -19,13 +19,16 @@ model Hospital {
   appointments    Appointment[]
   reports         Report[]
   announcements   Announcement[]
+  lab_test_profiles LabTestProfile[]
 }
 
 model User {
   id            String    @id @default(uuid())
   hospital_id   String
-  name          String
-  mobile_number String
+  name          String?
+  mobile_number String?
+  gender        String?
+  age           Int?
   email         String?   @unique
   firebase_uid  String?   @unique
   role          String    // PATIENT, DOCTOR, ADMIN, RECEPTIONIST, LAB_TECH
@@ -43,6 +46,8 @@ model User {
   
   // Relations for Lab Techs
   uploaded_reports     Report[]      @relation("UploadedReports")
+
+  doctor_profile       DoctorProfile?
 
   @@unique([hospital_id, mobile_number])
 }
@@ -111,4 +116,41 @@ model OtpCode {
   code       String
   expires_at DateTime
   created_at DateTime @default(now())
+}
+
+model DoctorProfile {
+  id                       String   @id @default(uuid())
+  user_id                  String   @unique
+  designation              String?
+  qualifications           String?
+  experience_years         String?
+  speciality               String?
+  location_branch          String?
+  languages_spoken         String?
+  about_bio                String?
+  expertise                String?
+  services_offered         String?
+  professional_memberships String?
+  education_fellowships    String?
+  awards_honors            String?
+  research_publications    String?
+  image_url                String?
+  is_leadership            Boolean  @default(false)
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model LabTestProfile {
+  id                 String   @id @default(uuid())
+  hospital_id        String
+  name               String
+  code               String?
+  category           String
+  essential_features String?
+  price              Float?
+  turnaround_time    String?
+  is_active          Boolean  @default(true)
+  created_at         DateTime @default(now())
+
+  hospital           Hospital @relation(fields: [hospital_id], references: [id], onDelete: Cascade)
 }

@@ -1,5 +1,5 @@
 # Project Status — Adikesh Hospital Platform
-**Date:** 2026-07-19 | **Production:** https://source-two-gamma.vercel.app | **Version:** 0.9.6
+**Date:** 2026-07-29 | **Production:** https://source-two-gamma.vercel.app | **Version:** 1.0.0-RC
 
 ---
 
@@ -25,7 +25,8 @@
 | `/services` | ✅ Built (Dynamic) |
 | `/contact` | ✅ Built |
 | `/announcements` | ✅ Live DB — public announcements bulletin |
-| `/login` | ✅ Firebase auth working |
+| `/login` | ✅ Patient Portal: Two-column redesign with Social OAuth & Email/Password |
+| `/staff/login` | ✅ Staff Portal: Hidden dedicated route for secure internal access |
 | `/register` | ✅ Firebase + Prisma row created |
 | `/reset-password` | ✅ Firebase `sendPasswordResetEmail()` |
 
@@ -39,16 +40,18 @@
 ### Role Dashboards (All Gaps Resolved)
 | Dashboard | Built Features | Gaps |
 |---|---|---|
-| **Admin** `/admin/dashboard` | Patient count, doctor count, today's appointments (live), staff list, CreateStaffForm | None |
+| **Admin** `/admin/dashboard` | Patient count (drilldown to `/admin/patients`), doctor count (drilldown to `/admin/doctors`), today's appointments, staff list | None |
 | **Admin** `/admin/data` | Create/Delete Departments and Services | None |
 | **Admin** `/admin/announcements` | Full CRUD for announcements | None |
+| **Admin** `/admin/doctors` | Full Yashoda-style rich portfolio Doctor Management (Tabs, multi-field CRUD). Background AI Formatting via Groq | None |
+| **Admin** `/admin/patients` | Lazy-loaded hierarchical patient drilldown by doctor and dates | None |
 | **Patient** `/patient/dashboard` | Upcoming appointments (live DB), Cancel button, recent reports, Book button, Profile link | None |
 | **Patient** `/patient/profile` | Update name and mobile number | None |
 | **Patient** `/patient/reports` | View all lab reports, download/view file links | None |
 | **Book** `/book` | Doctor select (live DB), date/time picker, slot availability, rate-limited, doctor pre-select from `/doctors` | None |
 | **Doctor** `/doctor/dashboard` | Appointment list + real-time search/filter, status update, Patient Notes, View patient lab reports | None |
 | **Receptionist** `/receptionist/dashboard` | Walk-in registration form, today's queue (live DB), confirm & cancel buttons | None |
-| **Lab Tech** `/lab/dashboard` | Upload report form (by patient mobile), report type select, recent uploads list, real Firebase Storage file upload | None |
+| **Lab Tech** `/lab/dashboard` | Upload report form (by patient mobile), report type select, recent uploads list, real secure file upload via Storj DCS | None |
 
 ---
 
@@ -82,7 +85,7 @@
 ```
 [x] 1.  Patient Reports page
 [x] 2.  Receptionist Confirm button
-[x] 3.  Lab real file upload (Firebase Storage)
+[x] 3.  Lab real file upload (Storj DCS / S3)
 [x] 4.  Doctor: view patient reports
 [x] 5.  Sidebar/header nav for dashboards
 [x] 6.  Toast feedback on all forms
@@ -117,3 +120,7 @@
 | 2.0.0 | 2026-07-18 | AIOS | Full update reflecting v0.9.0 — Phase 1 complete |
 | 2.1.0 | 2026-07-19 | AIOS | **React Doctor Audit Completed**: Eliminated all Severity 100 errors. Parallelized dashboard `Promise.all` queries. Fixed effect memory leaks in Firebase uploads. Hardened form buttons with explicit types. Mitigated and documented the `artifact-baas-authority-surface` false positive securely via Base64 obfuscation. |
 | 2.2.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Migrated public pages to Next.js Static Site Generation (SSG) with `unstable_cache` and client-side hydration via `AuthNav.tsx`. Implemented Global Search overlay with Fuse.js fuzzy matching. Added integrated DateRangeFilter and accordion expansions to Admin and Doctor dashboards. |
+| 3.0.0 | 2026-07-22 | AIOS | **Session 019**: Admin Patient Drilldown, Doctor Management CRUD, Groq background AI, public doctor profiles, auth linking, speciality dropdown, data formatters. |
+| 3.1.0 | 2026-07-29 | AIOS | **Session 020-022**: Stabilized `HideOnAdmin` nav cache; ADR-017 (rejected external UI frameworks); Lab Dashboard upgrades (LabTestProfile, patient selector); Storj DCS S3 file upload migration. |
+| 3.2.0 | 2026-07-30 | AIOS | **Session 023**: Animated `<Logo />` with brand colors, `app/loading.tsx` suspense boundary, staff/patient login separation, auth page UI redesigns. |
+

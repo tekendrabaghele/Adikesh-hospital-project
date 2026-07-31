@@ -1,11 +1,11 @@
 ---
 Document: FEATURES.md
-Version: 2.8.0
+Version: 3.2.0
 Status: Active
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: 2026-07-08
-Last Updated: 2026-07-19
+Last Updated: 2026-07-30
 Review Status: Reviewed
 Next Review Date: To be defined
 ---
@@ -91,7 +91,9 @@ This document serves as the comprehensive feature specification for the Adikesh 
 | Feature Name | Description | User Roles | Priority | Dependencies | Future Expansion Notes |
 |---|---|---|---|---|---|
 | **Hospital Statistics** | High-level analytics on patient flow, revenue, and occupancy. | Admin | Must Have | DB Analytics | Advanced business intelligence dashboards. |
-| **Staff Management** | Add, edit, and remove staff members and assign roles. | Admin | Must Have | User Roles Module | Automated payroll and leave tracking. |
+| **Staff Management** | Add, edit, and remove staff members. Complete `DoctorProfile` portfolio management. | Admin | Must Have | ✅ Implemented | Automated payroll and leave tracking. |
+| **Patient Drilldown** | Hierarchical view of massive patient lists organized by doctor and date. | Admin | Must Have | ✅ Implemented | Export lists to CSV/Excel. |
+| **AI Text Formatting** | Background AI processing (Groq Llama-3) to instantly normalize medical shorthand inputs (e.g. "cardic splst" to "Cardiology Specialist"). | Admin | Must Have | ✅ Implemented | Expand semantic intelligence to automatically tag sub-specialties. |
 
 ---
 
@@ -135,7 +137,7 @@ This document serves as the comprehensive feature specification for the Adikesh 
 
 | Feature Name | Description | User Roles | Priority | Dependencies | Future Expansion Notes |
 |---|---|---|---|---|---|
-| **Online Booking** | Patients can search for doctors and book available slots. | Patient, Public | Must Have | DB: Appointments | Payment gateway integration for consultation fees. |
+| **Online Booking** | Patients can search for doctors and book available slots. | Patient | Must Have | DB: Appointments | Payment gateway integration for consultation fees. |
 | **Reschedule/Cancel Flow** | Interface to modify bookings with automated notifications. | Patient, Recep.| Must Have | Notifications | Automated waitlist management. |
 
 ---
@@ -251,3 +253,6 @@ This document serves as the comprehensive feature specification for the Adikesh 
 | 1.0.0 | 2026-07-08 | Tekendra Baghele | Initial Draft |
 | 2.0.0 | 2026-07-17 | AIOS | Fixed placeholder dates. Updated Auth feature to reflect Firebase Email/Password (ADR-003). Added implementation status column. |
 | 2.1.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Updated Global Search to include Fuse.js fuzzy matching. Updated Filters to describe the new Unified Header integration. |
+| 3.0.0 | 2026-07-22 | AIOS | **Session 019 Updates**: Added Admin Patient Drilldown, UI Polish, and AI Text Formatting (Groq). |
+| 3.1.0 | 2026-07-29 | AIOS | **Session 020-022 Updates**: ADR-017 (no external UI frameworks), Lab Dashboard two-tab redesign, Storj DCS upload UI. |
+| 3.2.0 | 2026-07-30 | AIOS | **Session 023 Updates**: Animated Logo, `app/loading.tsx` suspense boundary, staff/patient login separation, auth page redesigns with `AnimatedPatientIllustration`. |

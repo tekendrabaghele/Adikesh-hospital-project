@@ -1,11 +1,11 @@
 ---
 Document: ARCHITECTURE.md
-Version: 2.8.0
+Version: 3.2.0
 Status: Active Development
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: 2026-07-08
-Last Updated: 2026-07-19
+Last Updated: 2026-07-30
   Review Status: Reviewed
 Next Review Date: To be defined
 ---
@@ -35,9 +35,10 @@ The Adikesh Multispeciality Hospital platform is built on a modern, decoupled we
 - **Middleware:** Next.js edge middleware (`middleware.ts`) — reads `session` and `role` cookies only. Sync, no DB calls on the edge.
 - **Active Auth Routes:** `/api/auth/verify-firebase`, `/api/auth/register`, `/api/auth/logout`.
 
-### 2.4 Database Layer
+### 2.4 Database & Storage Layer
 - **Relational Database:** SQLite (local dev via `file:./dev.db`) → Turso libSQL cloud in production (`libsql://...turso.io`).
 - **ORM:** Prisma with `@prisma/adapter-libsql`.
+- **File Storage:** Decentralized Cloud Storage via **Storj DCS**. Uploads and downloads utilize highly secure, short-lived S3 Presigned URLs (`@aws-sdk/client-s3`) to prevent unauthorized access to medical records.
 - **Schema Changes (session_003):** `firebase_uid` field added to `User` model to map Firebase Auth accounts to Prisma records.
 
 ## 3. Directory Structure
@@ -57,9 +58,10 @@ The Adikesh Multispeciality Hospital platform is built on a modern, decoupled we
 3. **Ponytail Cleanup (2026-07-09):** Removed speculative DI repository/service layers, 5 dead API routes, and the `jose`/`bcrypt` dependencies. See `DECISIONS.md` ADR-004.
 4. **Turso Cloud DB (2026-07-17):** Production database migrated from local SQLite to Turso cloud libSQL to support Vercel serverless. See `DECISIONS.md` ADR-005.
 5. **jose Downgrade Override (2026-07-17):** NPM `overrides` added to `package.json` to force `jose@^4.15.5` preventing Turbopack `ERR_REQUIRE_ESM` crash. See `DECISIONS.md` ADR-005.
-6. **Hidden Portal Architecture (2026-07-19):** Adopted "Approach A" for the Yashoda-style Header (`Header.tsx` / `MobileNav.tsx`). Public marketing UI is kept completely free of login buttons. Staff and Admins access the platform via hidden explicitly navigated routes (`/login`), which gracefully inject authenticated controls into the top utility bar. See `DECISIONS.md` ADR-008.
+6. **Hidden Portal Architecture (2026-07-19):** Adopted "Approach A" for the Yashoda-style Header (`Header.tsx` / `MobileNav.tsx`). Public marketing UI is kept completely free of login buttons. Staff and Admins access the platform via hidden explicitly navigated routes (`/login`). To prevent public routes from leaking into the Admin Dashboard, we implemented the `HideOnAdmin.tsx` Client Component boundary, which dynamically unmounts the marketing navigation and global search elements when the user navigates into an `/admin` route. See `DECISIONS.md` ADR-008.
 7. **SSG Caching & Hydration (2026-07-21):** Public marketing pages (`/`, `/doctors`, etc) are fully generated at build-time. Auth checks in the header are deferred to a client-side component (`AuthNav.tsx`) to prevent de-optimizing the entire page to dynamic rendering. Data is cached using `unstable_cache`. See `DECISIONS.md` ADR-014.
 8. **In-Memory Fuzzy Search (2026-07-21):** The Global Search overlay (`/api/search`) caches the entire searchable catalog (Doctors, Departments, Services) via `unstable_cache` and performs rapid fuzzy string matching using `Fuse.js` entirely in memory, eliminating Turso database load during heavy public search traffic. See `DECISIONS.md` ADR-015.
+9. **Background AI Processing via Groq (2026-07-22):** To provide perfectly formatted medical text (e.g., expanding "cardic splst" to "Cardiology Specialist") without incurring latency or rate limits, the frontend performs an instant local DB update while a fire-and-forget background worker queries the `llama-3.3-70b-versatile` model via the Groq SDK, updates the DB, and invokes `/api/revalidate` to bust the cache. See `DECISIONS.md` ADR-016.
 
 ## 5. Security Architecture
 
@@ -89,3 +91,5 @@ Refer to [SECURITY.md](./SECURITY.md) for in-depth details on authentication, JW
 | 2.2.0 | 2026-07-20 | AIOS | Documented N+1 database write audit and zero-batch-refactoring validation. |
 | 2.3.0 | 2026-07-20 | AIOS | Added Circuit Breaker pattern wrapping Prisma DB and Firebase Auth Admin. |
 | 2.4.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Added SSG Caching & Hydration (ADR-014) and In-Memory Fuzzy Search (ADR-015) to Architectural Decisions. |
+| 3.0.0 | 2026-07-22 | AIOS | **Session 019 Updates**: Added Background AI Processing via Groq (ADR-016) and `/api/revalidate` cache busting. |
+| 3.1.0 | 2026-07-29 | AIOS | **Session 022 Updates**: Migrated file storage from Firebase Storage to Storj DCS using S3 presigned URLs for strict patient data security. |

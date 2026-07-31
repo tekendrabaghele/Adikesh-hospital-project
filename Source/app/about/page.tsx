@@ -1,11 +1,27 @@
 import { Metadata } from "next";
+import prisma from "@/utils/db";
 
 export const metadata: Metadata = {
   title: "About Us | Adikesh Multispeciality Hospital",
   description: "Learn more about Adikesh Multispeciality Hospital's mission, vision, and leadership.",
 };
 
-export default function AboutPage() {
+export const revalidate = 3600;
+
+export default async function AboutPage() {
+  const leadershipDoctors = await prisma.user.findMany({
+    where: {
+      role: 'DOCTOR',
+      status: 'ACTIVE',
+      doctor_profile: {
+        is_leadership: true
+      }
+    },
+    include: {
+      doctor_profile: true
+    }
+  });
+
   return (
     <div className="container mx-auto px-4 py-24">
       <div className="max-w-4xl mx-auto space-y-12">
@@ -30,25 +46,22 @@ export default function AboutPage() {
           </p>
         </section>
 
-        <section className="space-y-6">
-          <h2 className="text-3xl font-bold">Leadership</h2>
-          <div className="grid md:grid-cols-2 gap-8 mt-8">
-            <div className="p-6 border rounded-xl bg-card">
-              <h3 className="text-xl font-bold">Dr. Sharma</h3>
-              <p className="text-primary font-medium mb-2">Chief Medical Officer</p>
-              <p className="text-muted-foreground text-sm">
-                With over 25 years of experience in cardiac surgery, Dr. Sharma leads our medical board with a focus on patient safety and clinical excellence.
-              </p>
+        {leadershipDoctors.length > 0 && (
+          <section className="space-y-6">
+            <h2 className="text-3xl font-bold">Leadership & Top Specialists</h2>
+            <div className="grid md:grid-cols-2 gap-8 mt-8">
+              {leadershipDoctors.map(doc => (
+                <div key={doc.id} className="p-6 border rounded-xl bg-card">
+                  <h3 className="text-xl font-bold">{doc.name}</h3>
+                  <p className="text-primary font-medium mb-2">{doc.doctor_profile?.designation || 'Senior Specialist'}</p>
+                  <p className="text-muted-foreground text-sm">
+                    {doc.doctor_profile?.about_bio || `Providing expert care with ${doc.doctor_profile?.experience_years || 'years'} of experience.`}
+                  </p>
+                </div>
+              ))}
             </div>
-            <div className="p-6 border rounded-xl bg-card">
-              <h3 className="text-xl font-bold">Dr. Gupta</h3>
-              <p className="text-primary font-medium mb-2">Director of Operations</p>
-              <p className="text-muted-foreground text-sm">
-                Ensuring that our hospital runs efficiently, Dr. Gupta specializes in healthcare management and technological integration.
-              </p>
-            </div>
-          </div>
-        </section>
+          </section>
+        )}
       </div>
     </div>
   );

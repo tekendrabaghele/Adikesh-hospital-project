@@ -35,7 +35,7 @@ export async function POST(req: Request) {
   let firebaseUid: string | undefined;
 
   try {
-    const { idToken, name, mobile_number } = await req.json();
+    const { idToken } = await req.json();
     if (typeof idToken !== 'string') {
       return NextResponse.json(
         { error: 'Please provide valid registration details.' },
@@ -45,11 +45,9 @@ export async function POST(req: Request) {
 
     const decodedToken = await safeAuthAdmin.verifyIdToken(idToken, true);
     firebaseUid = decodedToken.uid;
-    const normalizedName = normalizeName(name);
-    const mobileNumber = normalizeMobileNumber(mobile_number);
     const email = normalizeEmail(decodedToken.email);
 
-    if (!normalizedName || !mobileNumber || !email) {
+    if (!email) {
       return NextResponse.json(
         { error: 'Please provide valid registration details.' },
         { status: 400 }
@@ -71,8 +69,6 @@ export async function POST(req: Request) {
           where: { id: existingUser.id },
           data: {
             firebase_uid: firebaseUid,
-            name: normalizedName,
-            mobile_number: mobileNumber,
           },
         });
         return NextResponse.json({
@@ -100,8 +96,8 @@ export async function POST(req: Request) {
       data: {
         firebase_uid: firebaseUid,
         email,
-        name: normalizedName,
-        mobile_number: mobileNumber,
+        name: null,
+        mobile_number: null,
         role: 'PATIENT',
         status: 'ACTIVE',
         hospital_id: hospital.id,

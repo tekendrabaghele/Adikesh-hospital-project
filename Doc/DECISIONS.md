@@ -1,11 +1,11 @@
 ---
 Document: DECISIONS.md
-Version: 2.8.0
+Version: 3.2.0
 Status: Active
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: 2026-07-08
-Last Updated: 2026-07-19
+Last Updated: 2026-07-30
 Review Status: Reviewed
 Next Review Date: To be defined
 ---
@@ -151,6 +151,23 @@ This file records every significant architectural or technology decision made du
 - **Decision:** Implemented a `/api/search` route that uses `fuse.js` to perform fuzzy matching across `User` (DOCTOR), `Department`, and `Service` models. The entire catalog is cached on the server via `unstable_cache` (revalidated hourly). Created a `GlobalSearch` client component overlay that debounces input and queries this API in real-time, matching queries as short as 1 character.
 - **Rationale:** Relying on strict database exact-match queries (`LIKE` or `contains`) leads to poor UX when users misspell words or omit hyphens (e.g., "xray" vs "x-ray"). By pulling the entire catalog into memory via `unstable_cache`, `fuse.js` can perform lightning-fast fuzzy matching without incurring a database hit on every keystroke.
 
+## ADR-016 — Background AI Medical Formatting with Groq
+- **Date:** 2026-07-22
+- **Status:** Accepted
+- **Context:** Admins needed an AI-powered semantic text formatter that expands shorthand strings like "cardic splst" into "Cardiology Specialist" when saving a doctor's profile. Initially implemented with `@google/genai` (Gemini API) inside the Next.js Server Action, this caused two major issues: (1) Free-tier rate limits were immediately hit, breaking the site, and (2) waiting 2-5 seconds for AI processing during a form submission felt unresponsive and degraded the UI experience.
+- **Decision:** Pivot from Gemini to Groq's high-speed inference SDK (`llama-3.3-70b-versatile`). Moved the AI processing out of the synchronous request thread into a fire-and-forget background worker via `Promise.resolve().then(...)`.
+- **Rationale:** 
+  - **Latency:** The Server Action now instantly saves the raw, unformatted data and responds to the frontend in <10ms, eliminating the perceived lag.
+  - **Reliability:** Groq provides exceptionally high rate limits for free tiers.
+  - **Cache Consistency:** Once the background worker completes the AI formatting and updates the database offline, it hits a secure internal `POST /api/revalidate` route to purge the Next.js App Router cache, ensuring the next page load displays the properly formatted medical string.
+
+## ADR-017 — Preservation of Consistent Design System (Rejection of External Mixed UI)
+- **Date:** 2026-07-22
+- **Status:** Accepted
+- **Context:** During Session 020, we experimented with applying external design tokens (e.g., Yashoda/Gondia hospital tokens) and arbitrary SVG components over the existing UI framework. This resulted in a "mixed" design state that compromised the clean, clinical aesthetic established by the primary Shadcn/Tailwind system.
+- **Decision:** Fully reverted all external design injections (dark mode overrides, custom non-system SVGs) back to the pristine Shadcn UI state. Established a hard rule against "mixing" design systems.
+- **Rationale:** A cohesive hospital dashboard must prioritize UI consistency and functional clarity over localized visual flair. Injecting external design tokens causes CSS variable conflicts and degrades the user experience. All future components must strictly adhere to the internal Tailwind system variables defined in `globals.css`.
+
 ## Related Documents
 
 - [README.md](./README.md)
@@ -172,3 +189,5 @@ This file records every significant architectural or technology decision made du
 | 2.7.0 | 2026-07-21 | AIOS | Added ADR-013 documenting Optimistic UI implementation |
 | 2.8.0 | 2026-07-21 | AIOS | Added ADR-014 documenting SSG Caching and Client-Side Hydration |
 | 2.9.0 | 2026-07-21 | AIOS | Added ADR-015 documenting Unified Global Search |
+| 3.0.0 | 2026-07-22 | AIOS | **Session 019 Updates**: Added ADR-016 documenting Background AI formatting with Groq. |
+| 3.1.0 | 2026-07-22 | AIOS | **Session 020 Updates**: Added ADR-017 for Design System consistency. |

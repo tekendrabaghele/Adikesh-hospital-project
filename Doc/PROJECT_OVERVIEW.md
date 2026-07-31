@@ -1,11 +1,11 @@
 ---
 Document: PROJECT_OVERVIEW.md
-Version: 2.8.0
+Version: 3.2.0
 Status: Active Development
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: 2026-07-08
-Last Updated: 2026-07-19
+Last Updated: 2026-07-30
 Review Status: Reviewed
 Next Review Date: To be defined
 ---
@@ -103,6 +103,7 @@ The platform is divided into a public-facing website for general hospital inform
 - **Backend:** Next.js API Routes + Server Actions
 - **Authentication:** Firebase Email/Password (all roles), Firebase Admin SDK for session cookies
 - **Database:** Prisma + Turso libSQL (local dev: SQLite, production: Turso cloud)
+- **AI / NLP:** Groq SDK (Llama-3.3-70b-versatile) for background semantic formatting
 - **Deployment:** Vercel (production: source-two-gamma.vercel.app)
 
 ## Risks
@@ -125,6 +126,7 @@ The platform is divided into a public-facing website for general hospital inform
 - WhatsApp Business API
 - SMS Gateway (Fallback)
 - Cloud Database Provider
+- Groq AI Inference Platform
 
 ## Future Roadmap
 
@@ -154,3 +156,6 @@ The platform is divided into a public-facing website for general hospital inform
 | 1.0.1 | 2026-07-08 | AIOS | Filled project overview details |
 | 2.0.0 | 2026-07-17 | AIOS | Updated auth method, tech stack, production URL to reflect current live state |
 | 2.1.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Global Search overlay (Fuse.js), SSG caching with client hydration, and Admin/Doctor Dashboard UX enhancements (DateRangeFilter, accordion details). |
+| 3.0.0 | 2026-07-22 | AIOS | **Session 019 Updates**: Added Admin Patient Drilldown, UI Polish, and Groq AI integrations. |
+| 3.1.0 | 2026-07-29 | AIOS | **Session 020-022 Updates**: ADR-017 (no external UI frameworks), Lab Dashboard two-tab redesign, Storj DCS upload UI. |
+| 3.2.0 | 2026-07-30 | AIOS | **Session 023 Updates**: Animated Logo, `app/loading.tsx` suspense boundary, staff/patient login separation, auth page redesigns with `AnimatedPatientIllustration`. |

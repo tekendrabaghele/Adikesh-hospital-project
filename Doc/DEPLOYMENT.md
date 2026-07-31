@@ -1,11 +1,11 @@
 ---
 Document: DEPLOYMENT.md
-Version: 2.8.0
+Version: 3.2.0
 Status: Active
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: 2026-07-08
-Last Updated: 2026-07-19
+Last Updated: 2026-07-30
 Review Status: Reviewed
 Next Review Date: To be defined
 ---
@@ -51,6 +51,9 @@ NEXT_PUBLIC_FIREBASE_APP_ID=""
 FIREBASE_PROJECT_ID=""
 FIREBASE_CLIENT_EMAIL=""
 FIREBASE_PRIVATE_KEY=""   # Include the full PEM with \n newlines
+
+# AI Processing (Medical NLP)
+GROQ_API_KEY=""
 ```
 
 ### 2. Database Migration
@@ -149,3 +152,6 @@ Database rollback: Turso supports point-in-time restore. Use `turso db restore <
 | 1.0.0 | 2026-07-08 | Tekendra Baghele | Initial Draft |
 | 2.0.0 | 2026-07-17 | AIOS | Filled full deployment guide: Vercel, Turso, env vars, CI/CD, rollback. |
 | 2.1.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Added SSG expected output to Build Verification checklist. |
+| 3.0.0 | 2026-07-22 | AIOS | **Session 019 Updates**: Added `GROQ_API_KEY` to required environment variables. |
+| 3.1.0 | 2026-07-29 | AIOS | **Session 020-022 Updates**: ADR-017 (no external UI frameworks), Lab Dashboard two-tab redesign, Storj DCS upload UI. |
+| 3.2.0 | 2026-07-30 | AIOS | **Session 023 Updates**: Animated Logo, `app/loading.tsx` suspense boundary, staff/patient login separation, auth page redesigns with `AnimatedPatientIllustration`. |

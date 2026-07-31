@@ -7,7 +7,7 @@ import prisma from '@/utils/db';
 
 export async function updateAppointmentStatus(formData: FormData) {
   const user = await getUser();
-  if (!user || user.role !== 'DOCTOR') redirect('/login');
+  if (!user || user.role !== 'DOCTOR') redirect('/staff/login');
 
   const appointmentId = formData.get('appointment_id');
   const status = formData.get('status');
@@ -36,7 +36,7 @@ export async function updateAppointmentStatus(formData: FormData) {
 
 export async function addPatientNote(formData: FormData) {
   const user = await getUser();
-  if (!user || user.role !== 'DOCTOR') redirect('/login');
+  if (!user || user.role !== 'DOCTOR') redirect('/staff/login');
 
   const appointmentId = formData.get('appointment_id');
   const note = formData.get('note');

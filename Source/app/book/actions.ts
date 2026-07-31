@@ -9,8 +9,10 @@ import { takeRateLimit } from '@/lib/security.mjs';
 import { getUser } from '@/lib/auth/server-user';
 
 export async function bookAppointment(formData: FormData) {
-  // We check auth just to satisfy the linter's auth gate requirement, even though this is public
   const user = await getUser();
+  if (!user) {
+    throw new Error('Authentication required to book an appointment.');
+  }
   
   const rl = takeRateLimit('book_appointment', { limit: 5, windowMs: 60000 });
   if (!rl.allowed) {
@@ -37,7 +39,7 @@ export async function bookAppointment(formData: FormData) {
     typeof doctorId !== 'string' ||
     typeof dateValue !== 'string' ||
     typeof timeValue !== 'string' ||
-    !name || !email || !mobile
+    !name || !mobile
   ) {
     throw new Error('Please complete all valid appointment fields.');
   }
@@ -67,20 +69,12 @@ export async function bookAppointment(formData: FormData) {
   }
 
   try {
-    // Upsert patient based on email
-    const patient = await prisma.user.upsert({
-      where: { email },
-      update: {
+    // Update patient's name and mobile if they changed it
+    const patient = await prisma.user.update({
+      where: { id: user.id },
+      data: {
         name,
         mobile_number: mobile,
-      },
-      create: {
-        email,
-        name,
-        mobile_number: mobile,
-        role: 'PATIENT',
-        status: 'ACTIVE',
-        hospital_id: hospital.id,
       },
     });
 

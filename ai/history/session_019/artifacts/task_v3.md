@@ -1,0 +1,6 @@
+- `[x]` 1. Clean up any remaining artifacts from the previous Gemini integration (verify `ai-formatter.ts`, API routes, and `actions.server.ts` are completely clean).
+- `[x]` 2. Install `@groq/groq-sdk`.
+- `[x]` 3. Create `Source/utils/ai-formatter.ts` utilizing Groq's Llama 3 for smart medical text expansion.
+- `[x]` 4. Create `Source/app/api/revalidate/route.ts` for safe background cache invalidation.
+- `[x]` 5. Update `Source/app/admin/doctors/actions.server.ts` to trigger the Groq background worker on save.
+- `[x]` 6. Create `test_groq.js` script to manually verify the API key and prompt.

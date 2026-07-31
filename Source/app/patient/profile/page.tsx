@@ -40,11 +40,11 @@ export default async function PatientProfilePage() {
             <div className="space-y-4">
               <div className="space-y-2">
                 <label htmlFor="profile-name" className="text-sm font-medium">Full Name</label>
-                <Input id="profile-name" name="name" defaultValue={profile.name} required />
+                <Input id="profile-name" name="name" defaultValue={profile.name || ''} required />
               </div>
               <div className="space-y-2">
                 <label htmlFor="profile-mobile" className="text-sm font-medium">Mobile Number</label>
-                <Input id="profile-mobile" name="mobile_number" defaultValue={profile.mobile_number} required />
+                <Input id="profile-mobile" name="mobile_number" defaultValue={profile.mobile_number || ''} required />
               </div>
               <div className="space-y-2 opacity-60">
                 <label htmlFor="profile-email" className="text-sm font-medium">Email (Read Only)</label>

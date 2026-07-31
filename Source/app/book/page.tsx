@@ -12,15 +12,14 @@ const getCachedHospitalAndDoctors = unstable_cache(
     // ponytail: get the default hospital
     const hospital = await prisma.hospital.findFirst();
     
-    // ponytail: get all doctors for this hospital
-    const doctors = hospital ? await prisma.user.findMany({
+    const doctors = hospital ? (await prisma.user.findMany({
       where: { 
         role: "DOCTOR",
         hospital_id: hospital.id,
         status: "ACTIVE"
       },
       select: { id: true, name: true }
-    }) : [];
+    })).map(d => ({ id: d.id, name: d.name || 'Unnamed Doctor' })) : [];
     
     return { hospital, doctors };
   },
@@ -29,6 +28,16 @@ const getCachedHospitalAndDoctors = unstable_cache(
 );
 
 export default async function BookAppointmentPage(props: { searchParams?: Promise<{ success?: string, doctor?: string }> }) {
+  const user = await getUser();
+  if (!user) {
+    redirect('/login?callbackUrl=/book');
+  }
+
+  // Enforce profile completion
+  if (!user.name || !user.mobile_number || !user.gender || !user.age) {
+    redirect('/profile?callbackUrl=/book');
+  }
+
   const searchParams = await props.searchParams;
   const isSuccess = searchParams?.success === '1';
   const defaultDoctorId = searchParams?.doctor || '';
@@ -49,7 +58,7 @@ export default async function BookAppointmentPage(props: { searchParams?: Promis
               </div>
               <h2 className="text-2xl font-bold text-primary">Appointment Requested!</h2>
               <p className="text-muted-foreground">Your appointment has been successfully requested. Our team will confirm it shortly.</p>
-              <p className="text-sm">You can view your appointment status and access future reports by registering an account with the email address you just provided.</p>
+              <p className="text-sm">You can view your appointment status and access future reports in your dashboard.</p>
               <div className="pt-4">
                 <Link href="/" className="inline-flex h-10 w-full items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-background hover:bg-accent hover:text-accent-foreground">
                   Return to Home
@@ -57,7 +66,13 @@ export default async function BookAppointmentPage(props: { searchParams?: Promis
               </div>
             </div>
           ) : (
-            <BookForm doctors={doctors} defaultDoctorId={defaultDoctorId} />
+            <BookForm 
+              doctors={doctors} 
+              defaultDoctorId={defaultDoctorId} 
+              initialName={user.name || ''}
+              initialEmail={user.email || ''}
+              initialMobile={user.mobile_number || ''}
+            />
           )}
         </CardContent>
       </Card>

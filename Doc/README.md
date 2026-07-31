@@ -1,11 +1,11 @@
 ---
 Document: README.md
-Version: 2.8.0
+Version: 3.2.0
 Status: Active Development
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: 2026-07-07
-Last Updated: 2026-07-19
+Last Updated: 2026-07-30
 Review Status: Reviewed
 Next Review Date: To be defined
 ---
@@ -44,6 +44,7 @@ Active Development — Production deployed at https://source-two-gamma.vercel.ap
 - **Auth:** Firebase Email/Password + Admin SDK session cookies
 - **Database:** Prisma + Turso libSQL (SQLite local, Turso cloud in production)
 - **Styling:** Tailwind CSS + Shadcn UI
+- **AI / NLP:** Groq SDK (Llama-3.3-70b-versatile)
 - **Deployment:** Vercel (`source-two-gamma.vercel.app`)
 
 ```bash
@@ -53,6 +54,8 @@ npx prisma db push
 npm run dev
 # Local: http://localhost:3000
 ```
+
+> **Note**: Requires `.env.local` containing Firebase keys, Turso tokens, and `GROQ_API_KEY`. See `DEPLOYMENT.md` for exact variables.
 
 See [DEPLOYMENT.md](./DEPLOYMENT.md) for the full guide. Quick deploy:
 ```bash
@@ -89,3 +92,6 @@ All core documentation is maintained in the `Doc/` directory as the single sourc
 | 1.0.0 | 2026-07-07 | Tekendra Baghele | Initial Draft |
 | 2.0.0 | 2026-07-17 | AIOS | Filled all placeholder sections with real project state. |
 | 2.1.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Dashboard polish, SSG generation, and Global search. |
+| 3.0.0 | 2026-07-22 | AIOS | **Session 019 Updates**: Added Admin Patient Drilldown, UI Polish, and Groq background AI variables. |
+| 3.1.0 | 2026-07-29 | AIOS | **Session 020-022 Updates**: ADR-017 (no external UI frameworks), Lab Dashboard two-tab redesign, Storj DCS upload UI. |
+| 3.2.0 | 2026-07-30 | AIOS | **Session 023 Updates**: Animated Logo, `app/loading.tsx` suspense boundary, staff/patient login separation, auth page redesigns with `AnimatedPatientIllustration`. |

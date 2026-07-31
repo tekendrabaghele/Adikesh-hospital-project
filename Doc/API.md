@@ -1,11 +1,11 @@
 ---
 Document: API.md
-Version: 2.8.0
+Version: 3.2.0
 Status: Active
 Owner: Tekendra Baghele
 Maintainer: Tekendra Baghele
 Created Date: 2026-07-07
-Last Updated: 2026-07-19
+Last Updated: 2026-07-30
 Review Status: Reviewed
 Next Review Date: To be defined
 ---
@@ -43,6 +43,11 @@ The API will be built using Next.js Route Handlers. It follows RESTful principle
 ### Admin Endpoints — ✅ Implemented
 - `GET /api/admin/users` — List all users (requires ADMIN role).
 - `POST /api/admin/users` — Create a new staff member via Firebase Admin SDK + Prisma.
+- `GET /admin/doctors/actions.server.ts` — Server Actions for full CRUD of `DoctorProfile` records with rich Yashoda-style portfolios. Triggers the background **Groq AI (Llama-3.3-70b-versatile)** for offline text expansion.
+- `GET /admin/patients/actions.server.ts` — Server Actions for lazy-loading massive hierarchical patient data (Drilldown by doctor/date).
+
+### Internal System Endpoints — ✅ Implemented
+- `POST /api/revalidate` — Internally called by background workers to safely invalidate the Next.js App Router cache across the site after background AI tasks complete.
 
 ### Patient Endpoints (Requires Patient Role) — Planned / Future
 - `GET /api/v1/patient/appointments` - List patient's appointments.
@@ -79,3 +84,6 @@ The API will be built using Next.js Route Handlers. It follows RESTful principle
 | 2.0.0 | 2026-07-09 | AIOS | Replaced stale OTP/JWT auth endpoints with current Firebase routes |
 | 2.1.0 | 2026-07-17 | AIOS | Added Admin endpoints. Marked implemented vs planned endpoints. Updated Last Updated. |
 | 2.2.0 | 2026-07-21 | AIOS | **Session 018 Updates**: Added `/api/search` and `/api/auth/me`. |
+| 3.0.0 | 2026-07-22 | AIOS | **Session 019 Updates**: Replaced Google Gemini with Groq (Llama-3.3-70b-versatile). Added `/api/revalidate`. |
+| 3.1.0 | 2026-07-29 | AIOS | **Session 020-022 Updates**: ADR-017 (no external UI frameworks), Lab Dashboard two-tab redesign, Storj DCS upload UI. |
+| 3.2.0 | 2026-07-30 | AIOS | **Session 023 Updates**: Animated Logo, `app/loading.tsx` suspense boundary, staff/patient login separation, auth page redesigns with `AnimatedPatientIllustration`. |

@@ -85,22 +85,34 @@ export default async function AdminDashboardPage({
       subtitle={`Welcome, ${user.name}`}
     >
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card className="bg-primary/5 border-primary/20">
-          <CardContent className="p-6">
-            <h3 className="font-semibold text-lg">New Patients (Filtered)</h3>
-            <p className="text-3xl font-bold text-primary mt-2">
-              {patientCount}
-            </p>
-          </CardContent>
-        </Card>
-        <Card className="bg-primary/5 border-primary/20">
-          <CardContent className="p-6">
-            <h3 className="font-semibold text-lg">Total Doctors</h3>
-            <p className="text-3xl font-bold text-primary mt-2">
-              {doctorCount}
-            </p>
-          </CardContent>
-        </Card>
+        <Link href="/admin/patients" className="block transform transition-transform hover:scale-105">
+          <Card className="bg-primary/5 border-primary/20 h-full cursor-pointer hover:bg-primary/10 transition-colors shadow-sm hover:shadow-md">
+            <CardContent className="p-6">
+              <h3 className="font-semibold text-lg">
+                {(from || to) ? "New Patients (Filtered)" : "Today's New Patients"}
+              </h3>
+              <p className="text-3xl font-bold text-primary mt-2">
+                {patientCount}
+              </p>
+              <p className="text-xs text-muted-foreground mt-2 flex items-center">
+                Click to view detailed drilldown <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
+              </p>
+            </CardContent>
+          </Card>
+        </Link>
+        <Link href="/admin/doctors" className="block transform transition-transform hover:scale-105">
+          <Card className="bg-primary/5 border-primary/20 h-full cursor-pointer hover:bg-primary/10 transition-colors shadow-sm hover:shadow-md">
+            <CardContent className="p-6">
+              <h3 className="font-semibold text-lg">Total Doctors</h3>
+              <p className="text-3xl font-bold text-primary mt-2">
+                {doctorCount}
+              </p>
+              <p className="text-xs text-muted-foreground mt-2 flex items-center">
+                Manage doctor profiles <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
+              </p>
+            </CardContent>
+          </Card>
+        </Link>
         <Card className="bg-primary/5 border-primary/20">
           <CardContent className="p-6">
             <h3 className="font-semibold text-lg">Appointments (Filtered)</h3>
@@ -108,14 +120,8 @@ export default async function AdminDashboardPage({
           </CardContent>
         </Card>
       </div>
-
-      <form action="/api/auth/logout" method="POST" className="my-4">
-        <Button variant="destructive" type="submit">
-          Logout
-        </Button>
-      </form>
       
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
         <Card>
           <CardHeader>
             <CardTitle>Staff Members</CardTitle>

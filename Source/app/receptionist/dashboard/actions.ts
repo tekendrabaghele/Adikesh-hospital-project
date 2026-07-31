@@ -8,7 +8,7 @@ import prisma from '@/utils/db';
 
 export async function createWalkIn(formData: FormData) {
   const user = await getUser();
-  if (!user || user.role !== 'RECEPTIONIST') redirect('/login');
+  if (!user || user.role !== 'RECEPTIONIST') redirect('/staff/login');
 
   const name        = normalizeName(formData.get('name'));
   const mobile      = normalizeMobileNumber(formData.get('mobile'));
@@ -61,7 +61,7 @@ export async function createWalkIn(formData: FormData) {
 
 export async function cancelAppointment(formData: FormData) {
   const user = await getUser();
-  if (!user || user.role !== 'RECEPTIONIST') redirect('/login');
+  if (!user || user.role !== 'RECEPTIONIST') redirect('/staff/login');
 
   const appointmentId = formData.get('appointment_id');
   if (typeof appointmentId !== 'string') throw new Error('Invalid appointment.');
@@ -83,7 +83,7 @@ export async function cancelAppointment(formData: FormData) {
 
 export async function confirmAppointment(formData: FormData) {
   const user = await getUser();
-  if (!user || user.role !== 'RECEPTIONIST') redirect('/login');
+  if (!user || user.role !== 'RECEPTIONIST') redirect('/staff/login');
 
   const appointmentId = formData.get('appointment_id');
   if (typeof appointmentId !== 'string') throw new Error('Invalid appointment.');
