@@ -18,6 +18,15 @@ All notable changes to this project are documented in this file following [Keep 
 
 ---
 
+## [Unreleased] - 2026-07-31
+
+### Changed
+- **UI/UX Overhaul**: Initiated a massive redesign of the public-facing website to align with the new brand guidelines.
+  - Redesigned the global `Header` into a new three-tier layout (Top Utility Bar, Main Action Bar, Navigation Bar).
+  - Overhauled the `Home` landing page with 7 distinct new sections: Hero, Floating Stats, Services Grid, Clinical Team Carousel, Centers of Excellence, Preventive Health Packages, and FAQ.
+  - Rebuilt the global `Footer` into a structured four-column dark navy layout with an integrated emergency contact block.
+  - Redesigned the "Book Appointment" flow into a sleek, 3-step modal interface (Select Doctor -> Select Slot -> Patient Details).
+
 ## [3.2.0] - 2026-07-30
 ### Added
 - **Global Suspense Loading Screen**: Implemented `app/loading.tsx` at the root utilizing the animated logo for a smooth transition overlay on navigation and suspense boundaries.
@@ -378,6 +387,66 @@ All notable changes to this project are documented in this file following [Keep 
 - [ARCHITECTURE.md](./ARCHITECTURE.md)
 - [DECISIONS.md](./DECISIONS.md)
 
+---
+
+## [3.3.0] — 2026-07-31
+
+### Session 028 — Appointment Fix, Walk-In Registration, Forms Audit
+
+#### Added
+- **Walk-In Patient Registration Flow** in Receptionist Portal (`WalkInBookingForm.tsx`):
+  - Receptionist can now search for a patient by name, mobile number, or email.
+  - If patient exists → auto-fills form. If new → collects full profile (Name, Mobile, Email, Gender, Age).
+  - Creates a Prisma `User` record if patient doesn't exist, then creates the `Appointment`.
+- **5-field Patient Profiles**: All patient edit forms across the system now capture the 5 required fields: Name, Mobile, Email, Gender, Age.
+- `Source/utils/hospitalData.ts`: Static constants for Departments, Health Packages, Lab Tests, and FAQs (ported from `adikesh_new`).
+
+#### Changed
+- **Appointment Date Filter (Doctor Portal)**: Default range expanded from "today only" to next 30 days.
+- **Appointment Date Filter (Receptionist Portal)**: Default range expanded from "today only" to next 30 days. Header renamed from "Today's Queue" to "Upcoming Appointments".
+- **Admin Patient List Edit Form**: Added Email, Gender, Age input fields.
+- **Patient Profile Settings**: Added Gender, Age inputs. Email remains read-only.
+- **Onboarding Profile Completion**: Added optional Email field.
+- **`updatePatient` server action**: Now accepts and persists Email, Gender, Age.
+- **`updateProfile` server action**: Now accepts and persists Gender, Age.
+- **Walk-In Patient Search Dropdown**: Fixed z-index overlap; removed non-functional "Select" badge; made entire patient row clickable.
+
+#### Fixed
+- **Hydration Mismatch**: Locked `toLocaleString` to `'en-US'` locale in `ReceptionistQueue.tsx` and `AppointmentList.tsx` to prevent server/client rendering differences.
+- **Build Error**: Restored missing `</div>` closing tag in `UploadReportForm.tsx`.
+- **Runtime ReferenceError**: Added missing `User` import from `lucide-react` in `app/page.tsx`.
+
+---
+
+## [3.4.0] — 2026-07-31
+
+### Session 028 (Phase 2) — Full UI/UX Port (Adikesh New Design)
+
+#### Added
+- `Source/components/ui/Logo.tsx`: New SVG cross+leaf hospital logo ported from `adikesh_new`.
+
+#### Changed
+- **`Source/components/layout/Header.tsx`**: Fully rewritten to match `adikesh_new` design.
+  - Deep teal top bar with emergency number (amber pulsing), OPD hours, NABH badge.
+  - Logo + Search bar + Emergency CTA + Book Appointment button.
+  - Desktop nav bar with active-link highlighting using `usePathname`.
+  - Mobile hamburger drawer with full nav, search, and CTA buttons.
+  - All SPA `setActiveTab` handlers replaced with Next.js `<Link>` routing.
+- **`Source/components/layout/Footer.tsx`**: Fully rewritten to match `adikesh_new` design.
+  - 4-column layout: Brand/Social, Quick Navigation, Centers of Excellence, Contact & Emergency.
+  - All SPA navigation converted to Next.js `<Link>`.
+- **`Source/app/page.tsx`**: Fully rewritten to match `adikesh_new` `HomeView.tsx` design.
+  - Hero section: teal gradient, dot pattern overlay, Logo, CTA buttons, hero image.
+  - Quick Services strip (Experts, ICU, Cath Lab, Robotic Surgery).
+  - "Consult Top Specialists" section: **populated dynamically from Prisma DB**.
+  - Centers of Excellence cards from `hospitalData.ts`.
+  - Health Packages spotlight from `hospitalData.ts`.
+  - Doctor Consultation teal banner with CTA.
+  - FAQ Accordion from `hospitalData.ts`.
+  - All SPA modal triggers replaced with `<Link href="/book">`.
+
+---
+
 ## Change Log
 
 | Version | Date | Author | Notes |
@@ -406,3 +475,5 @@ All notable changes to this project are documented in this file following [Keep 
 | 3.0.0 | 2026-07-22 | AIOS | **Session 019**: Admin Patient Drilldown, Doctor Management, Groq AI, public profiles, auth linking |
 | 3.1.0 | 2026-07-29 | AIOS | **Session 020-022**: Storj DCS migration, Lab Dashboard upgrades, ADR-017, HideOnAdmin stabilization |
 | 3.2.0 | 2026-07-30 | AIOS | **Session 023**: Animated Logo, loading screen, staff/patient login separation, auth page redesigns |
+| 3.3.0 | 2026-07-31 | AIOS | **Session 028 (Part 1)**: Appointment visibility fix, Walk-In registration, 5-field patient forms, UX fixes |
+| 3.4.0 | 2026-07-31 | AIOS | **Session 028 (Part 2)**: Full UI/UX port from adikesh_new (Header, Footer, Logo, Landing Page) |

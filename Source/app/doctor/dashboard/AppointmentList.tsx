@@ -66,7 +66,9 @@ export function AppointmentList({ appointments }: { appointments: any[] }) {
                     <p className="font-semibold text-lg">{app.patient.name}</p>
                     <div className="flex items-center gap-4 text-xs text-muted-foreground mt-1">
                       <span suppressHydrationWarning className="bg-accent px-2 py-0.5 rounded">
-                        {new Date(app.appointment_date).toLocaleTimeString([], {
+                        {new Date(app.appointment_date).toLocaleString('en-US', {
+                          month: 'short',
+                          day: 'numeric',
                           hour: '2-digit',
                           minute: '2-digit',
                         })}

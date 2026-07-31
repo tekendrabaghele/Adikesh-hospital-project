@@ -33,6 +33,7 @@ export default async function ProfilePage(props: { searchParams?: Promise<{ call
         <ProfileForm 
           initialName={user.name || ''} 
           initialMobile={user.mobile_number || ''}
+          initialEmail={user.email || ''}
           initialGender={user.gender || ''}
           initialAge={user.age?.toString() || ''}
           callbackUrl={callbackUrl}

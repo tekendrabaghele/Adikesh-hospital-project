@@ -82,10 +82,7 @@ export async function uploadReport(formData: FormData) {
   revalidatePath('/lab/dashboard');
 }
 
-export async function createLabTestProfile(formData: FormData) {
-  const user = await getUser();
-  if (!user || (user.role !== 'LAB_TECH' && user.role !== 'ADMIN')) redirect('/staff/login');
-
+function extractLabTestData(formData: FormData) {
   const name = formData.get('name') as string;
   const code = formData.get('code') as string | null;
   const category = formData.get('category') as string;
@@ -99,15 +96,26 @@ export async function createLabTestProfile(formData: FormData) {
 
   const price = priceStr && !isNaN(parseFloat(priceStr)) ? parseFloat(priceStr) : null;
 
+  return {
+    name: name.trim(),
+    code: code ? code.trim() : null,
+    category: category.trim(),
+    essential_features: essential_features ? essential_features.trim() : null,
+    price,
+    turnaround_time: turnaround_time ? turnaround_time.trim() : null,
+  };
+}
+
+export async function createLabTestProfile(formData: FormData) {
+  const user = await getUser();
+  if (!user || (user.role !== 'LAB_TECH' && user.role !== 'ADMIN')) redirect('/staff/login');
+
+  const data = extractLabTestData(formData);
+
   await prisma.labTestProfile.create({
     data: {
       hospital_id: user.hospital_id,
-      name: name.trim(),
-      code: code ? code.trim() : null,
-      category: category.trim(),
-      essential_features: essential_features ? essential_features.trim() : null,
-      price,
-      turnaround_time: turnaround_time ? turnaround_time.trim() : null,
+      ...data,
       is_active: true,
     },
   });
@@ -119,29 +127,11 @@ export async function updateLabTestProfile(id: string, formData: FormData) {
   const user = await getUser();
   if (!user || (user.role !== 'LAB_TECH' && user.role !== 'ADMIN')) redirect('/staff/login');
 
-  const name = formData.get('name') as string;
-  const code = formData.get('code') as string | null;
-  const category = formData.get('category') as string;
-  const essential_features = formData.get('essential_features') as string | null;
-  const priceStr = formData.get('price') as string | null;
-  const turnaround_time = formData.get('turnaround_time') as string | null;
-
-  if (!name?.trim() || !category?.trim()) {
-    throw new Error('Test Name and Category are required.');
-  }
-
-  const price = priceStr && !isNaN(parseFloat(priceStr)) ? parseFloat(priceStr) : null;
+  const data = extractLabTestData(formData);
 
   await prisma.labTestProfile.updateMany({
     where: { id, hospital_id: user.hospital_id },
-    data: {
-      name: name.trim(),
-      code: code ? code.trim() : null,
-      category: category.trim(),
-      essential_features: essential_features ? essential_features.trim() : null,
-      price,
-      turnaround_time: turnaround_time ? turnaround_time.trim() : null,
-    },
+    data: data,
   });
 
   revalidatePath('/lab/dashboard');

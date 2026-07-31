@@ -6,7 +6,7 @@ import { auth } from '@/lib/firebase/config';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Loader2 } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { pageWrapper, cardForm } from '@/lib/ui';
+import { AuthLayout } from '@/components/layout/AuthLayout';
 
 function VerifyLinkHandler() {
   const [status, setStatus] = useState('Verifying your magic link...');
@@ -73,12 +73,11 @@ function VerifyLinkHandler() {
   };
 
   return (
-    <div className={pageWrapper}>
-      <Card className={cardForm}>
-        <CardHeader className="text-center space-y-2">
-          <CardTitle className="text-2xl font-bold">Authenticating</CardTitle>
-        </CardHeader>
-        <CardContent className="text-center pb-8">
+    <AuthLayout>
+      <div className="space-y-2 text-center mb-8">
+        <h1 className="text-4xl font-extrabold tracking-tight text-gray-900">Authenticating</h1>
+      </div>
+      <div className="text-center pb-8">
           {error ? (
             <div className="text-destructive">
               <p>{error}</p>
@@ -107,9 +106,8 @@ function VerifyLinkHandler() {
               <p className="text-muted-foreground">{status}</p>
             </div>
           )}
-        </CardContent>
-      </Card>
-    </div>
+      </div>
+    </AuthLayout>
   );
 }
 

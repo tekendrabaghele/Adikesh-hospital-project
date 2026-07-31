@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { auth } from '@/lib/firebase/config';
 import { isStrongPassword } from '@/lib/security.mjs';
 import { signInWithPopup, GoogleAuthProvider, FacebookAuthProvider, createUserWithEmailAndPassword } from 'firebase/auth';
-import { AnimatedPatientIllustration } from '@/components/ui/AnimatedPatientIllustration';
+import { AuthLayout } from '@/components/layout/AuthLayout';
 import { Eye, EyeOff } from 'lucide-react';
 
 export default function RegisterPage() {
@@ -111,16 +111,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen w-full flex bg-[#FDFDFD]">
-      {/* Left Column: Illustration */}
-      <div className="hidden lg:flex w-1/2 items-center justify-center p-12 bg-[#F9FAFB]">
-        <AnimatedPatientIllustration />
-      </div>
-
-      {/* Right Column: Form */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12 overflow-y-auto">
-        <div className="w-full max-w-[440px] space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700 py-8">
-          
+    <AuthLayout>
           {/* Header */}
           <div className="space-y-2">
             <h1 className="text-4xl font-extrabold tracking-tight text-gray-900">
@@ -244,8 +235,6 @@ export default function RegisterPage() {
             </Link>
           </p>
 
-        </div>
-      </div>
-    </div>
+    </AuthLayout>
   );
 }

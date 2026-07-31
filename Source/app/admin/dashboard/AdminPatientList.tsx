@@ -154,6 +154,27 @@ export function AdminPatientList({ patients }: { patients: any[] }) {
                             <label className="text-xs font-medium text-muted-foreground">Mobile Number</label>
                             <Input name="mobile_number" defaultValue={p.mobile_number || ''} required />
                           </div>
+                          
+                          <div className="space-y-1">
+                            <label className="text-xs font-medium text-muted-foreground">Email</label>
+                            <Input name="email" type="email" defaultValue={p.email || ''} />
+                          </div>
+                          
+                          <div className="grid grid-cols-2 gap-4">
+                            <div className="space-y-1">
+                              <label className="text-xs font-medium text-muted-foreground">Gender</label>
+                              <select name="gender" defaultValue={p.gender || ''} className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring">
+                                <option value="">--</option>
+                                <option value="MALE">Male</option>
+                                <option value="FEMALE">Female</option>
+                                <option value="OTHER">Other</option>
+                              </select>
+                            </div>
+                            <div className="space-y-1">
+                              <label className="text-xs font-medium text-muted-foreground">Age</label>
+                              <Input name="age" type="number" min="0" max="150" defaultValue={p.age || ''} />
+                            </div>
+                          </div>
 
                           <div className="pt-2">
                             <button

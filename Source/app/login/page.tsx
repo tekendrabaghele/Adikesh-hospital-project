@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { auth } from '@/lib/firebase/config';
 import { signInWithPopup, GoogleAuthProvider, FacebookAuthProvider, signInWithEmailAndPassword } from 'firebase/auth';
-import { AnimatedPatientIllustration } from '@/components/ui/AnimatedPatientIllustration';
+import { AuthLayout } from '@/components/layout/AuthLayout';
 import { Eye, EyeOff } from 'lucide-react';
 
 export default function PatientLoginPage() {
@@ -75,23 +75,18 @@ export default function PatientLoginPage() {
         setError(data.error || 'Failed to create secure session');
       }
     } catch (err: any) {
-      setError('Invalid email or password.');
+      if (err.code === 'auth/invalid-credential') {
+        setError("Invalid email or password. If you registered with Google, please click 'Continue with Google' or use 'Forgot Password'.");
+      } else {
+        setError('Invalid email or password.');
+      }
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen w-full flex bg-[#FDFDFD]">
-      {/* Left Column: Illustration */}
-      <div className="hidden lg:flex w-1/2 items-center justify-center p-12 bg-[#F9FAFB]">
-        <AnimatedPatientIllustration />
-      </div>
-
-      {/* Right Column: Form */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12">
-        <div className="w-full max-w-[440px] space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-          
+    <AuthLayout>
           {/* Header */}
           <div className="space-y-2">
             <h1 className="text-4xl font-extrabold tracking-tight text-gray-900">
@@ -220,8 +215,6 @@ export default function PatientLoginPage() {
             </Link>
           </p>
 
-        </div>
-      </div>
-    </div>
+    </AuthLayout>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { AnimatedPatientIllustration } from '@/components/ui/AnimatedPatientIllustration';
+import { AuthLayout } from '@/components/layout/AuthLayout';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Mail, CheckCircle2 } from 'lucide-react';
@@ -36,16 +36,7 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen w-full flex bg-[#FDFDFD]">
-      {/* Left Column: Illustration */}
-      <div className="hidden lg:flex w-1/2 items-center justify-center p-12 bg-[#F9FAFB]">
-        <AnimatedPatientIllustration />
-      </div>
-
-      {/* Right Column: Form */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12">
-        <div className="w-full max-w-[440px] space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-          
+    <AuthLayout>
           {/* Header */}
           <div className="space-y-4">
             <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
@@ -96,8 +87,6 @@ export default function ResetPasswordPage() {
             </Link>
           </div>
 
-        </div>
-      </div>
-    </div>
+    </AuthLayout>
   );
 }

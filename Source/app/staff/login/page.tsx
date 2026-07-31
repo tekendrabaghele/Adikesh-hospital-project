@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Mail, Lock } from 'lucide-react';
 import { auth } from '@/lib/firebase/config';
 import { signInWithEmailAndPassword } from 'firebase/auth';
-import { pageWrapper, cardForm } from '@/lib/ui';
+import { AuthLayout } from '@/components/layout/AuthLayout';
 
 export default function StaffLoginPage() {
   const router = useRouter();
@@ -46,7 +46,7 @@ export default function StaffLoginPage() {
     } catch (err: any) {
       console.error(err);
       if (err.code === 'auth/invalid-credential') {
-        setError('Invalid email or password.');
+        setError("Invalid email or password. If you registered with Google, please use 'Forgot Password' to set one.");
       } else {
         setError(err.message || 'Failed to log in.');
       }
@@ -56,16 +56,14 @@ export default function StaffLoginPage() {
   };
 
   return (
-    <div className={pageWrapper}>
-      <Card className={cardForm}>
-        <CardHeader className="text-center space-y-2">
-          <CardTitle className="text-2xl font-bold">Staff Portal</CardTitle>
-          <p className="text-sm text-muted-foreground">
-            Sign in with your Email and Password
-          </p>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleStaffLogin} className="space-y-6">
+    <AuthLayout>
+      <div className="space-y-2 text-center mb-8">
+        <h1 className="text-4xl font-extrabold tracking-tight text-gray-900">Staff Portal</h1>
+        <p className="text-gray-500 font-medium">
+          Sign in with your Email and Password
+        </p>
+      </div>
+      <form onSubmit={handleStaffLogin} className="space-y-6">
             <div className="space-y-4">
               <div className="space-y-2">
                 <label htmlFor="staff-email" className="text-sm font-medium">Email Address</label>
@@ -117,9 +115,7 @@ export default function StaffLoginPage() {
             >
               {loading ? 'Please wait...' : 'Sign In'}
             </Button>
-          </form>
-        </CardContent>
-      </Card>
-    </div>
+      </form>
+    </AuthLayout>
   );
 }

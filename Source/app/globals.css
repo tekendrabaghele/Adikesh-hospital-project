@@ -54,10 +54,16 @@
     --input: #e2e8f0;
     --ring: #059669;
     
-    --radius: 0.5rem;
+    --radius: 0.5rem;  }
+
+  /* Custom Redesign Colors (Adikesh Branding) */
+  :root {
+    --brand-teal: #059669;
+    --brand-teal-dark: #0b4d45;
+    --brand-navy: #0a1128;
+    --brand-amber: #f59e0b;
+    --brand-red: #ef4444;
   }
-
-
 }
 
 @layer base {
@@ -76,6 +82,12 @@
   /* Only use .glass on elements overlaid on photos/images */
   .glass {
     @apply bg-white/90 backdrop-blur-md border border-white/30;
+  }
+
+  /* Dot Grid Pattern for Hero Section */
+  .bg-dot-pattern {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
   }
 }
 

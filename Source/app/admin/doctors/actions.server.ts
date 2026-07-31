@@ -52,6 +52,24 @@ import { formatName, formatSentence, formatBio } from '@/utils/formatters';
 
 import { processProfileData } from '@/utils/ai-formatter';
 
+const mapProfileData = (data: any) => ({
+  designation: formatSentence(data.designation),
+  qualifications: formatSentence(data.qualifications),
+  experience_years: data.experience_years?.trim(),
+  speciality: formatSentence(data.speciality),
+  location_branch: formatSentence(data.location_branch),
+  languages_spoken: formatSentence(data.languages_spoken),
+  about_bio: formatBio(data.about_bio),
+  expertise: formatBio(data.expertise),
+  services_offered: formatBio(data.services_offered),
+  professional_memberships: formatBio(data.professional_memberships),
+  education_fellowships: formatBio(data.education_fellowships),
+  awards_honors: formatBio(data.awards_honors),
+  research_publications: formatBio(data.research_publications),
+  image_url: data.image_url,
+  is_leadership: data.is_leadership || false,
+});
+
 // Background task to process text and update DB
 async function processDoctorProfileInBackground(userId: string, data: any) {
   console.log('--- BACKGROUND AI PROCESSING STARTED FOR:', userId, '---');
@@ -115,23 +133,7 @@ export async function createDoctor(data: any) {
       role: 'DOCTOR',
       status: 'ACTIVE',
       doctor_profile: {
-        create: {
-          designation: formatSentence(data.designation),
-          qualifications: formatSentence(data.qualifications),
-          experience_years: data.experience_years?.trim(),
-          speciality: formatSentence(data.speciality),
-          location_branch: formatSentence(data.location_branch),
-          languages_spoken: formatSentence(data.languages_spoken),
-          about_bio: formatBio(data.about_bio),
-          expertise: formatBio(data.expertise),
-          services_offered: formatBio(data.services_offered),
-          professional_memberships: formatBio(data.professional_memberships),
-          education_fellowships: formatBio(data.education_fellowships),
-          awards_honors: formatBio(data.awards_honors),
-          research_publications: formatBio(data.research_publications),
-          image_url: data.image_url,
-          is_leadership: data.is_leadership || false,
-        }
+        create: mapProfileData(data)
       }
     }
   });
@@ -166,40 +168,8 @@ export async function updateDoctor(id: string, data: any) {
       email: data.email?.trim() || null,
       doctor_profile: {
         upsert: {
-          create: {
-            designation: formatSentence(data.designation),
-            qualifications: formatSentence(data.qualifications),
-            experience_years: data.experience_years?.trim(),
-            speciality: formatSentence(data.speciality),
-            location_branch: formatSentence(data.location_branch),
-            languages_spoken: formatSentence(data.languages_spoken),
-            about_bio: formatBio(data.about_bio),
-            expertise: formatBio(data.expertise),
-            services_offered: formatBio(data.services_offered),
-            professional_memberships: formatBio(data.professional_memberships),
-            education_fellowships: formatBio(data.education_fellowships),
-            awards_honors: formatBio(data.awards_honors),
-            research_publications: formatBio(data.research_publications),
-            image_url: data.image_url,
-            is_leadership: data.is_leadership || false,
-          },
-          update: {
-            designation: formatSentence(data.designation),
-            qualifications: formatSentence(data.qualifications),
-            experience_years: data.experience_years?.trim(),
-            speciality: formatSentence(data.speciality),
-            location_branch: formatSentence(data.location_branch),
-            languages_spoken: formatSentence(data.languages_spoken),
-            about_bio: formatBio(data.about_bio),
-            expertise: formatBio(data.expertise),
-            services_offered: formatBio(data.services_offered),
-            professional_memberships: formatBio(data.professional_memberships),
-            education_fellowships: formatBio(data.education_fellowships),
-            awards_honors: formatBio(data.awards_honors),
-            research_publications: formatBio(data.research_publications),
-            image_url: data.image_url,
-            is_leadership: data.is_leadership || false,
-          }
+          create: mapProfileData(data),
+          update: mapProfileData(data)
         }
       }
     }

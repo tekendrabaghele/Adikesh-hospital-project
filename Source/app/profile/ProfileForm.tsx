@@ -9,12 +9,14 @@ import { Input } from '@/components/ui/input';
 export function ProfileForm({
   initialName,
   initialMobile,
+  initialEmail,
   initialGender,
   initialAge,
   callbackUrl,
 }: {
   initialName: string;
   initialMobile: string;
+  initialEmail: string;
   initialGender: string;
   initialAge: string;
   callbackUrl: string;
@@ -65,6 +67,18 @@ export function ProfileForm({
           maxLength={10}
           pattern="\d{10}"
           placeholder="9876543210"
+          className="h-11"
+        />
+      </div>
+
+      <div className="space-y-2">
+        <label htmlFor="email" className="text-sm font-medium text-gray-700">Email Address (Optional)</label>
+        <Input 
+          id="email" 
+          name="email" 
+          type="email" 
+          defaultValue={initialEmail} 
+          placeholder="your.email@example.com"
           className="h-11"
         />
       </div>

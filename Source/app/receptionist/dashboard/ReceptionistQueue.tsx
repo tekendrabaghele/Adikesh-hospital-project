@@ -28,8 +28,8 @@ export function ReceptionistQueue({ initialQueue }: { initialQueue: any[] }) {
               {appt.patient.name}
               <span className="text-xs text-muted-foreground ml-2">{appt.patient.mobile_number}</span>
             </p>
-            <p className="text-xs text-muted-foreground">
-              Dr. {appt.doctor.name} — {new Date(appt.appointment_date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+            <p suppressHydrationWarning className="text-xs text-muted-foreground">
+              Dr. {appt.doctor.name} — {new Date(appt.appointment_date).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
             </p>
           </div>
           <div className="flex items-center gap-2">

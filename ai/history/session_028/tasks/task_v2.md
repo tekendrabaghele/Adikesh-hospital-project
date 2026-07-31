@@ -1,0 +1,11 @@
+- [x] **Admin Dashboard**
+  - [x] Add Email, Gender, and Age inputs to `AdminPatientList.tsx`
+  - [x] Update `updatePatient` in `admin/dashboard/actions.server.ts` to save all fields
+  - [x] Update Firebase Auth email if changed
+- [x] **Patient Profile Settings**
+  - [x] Add editable Gender and Age inputs to `patient/profile/page.tsx`
+  - [x] Keep Email read-only in the UI
+  - [x] Update `updateProfile` in `patient/profile/actions.ts` to save Gender and Age
+- [x] **Complete Profile Onboarding**
+  - [x] Add optional Email input to `ProfileForm.tsx` (or `profile/page.tsx`)
+  - [x] Update `updateProfile` in `profile/actions.ts` to save Email

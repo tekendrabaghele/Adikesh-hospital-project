@@ -1,0 +1,11 @@
+- `[x]` 1. Create a git backup commit.
+- `[x]` 2. Create detailed documentation in `Doc/CHANGELOG.md` explaining the refactoring changes and how to revert.
+- `[x]` 3. Phase 1: Remove unused dependencies from `package.json`.
+- `[x]` 4. Phase 1: Remove dead code from `lib/ui.ts`.
+- `[x]` 5. Phase 1: Remove unused exports from `lib/firebase/config.ts`, `lib/circuit-breaker.ts`, `components/ui/input.tsx`, `components/ui/textarea.tsx`.
+- `[x]` 6. Phase 2: Create `<AuthLayout>` component.
+- `[x]` 7. Phase 2: Refactor `login/page.tsx`, `register/page.tsx`, `staff/login/page.tsx`, `verify/page.tsx`, `reset-password/page.tsx` to use `<AuthLayout>`.
+- `[x]` 8. Phase 3: Deduplicate Admin & Doctor dashboards and actions.
+- `[x]` 9. Phase 3: Deduplicate `LabTestManager.tsx` logic.
+- `[x]` 10. Run `npm run typecheck` and `npm run lint` to verify stability.
+- `[x]` 11. Create Walkthrough artifact.

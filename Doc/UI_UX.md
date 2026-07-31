@@ -19,7 +19,14 @@ Complete UI/UX blueprint and navigation architecture for the Adikesh Multispecia
 ## Screen Inventory
 
 ### Public Website
-- **Home**: Landing page with hospital highlights, quick links, and emergency numbers.
+- **Home**: Complete landing page redesign featuring:
+  - **Hero Area**: Deep teal background with dot pattern, dynamic copy ("Advanced Healing, Compassionate Care"), and Floating OPD Token status.
+  - **Stats Banner**: Floating white card showing key metrics (65+ Doctors, 250+ Beds, etc.).
+  - **Patient Services Grid**: 4 key service access points (Book OPD, Ambulance, Lab Tests, Health Checkups).
+  - **Expert Clinical Team**: Carousel/Grid of detailed doctor profiles with "Book Appointment" CTA.
+  - **Centers of Excellence**: Large image cards for top departments.
+  - **Preventive Healthcare Packages**: Pricing-style cards for comprehensive health checkups.
+  - **FAQ Section**: Accordion for quick help regarding booking and services.
 - **About**: Hospital history, vision, mission, and leadership.
 - **Doctors**: Directory of doctors with search and filter capabilities.
 - **Departments**: List of medical departments and specialties.
@@ -29,7 +36,7 @@ Complete UI/UX blueprint and navigation architecture for the Adikesh Multispecia
 - **Careers**: Job openings and application forms.
 - **Contact**: Address, map, and contact form.
 - **Emergency**: 24/7 emergency contact details and immediate actions.
-- **Book Appointment**: Public-facing appointment scheduling interface.
+- **Book Appointment**: Public-facing appointment scheduling interface, specifically featuring a 3-step clean modal flow (Select Doctor -> Select Slot -> Patient Details).
 
 ### Authenticated Portals
 
@@ -75,11 +82,16 @@ Complete UI/UX blueprint and navigation architecture for the Adikesh Multispecia
 
 ## Navigation Architecture
 
-- **Header (Yashoda-Style Two-Tier)**: 
-  - **Top Utility Bar**: Dark background containing language toggle, hospital accreditations, and 24/7 Helpline numbers.
-  - **Main Navigation Bar**: Sticky white background containing Logo, Mega-menu dropdowns (About, Specialities), and Book Appointment CTA.
-  - **Hidden Portal Logic**: The public header intentionally omits "Login" or "Register" buttons to preserve a clean marketing aesthetic (Approach A). Patients access the portal via `/login`, whereas Staff access the portal via a dedicated hidden `/staff/login` route. For authenticated users, "Dashboard" and "Logout" buttons gracefully appear in the Top Utility Bar.
-- **Footer**: Important links, contact details, social media, emergency numbers, and legal policies.
+- **Header (Three-Tiered Design)**: 
+  - **Tier 1 (Top Utility Bar)**: Dark teal background containing Emergency helpline, OPD timings, Accreditations, AI Symptom Assistant, and Patient Login.
+  - **Tier 2 (Main Action Bar)**: White background containing Logo, Centralized Global Search bar, Emergency 24x7 button, and Book Appointment CTA.
+  - **Tier 3 (Main Navigation Bar)**: White background containing navigation links (Home, Find Doctors, Specialties, etc.) and right-aligned 24/7 Helpline.
+  - **Hidden Portal Logic**: The public header utilizes the dedicated Patient Login in the top bar. Staff access the portal via a dedicated hidden `/staff/login` route.
+- **Footer (Four-Column Dark Navy Layout)**: 
+  - **Column 1**: Brand logo, description, accreditations, social links.
+  - **Column 2 & 3**: Quick Navigation and Centers of Excellence (bulleted lists).
+  - **Column 4**: Contact & Emergency box with a dark-red highlighted 24x7 Casualty number and hospital contact details.
+  - **Bottom Bar**: Copyright and legal policies separated by a solid teal border.
 - **Sidebar Navigation**: Role-specific collapsible menu for authenticated dashboards (Patient, Reception, Doctor, Lab Tech, Admin).
 - **Mobile Navigation**: Hamburger menu for public site; Bottom tab bar or off-canvas menu for dashboards.
 - **Breadcrumbs**: Hierarchical trail provided on all nested pages to improve navigation.

@@ -143,6 +143,13 @@ export async function updatePatient(formData: FormData) {
     const patientId = formData.get('patient_id') as string;
     const name = formData.get('name') as string;
     const mobile = formData.get('mobile_number') as string;
+    const email = formData.get('email') as string | null;
+    const gender = formData.get('gender') as string | null;
+    const ageStr = formData.get('age') as string | null;
+    let age: number | null = null;
+    if (ageStr && !isNaN(parseInt(ageStr, 10))) {
+      age = parseInt(ageStr, 10);
+    }
 
     if (!patientId || !name || !mobile) {
       throw new Error('Missing required fields');
@@ -159,7 +166,9 @@ export async function updatePatient(formData: FormData) {
     // Update Firebase Auth if they exist there
     if (patient.firebase_uid) {
       try {
-        await safeAuthAdmin.updateUser(patient.firebase_uid, { displayName: name });
+        const updateData: any = { displayName: name };
+        if (email) updateData.email = email;
+        await safeAuthAdmin.updateUser(patient.firebase_uid, updateData);
       } catch (authError) {
         console.error('Firebase update failed:', authError);
       }
@@ -171,6 +180,9 @@ export async function updatePatient(formData: FormData) {
       data: {
         name,
         mobile_number: mobile,
+        email: email || null,
+        gender: gender || null,
+        age,
       },
     });
 

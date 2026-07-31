@@ -7,7 +7,8 @@ import { cancelAppointment } from './actions';
 
 export function PatientAppointments({ initialAppointments }: { initialAppointments: any[] }) {
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => { setMounted(true); }, []);
 
   const [optimisticAppointments, addOptimisticUpdate] = useOptimistic(
     initialAppointments,

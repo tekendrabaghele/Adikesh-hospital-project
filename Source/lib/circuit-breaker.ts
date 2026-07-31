@@ -7,7 +7,7 @@ export interface CircuitBreakerOptions {
   maxConcurrent?: number;    // Max concurrent requests allowed (default: 50)
 }
 
-export class CircuitBreakerError extends Error {
+class CircuitBreakerError extends Error {
   constructor(message: string) {
     super(message);
     this.name = 'CircuitBreakerError';

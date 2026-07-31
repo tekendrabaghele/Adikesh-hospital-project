@@ -45,8 +45,8 @@ export function UploadReportForm({ patients = [], testProfiles = [] }: UploadRep
 
   // Filter patients by name or mobile
   const filteredPatients = useMemo(() => {
-    if (!patientSearch.trim()) return patients.slice(0, 8); // show top 8 by default
     const query = patientSearch.toLowerCase().trim();
+    if (query.length < 2) return []; // Require at least 2 characters to search
     return patients
       .filter(
         (p) =>
@@ -178,43 +178,41 @@ export function UploadReportForm({ patients = [], testProfiles = [] }: UploadRep
             </div>
 
             {/* Dropdown list of patients */}
-            {showPatientDropdown && (
-              <Card className="absolute z-50 mt-1 w-full max-h-60 overflow-y-auto shadow-xl border-primary/20 bg-popover text-popover-foreground animate-in fade-in zoom-in-95 duration-150">
-                <div className="p-1.5 divide-y divide-border/40">
+            {showPatientDropdown && patientSearch.trim().length >= 2 && (
+              <div className="mt-2 border border-border rounded-md overflow-hidden bg-background shadow-sm animate-in fade-in duration-150 max-h-60 overflow-y-auto">
+                <ul className="divide-y divide-border/40">
                   {filteredPatients.length === 0 ? (
                     <div className="p-3 text-center text-xs text-muted-foreground">
-                      No matching patient found in hospital database. Ensure patient is registered.
+                      No patients found.
                     </div>
                   ) : (
                     filteredPatients.map((p) => (
-                      <button
-                        key={p.id}
-                        type="button"
-                        onClick={() => {
-                          setSelectedPatient(p);
-                          setShowPatientDropdown(false);
-                          setPatientSearch('');
-                          setError('');
-                        }}
-                        className="w-full text-left p-2.5 hover:bg-primary/10 rounded transition-colors flex items-center justify-between text-sm group"
-                      >
-                        <div>
-                          <p className="font-semibold text-foreground group-hover:text-primary transition-colors">
-                            {p.name}
-                          </p>
-                          <p className="text-xs text-muted-foreground flex items-center gap-2 mt-0.5">
-                            <span className="font-mono">📱 {p.mobile_number}</span>
-                            {p.email && <span>✉️ {p.email}</span>}
-                          </p>
-                        </div>
-                        <span className="text-xs text-primary font-medium opacity-0 group-hover:opacity-100 transition-opacity bg-primary/10 px-2 py-1 rounded">
-                          Select
-                        </span>
-                      </button>
+                      <li key={p.id}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedPatient(p);
+                            setShowPatientDropdown(false);
+                            setPatientSearch('');
+                            setError('');
+                          }}
+                          className="w-full text-left p-3 hover:bg-accent/50 transition-colors flex items-center justify-between text-sm group"
+                        >
+                          <div>
+                            <p className="font-medium text-foreground group-hover:text-primary transition-colors">
+                              {p.name}
+                            </p>
+                            <p className="text-xs text-muted-foreground flex items-center gap-2 mt-0.5">
+                              <span className="font-mono">📱 {p.mobile_number}</span>
+                              {p.email && <span>✉️ {p.email}</span>}
+                            </p>
+                          </div>
+                        </button>
+                      </li>
                     ))
                   )}
-                </div>
-              </Card>
+                </ul>
+              </div>
             )}
           </div>
         ) : (

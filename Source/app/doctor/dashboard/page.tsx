@@ -21,6 +21,7 @@ export default async function DoctorDashboardPage({
   startOfDay.setHours(0, 0, 0, 0);
   
   let endOfDay = new Date();
+  endOfDay.setDate(endOfDay.getDate() + 30); // Default to next 30 days to show upcoming bookings
   endOfDay.setHours(23, 59, 59, 999);
 
   if (from) {

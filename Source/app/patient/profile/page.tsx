@@ -51,6 +51,21 @@ export default async function PatientProfilePage() {
                 <Input id="profile-email" name="email" value={profile.email || ''} readOnly />
                 <p className="text-xs text-muted-foreground">Email changes require admin assistance.</p>
               </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <label htmlFor="profile-gender" className="text-sm font-medium">Gender</label>
+                  <select id="profile-gender" name="gender" defaultValue={profile.gender || ''} className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring">
+                    <option value="">--</option>
+                    <option value="MALE">Male</option>
+                    <option value="FEMALE">Female</option>
+                    <option value="OTHER">Other</option>
+                  </select>
+                </div>
+                <div className="space-y-2">
+                  <label htmlFor="profile-age" className="text-sm font-medium">Age</label>
+                  <Input id="profile-age" name="age" type="number" min="0" max="150" defaultValue={profile.age || ''} />
+                </div>
+              </div>
               <Button type="submit" className="w-full mt-4">Save Changes</Button>
             </div>
           </ClientForm>

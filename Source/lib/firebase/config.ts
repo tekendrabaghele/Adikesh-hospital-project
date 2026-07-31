@@ -19,5 +19,5 @@ const getFirebaseConfig = () => {
 const app = !getApps().length ? initializeApp(getFirebaseConfig()) : getApp();
 const auth = getAuth(app);
 
-export { app, auth };
+export { auth };
 

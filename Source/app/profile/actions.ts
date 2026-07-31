@@ -12,6 +12,7 @@ export async function updateProfile(formData: FormData) {
 
   const name = formData.get('name') as string;
   const mobile = formData.get('mobile') as string;
+  const email = formData.get('email') as string | null;
   const gender = formData.get('gender') as string;
   const ageStr = formData.get('age') as string;
 
@@ -34,6 +35,7 @@ export async function updateProfile(formData: FormData) {
       data: {
         name,
         mobile_number: mobile,
+        email: email || null,
         gender,
         age,
       },
